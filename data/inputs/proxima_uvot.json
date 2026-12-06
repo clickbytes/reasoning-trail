@@ -1,0 +1,229 @@
+{
+ "source": "Swift UVOT Serendipitous Source Catalogue at HEASARC (swuvotssc), matched within 3 arcsec of Proxima's Gaia DR3 proper-motion track",
+ "rows": [
+  {
+   "obsid": "00031676001",
+   "epoch": 2010.75,
+   "sep": 0.49,
+   "uvw1_ab_mag": 16.3115,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 1.0
+  },
+  {
+   "obsid": "00090215021",
+   "epoch": 2010.15,
+   "sep": 0.39,
+   "uvw1_ab_mag": 16.6954,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215022",
+   "epoch": 2010.1,
+   "sep": 0.94,
+   "uvw1_ab_mag": 16.6749,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215020",
+   "epoch": 2010.05,
+   "sep": 0.8,
+   "uvw1_ab_mag": 16.6521,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215017",
+   "epoch": 2010.05,
+   "sep": 0.6,
+   "uvw1_ab_mag": 16.6657,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215019",
+   "epoch": 2009.95,
+   "sep": 0.59,
+   "uvw1_ab_mag": 16.863,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215009",
+   "epoch": 2009.9,
+   "sep": 0.34,
+   "uvw1_ab_mag": 16.5083,
+   "uvw2_ab_mag": 18.1961,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215016",
+   "epoch": 2009.9,
+   "sep": 0.61,
+   "uvw1_ab_mag": 16.6107,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215011",
+   "epoch": 2009.9,
+   "sep": 0.06,
+   "uvw1_ab_mag": 16.6032,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215012",
+   "epoch": 2009.85,
+   "sep": 0.08,
+   "uvw1_ab_mag": 16.5987,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215015",
+   "epoch": 2009.8,
+   "sep": 0.19,
+   "uvw1_ab_mag": 16.6278,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215013",
+   "epoch": 2009.8,
+   "sep": 0.46,
+   "uvw1_ab_mag": 16.1506,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215014",
+   "epoch": 2009.8,
+   "sep": 0.05,
+   "uvw1_ab_mag": 16.3673,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215010",
+   "epoch": 2009.75,
+   "sep": 0.12,
+   "uvw1_ab_mag": 16.6357,
+   "uvw2_ab_mag": 17.8276,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215008",
+   "epoch": 2009.7,
+   "sep": 0.12,
+   "uvw1_ab_mag": 16.1539,
+   "uvw2_ab_mag": 17.7016,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215007",
+   "epoch": 2009.7,
+   "sep": 0.63,
+   "uvw1_ab_mag": 16.7199,
+   "uvw2_ab_mag": 17.8388,
+   "num_individual_obs": 15.0
+  },
+  {
+   "obsid": "00090215006",
+   "epoch": 2009.4,
+   "sep": 0.77,
+   "uvw1_ab_mag": 16.7789,
+   "uvw2_ab_mag": 18.2623,
+   "num_individual_obs": 4.0
+  },
+  {
+   "obsid": "00090215005",
+   "epoch": 2009.35,
+   "sep": 0.69,
+   "uvw1_ab_mag": 16.5633,
+   "uvw2_ab_mag": 16.2585,
+   "num_individual_obs": 4.0
+  },
+  {
+   "obsid": "00090215003",
+   "epoch": 2009.3,
+   "sep": 0.34,
+   "uvw1_ab_mag": 15.7424,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 4.0
+  },
+  {
+   "obsid": "00090215002",
+   "epoch": 2009.25,
+   "sep": 0.59,
+   "uvw1_ab_mag": 16.7674,
+   "uvw2_ab_mag": 17.8998,
+   "num_individual_obs": 4.0
+  },
+  {
+   "obsid": "00090215021",
+   "epoch": 2005.0,
+   "sep": 0.92,
+   "uvw1_ab_mag": 21.6769,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215017",
+   "epoch": 2005.0,
+   "sep": 1.12,
+   "uvw1_ab_mag": 21.3286,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215011",
+   "epoch": 2005.0,
+   "sep": 1.58,
+   "uvw1_ab_mag": 20.9773,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215019",
+   "epoch": 2005.0,
+   "sep": 1.52,
+   "uvw1_ab_mag": 21.2235,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215002",
+   "epoch": 2005.0,
+   "sep": 1.59,
+   "uvw1_ab_mag": 20.7438,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00031676001",
+   "epoch": 2005.0,
+   "sep": 1.98,
+   "uvw1_ab_mag": 21.028,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215020",
+   "epoch": 2005.0,
+   "sep": 2.18,
+   "uvw1_ab_mag": 22.379,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 7.0
+  },
+  {
+   "obsid": "00090215022",
+   "epoch": 2005.0,
+   "sep": 2.98,
+   "uvw1_ab_mag": 21.6908,
+   "uvw2_ab_mag": null,
+   "num_individual_obs": 2.0
+  }
+ ]
+}

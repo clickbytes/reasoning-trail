@@ -1,0 +1,48 @@
+{
+ "source": "Manara et al. 2023, Protostars and Planets VII, chapter 15, Table 1 (http://ppvii.org/chapter/15/), distances from Gaia EDR3 as adopted there",
+ "limit_pc": 153.3,
+ "regions": [
+  {
+   "region": "ChamI",
+   "n": 93,
+   "median_pc": 191.0,
+   "inside_500ly": 0
+  },
+  {
+   "region": "ChamII",
+   "n": 41,
+   "median_pc": 197.0,
+   "inside_500ly": 0
+  },
+  {
+   "region": "CrA",
+   "n": 48,
+   "median_pc": 156.0,
+   "inside_500ly": 6
+  },
+  {
+   "region": "Lupus",
+   "n": 100,
+   "median_pc": 158.0,
+   "inside_500ly": 8
+  },
+  {
+   "region": "Taurus",
+   "n": 217,
+   "median_pc": 141.0,
+   "inside_500ly": 182
+  },
+  {
+   "region": "USco",
+   "n": 113,
+   "median_pc": 142.0,
+   "inside_500ly": 97
+  },
+  {
+   "region": "rOph",
+   "n": 279,
+   "median_pc": 139.0,
+   "inside_500ly": 269
+  }
+ ]
+}

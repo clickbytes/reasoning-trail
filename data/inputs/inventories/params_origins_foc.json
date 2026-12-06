@@ -1,0 +1,3713 @@
+{
+ "repos": {
+  "origins-of-organization": "origins-of-organization:",
+  "fate-of-carbon": "fate-of-carbon:"
+ },
+ "target_equation": "dn/dt + dn/da = -lambda(x,a,E) n;  n(x,0,t) = J(x,E) + integral beta(x|x',a',E) n(x',a',t) dx' da';  O = observation layer",
+ "term_conventions": {
+  "x": "composition / organization state coordinate",
+  "a": "age or cohort (old/fresh labels are a two-class cohort marker; preparation age of an adsorbed layer)",
+  "E": "external conditions (geometry, volume, temperature, pH, capacity of an environmental site pool, condition histories)",
+  "lambda": "loss: washout, dilution, desorption, hydrolysis/cleavage, leak, conversion of the tracked material, serial transfer",
+  "J": "supply from outside: inlet feeds, food influx, binding from bulk onto a wall pool, added labelled iron, uncatalysed synthesis from food",
+  "beta": "new material made by existing material: catalysed ligation, division with inheritance kernel, template copying, form passed to new material",
+  "O": "observation layer: readout times, bins, normalizations, decision thresholds, nulls, digitization bounds",
+  "other": "numerics, initial conditions, representation choices, unit conversions, fusion (pairwise term outside the linear balance)"
+ },
+ "models": [
+  {
+   "repo": "origins-of-organization",
+   "model": "pulse-wash: open labelled chamber (reference finite-volume backend simulations/run.py + simulations/reference.py; FiPy backend simulations/fipy_backend.py)",
+   "balance_mapping": "n = labelled substrate/product/uptake concentration fields; old/fresh labels are cohorts (old = present at t=0, fresh = supplied later). Washout through the advective outlet is lambda; the timed inlet is J. No beta: no process makes material from existing material.",
+   "key_results": [
+    "Stirred control: old = exp(-t/10), fresh = 1-exp(-t/10) during feed; 0.367879 and 0.632121 uM at 10 s (PROTOCOL.md).",
+    "Reference 8^2 coupled chamber after 60 s: 0.435 amol fresh retained in uptake pool, 0.565 amol discharged incl. 0.416 amol as product (README.md).",
+    "C-0004: cross-backend <= 5.56e-16 uM; 16->32 cell refinement changed local substrate by up to 0.06422 uM.",
+    "C-0010: finite-bin error vs continuum 0.008511 (64 cells centered) and 0.006129 uM (128 cells)."
+   ],
+   "parameters": [
+    {
+     "name": "geometry.mode",
+     "meaning": "stirred one-cell ('mixed') or resolved mesh ('spatial')",
+     "unit": null,
+     "value": "spatial",
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "representation choice (numerical/structural), not a physical rate",
+     "provenance_note": "PROTOCOL.md: 'All coefficients are synthetic.'"
+    },
+    {
+     "name": "geometry.dimension",
+     "meaning": "2D slab of physical depth or 3D cube",
+     "unit": null,
+     "value": 2,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "range": [
+      2,
+      3
+     ],
+     "term_note": "representation; 2 and 3 compared (C-0004)"
+    },
+    {
+     "name": "geometry.cells_per_axis",
+     "meaning": "uniform mesh cells per axis (alternative cells_xyz for directional refinement, e.g. [128,8,8])",
+     "unit": "cells",
+     "value": 8,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "range": [
+      8,
+      16,
+      32
+     ],
+     "term_note": "numerical resolution"
+    },
+    {
+     "name": "geometry.side_um",
+     "meaning": "chamber length L along x and y",
+     "unit": "um",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "geometry of environment; with flow sets residence time and hence lambda_washout"
+    },
+    {
+     "name": "geometry.depth_um",
+     "meaning": "physical thickness (2D slab) or z extent",
+     "unit": "um",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "geometry of environment"
+    },
+    {
+     "name": "transport.flow_um3_s",
+     "meaning": "volumetric flow through the chamber (fixed +x)",
+     "unit": "um3/s",
+     "value": 100,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "washout: lambda = flow/volume = 0.1 s^-1 for the 1000 um3 cube; the same flow multiplies the inlet concentration to give J"
+    },
+    {
+     "name": "velocity U = flow/(side*depth)",
+     "meaning": "uniform imposed velocity",
+     "unit": "um/s",
+     "value": 1,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/pulse-wash/PROTOCOL.md",
+     "term_note": "advective transport to the outlet (loss)"
+    },
+    {
+     "name": "residence time L/U",
+     "meaning": "flow residence time",
+     "unit": "s",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/pulse-wash/PROTOCOL.md",
+     "term_note": "1/lambda_washout; analytic stirred washout old = exp(-t/10)"
+    },
+    {
+     "name": "transport.diffusion_um2_s",
+     "meaning": "diffusivity D (central diffusion)",
+     "unit": "um2/s",
+     "value": 0.1,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "internal redistribution; 'No diffusive exchange through exterior faces' (PROTOCOL.md), so D is not itself a loss; it shapes the residence-time distribution seen by lambda"
+    },
+    {
+     "name": "Peclet number Pe = U*L/D",
+     "meaning": "advection vs diffusion (docs/SIMULATION_FRAMEWORK.md 'Pe=UL/D compares advection and diffusion')",
+     "unit": "dimensionless",
+     "value": 100,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+     "term_note": "transport regime of the washout (lambda); value computed here from stated U=1 um/s, L=10 um, D=0.1 um2/s; no numerical Pe is stated in the repository"
+    },
+    {
+     "name": "cell Peclet limit (centered advection)",
+     "meaning": "centered advection permitted only below x-cell Peclet 2",
+     "unit": "dimensionless",
+     "value": "< 2",
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/scenario.py",
+     "term_note": "numerical admissibility"
+    },
+    {
+     "name": "transport.advection_scheme",
+     "meaning": "upwind (default) or centered",
+     "unit": null,
+     "value": "upwind",
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/scenario.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "transport.boundary",
+     "meaning": "x feed face, advective outlet at local concentration, reflecting walls",
+     "unit": null,
+     "value": "x_feed_advective_outlet_reflecting_walls",
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "outlet removes material (lambda); the feed face is where J enters"
+    },
+    {
+     "name": "initial_uM.old",
+     "meaning": "initial old-label substrate (1 uM x 1000 um3 = 1 amol)",
+     "unit": "uM",
+     "value": 1,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "initial condition n(x,a,0) of the old cohort"
+    },
+    {
+     "name": "initial_uM.fresh",
+     "meaning": "initial fresh-label substrate",
+     "unit": "uM",
+     "value": 0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "initial condition"
+    },
+    {
+     "name": "LABELS ('old','fresh')",
+     "meaning": "immutable tracer labels carried through transport, conversion, uptake and outflow",
+     "unit": null,
+     "value": [
+      "old",
+      "fresh"
+     ],
+     "provenance": "assumed",
+     "term": "a",
+     "source_file": "origins-of-organization:simulations/run.py",
+     "term_note": "cohort labels: a label-resolved ledger is the two-class discrete analogue of age structure (old = age > t)"
+    },
+    {
+     "name": "inlet[0].fresh_uM (pulse)",
+     "meaning": "fresh feed concentration until 10 s (dose 1 amol)",
+     "unit": "uM",
+     "value": 1,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "range": "phase until_s = 10",
+     "term_note": "supply from outside"
+    },
+    {
+     "name": "inlet[*].old_uM",
+     "meaning": "old-label feed concentration in all phases",
+     "unit": "uM",
+     "value": 0,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json"
+    },
+    {
+     "name": "inlet[1] (wash)",
+     "meaning": "zero feed of both labels from 10 to 60 s",
+     "unit": "uM",
+     "value": 0,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "range": "until_s = 60",
+     "term_note": "J = 0; only washout acts"
+    },
+    {
+     "name": "processes.conversion.k_s",
+     "meaning": "first-order local conversion of substrate to mobile product, fraction 1-exp(-k dt) per step",
+     "unit": "1/s",
+     "value": 0.1,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/processes.py",
+     "term_note": "loss of substrate (and a non-templated source of product); used in verification runs (verify.py), absent ('processes': {}) in scenario.json"
+    },
+    {
+     "name": "processes.uptake.vmax_uM_s",
+     "meaning": "saturating transfer of substrate to an immobile labelled uptake pool",
+     "unit": "uM/s",
+     "value": 0.1,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/processes.py",
+     "term_note": "loss from the mobile pool; from the retained pool's view it is a J; verification runs only"
+    },
+    {
+     "name": "processes.uptake.km_uM",
+     "meaning": "half-saturation of uptake (S = summed substrate of both labels)",
+     "unit": "uM",
+     "value": 0.5,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/processes.py",
+     "term_note": "saturation of the same loss"
+    },
+    {
+     "name": "observations_s",
+     "meaning": "readout times",
+     "unit": "s",
+     "value": [
+      0,
+      10,
+      15,
+      20,
+      30,
+      60
+     ],
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json"
+    },
+    {
+     "name": "numerics.max_dt_s",
+     "meaning": "maximum time step (0.02 for one-cell comparison; resolution pilot 0.01, 0.005, 0.0025)",
+     "unit": "s",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/pulse-wash/scenario.json",
+     "term_note": "numerical"
+    },
+    {
+     "name": "N_BINS",
+     "meaning": "axial readout bins for finite-volume averages in the resolution pilot",
+     "unit": "bins",
+     "value": 32,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/pulse-wash/resolution.py",
+     "term_note": "observation layer: bin-averaged concentrations compared with a continuum reference"
+    },
+    {
+     "name": "OBSERVATION_BALANCE_LIMIT / MANIFEST_BALANCE_LIMIT",
+     "meaning": "maximum relative label imbalance",
+     "unit": "relative",
+     "value": 1e-08,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/verify.py",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "MIXED_ERROR_LIMIT_UM",
+     "meaning": "maximum stirred-control error vs analytic washout",
+     "unit": "uM",
+     "value": 0.001,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/verify.py",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "SPATIAL_ERROR_LIMIT_UM",
+     "meaning": "cross-backend and 2D-vs-depth-averaged-3D agreement limit",
+     "unit": "uM",
+     "value": 0.01,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/verify.py",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "EMPTY_BALANCE_DOSE_FRACTION",
+     "meaning": "absolute balance limit for an empty label, fraction of reference dose",
+     "unit": "fraction",
+     "value": 1e-12,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/verify.py",
+     "term_note": "numerical acceptance"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "surface-exchange: well-mixed chamber with competitive adsorption to one finite shared wall-site pool (simulations/surface.py, illustrative scenario)",
+   "balance_mapping": "n = wall-bound labelled material. Binding kon*bulk*free is J onto the wall (a loss for bulk); desorption koff*wall is lambda; flow/volume dilutes the bulk (lambda). Old/fresh labels are cohorts. Capacity makes J depend on n (free = capacity - sum wall). No beta.",
+   "key_results": [
+    "ideal_replacement: old-A wall retention = exp(-koff_A * t) with old bulk held at zero and no rebinding (analytic limit)."
+   ],
+   "parameters": [
+    {
+     "name": "volume_um3",
+     "meaning": "chamber volume",
+     "unit": "um3",
+     "value": 1000.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "provenance_note": "README: 'The example numbers are synthetic controls, not empirical inputs or fitted parameters.'"
+    },
+    {
+     "name": "flow_um3_s",
+     "meaning": "volumetric flow",
+     "unit": "um3/s",
+     "value": 10.0,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "dilution flow/volume = 0.01 s^-1 of bulk; also multiplies inlet concentration (J)"
+    },
+    {
+     "name": "capacity_uM",
+     "meaning": "finite shared wall-site capacity",
+     "unit": "uM",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "environment property (site pool) that caps and couples J onto the wall: free = capacity - sum(wall)"
+    },
+    {
+     "name": "kon_A_uM_inv_s",
+     "meaning": "association constant of A labels (old_A, fresh_A)",
+     "unit": "1/(uM s)",
+     "value": 0.8,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "supply onto the wall (J for wall-bound n; loss for bulk)"
+    },
+    {
+     "name": "kon_B_uM_inv_s",
+     "meaning": "association constant of old_B",
+     "unit": "1/(uM s)",
+     "value": 0.8,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "competing supply onto the wall"
+    },
+    {
+     "name": "koff_A_s",
+     "meaning": "dissociation constant of A labels",
+     "unit": "1/s",
+     "value": 0.2,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "release of wall-bound material; ideal retention exp(-koff_A t)"
+    },
+    {
+     "name": "koff_B_s",
+     "meaning": "dissociation constant of old_B",
+     "unit": "1/s",
+     "value": 0.2,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json"
+    },
+    {
+     "name": "LABELS",
+     "meaning": "labels old_A, old_B (B kinetics), fresh_A (A kinetics)",
+     "unit": null,
+     "value": [
+      "old_A",
+      "old_B",
+      "fresh_A"
+     ],
+     "provenance": "assumed",
+     "term": "a",
+     "source_file": "origins-of-organization:simulations/surface.py",
+     "term_note": "old/fresh are cohort markers (a); A vs B is a species coordinate (x)"
+    },
+    {
+     "name": "initial_uM",
+     "meaning": "bulk concentrations at t=0",
+     "unit": "uM",
+     "value": {
+      "old_A": 1.0,
+      "old_B": 0.0,
+      "fresh_A": 0.0
+     },
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "initial condition"
+    },
+    {
+     "name": "initial_wall_uM",
+     "meaning": "wall occupancy at t=0; 'can encode a matched pre-challenge state after different earlier histories'",
+     "unit": "uM",
+     "value": {
+      "old_A": 0.0,
+      "old_B": 0.0,
+      "fresh_A": 0.0
+     },
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "initial condition (carries history as state)"
+    },
+    {
+     "name": "inlet",
+     "meaning": "feed phases: fresh_A 1 uM until 2 s, then zero until 10 s",
+     "unit": "uM",
+     "value": [
+      {
+       "until_s": 2.0,
+       "fresh_A": 1.0
+      },
+      {
+       "until_s": 10.0,
+       "fresh_A": 0.0
+      }
+     ],
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json"
+    },
+    {
+     "name": "observations_s",
+     "meaning": "readout times",
+     "unit": "s",
+     "value": [
+      0.0,
+      2.0,
+      5.0,
+      10.0
+     ],
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json"
+    },
+    {
+     "name": "max_dt_s",
+     "meaning": "maximum RK4 step (further limited to 0.025/rate scale)",
+     "unit": "s",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/surface-exchange/scenario.json",
+     "term_note": "numerical"
+    },
+    {
+     "name": "observable wall_fraction_of_dose / wall_fraction_of_initial",
+     "meaning": "fresh-A wall amount / delivered fresh dose; old-A wall / initial old wall",
+     "unit": "dimensionless",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/surface-exchange/README.md",
+     "term_note": "'the model does not prescribe an instrument transform'"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "surface-exchange order challenge (C-0009) and fresh-A one-factor sensitivity design 0.6 (C-0012, C-0013)",
+   "balance_mapping": "Same shared-site model. Tests whether the order of earlier supply (history of J) changes fresh uptake: a memory effect that in this model is carried entirely by the state (C-0007, C-0012 restart controls).",
+   "key_results": [
+    "C-0009: fresh-A wall fraction at 30 s = 0.634608 (A->B), 0.639175 (B->A), 0.636901 (simultaneous).",
+    "C-0012: restart from the same A->B inventories gives 0.634608461724962 under all three history labels.",
+    "C-0013 sensitivity rank (max |dR|): capacity_uM 0.236334469; kon_A 0.124162072; koff_A 0.079382263; koff_B 0.027138410; kon_B 0.025549565."
+   ],
+   "parameters": [
+    {
+     "name": "volume_um3",
+     "meaning": "chamber volume",
+     "unit": "um3",
+     "value": 100.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "provenance_note": "order_challenge.py: 'Rates are illustrative and are not fitted to an experiment.'; protocol provenance 'synthetic-source' origin 'assumed'"
+    },
+    {
+     "name": "flow_um3_s",
+     "meaning": "volumetric flow",
+     "unit": "um3/s",
+     "value": 10.0,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "term_note": "dilution 0.1 s^-1; also scales J"
+    },
+    {
+     "name": "capacity_uM",
+     "meaning": "finite wall-site capacity",
+     "unit": "uM",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "range": "OFAT x0.5, x1, x2",
+     "term_note": "caps J onto the wall; sensitivity rank 1"
+    },
+    {
+     "name": "kon_A_uM_inv_s",
+     "meaning": "A association",
+     "unit": "1/(uM s)",
+     "value": 0.8,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "range": "OFAT x0.5, x1, x2",
+     "term_note": "sensitivity rank 2"
+    },
+    {
+     "name": "kon_B_uM_inv_s",
+     "meaning": "B association",
+     "unit": "1/(uM s)",
+     "value": 0.4,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "range": "OFAT x0.5, x1, x2",
+     "term_note": "competitor binding; rank 5"
+    },
+    {
+     "name": "koff_A_s",
+     "meaning": "A dissociation",
+     "unit": "1/s",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "range": "OFAT x0.5, x1, x2",
+     "term_note": "rank 3"
+    },
+    {
+     "name": "koff_B_s",
+     "meaning": "B dissociation",
+     "unit": "1/s",
+     "value": 0.2,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "range": "OFAT x0.5, x1, x2",
+     "term_note": "rank 4"
+    },
+    {
+     "name": "history (preparation order)",
+     "meaning": "A_then_B: old_A 1 uM 0-5 s then old_B 1 uM 5-10 s; B_then_A reversed; simultaneous 0.5 uM each 0-10 s",
+     "unit": "uM",
+     "value": [
+      "A_then_B",
+      "B_then_A",
+      "simultaneous"
+     ],
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "term_note": "time-ordered supply; the history variable whose memory effect is tested (C-0015 holds condition history to be part of the system)"
+    },
+    {
+     "name": "preparation dose per old component",
+     "meaning": "delivered old_A and old_B",
+     "unit": "amol",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py"
+    },
+    {
+     "name": "wash 10-15 s",
+     "meaning": "zero feed",
+     "unit": "uM",
+     "value": 0.0,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py"
+    },
+    {
+     "name": "fresh_A challenge",
+     "meaning": "1 uM fresh_A from 15 to 17 s; delivered dose 0.02 amol",
+     "unit": "amol",
+     "value": 0.02,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py"
+    },
+    {
+     "name": "final wash 17-30 s",
+     "meaning": "zero feed",
+     "unit": "uM",
+     "value": 0.0,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py"
+    },
+    {
+     "name": "observable R",
+     "meaning": "fresh_A wall amount at 30 s / delivered fresh dose",
+     "unit": "dimensionless",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/surface-exchange/order_challenge.py",
+     "term_note": "readout at absolute 30 s"
+    },
+    {
+     "name": "grid.multipliers",
+     "meaning": "one-factor-at-a-time multipliers on the five parameters",
+     "unit": null,
+     "value": [
+      0.5,
+      1.0,
+      2.0
+     ],
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "design"
+    },
+    {
+     "name": "max_dt_s (requested_steps_s)",
+     "meaning": "coarse and fine requested steps",
+     "unit": "s",
+     "value": [
+      0.01,
+      0.005
+     ],
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "numerical"
+    },
+    {
+     "name": "numerical.balance_amol",
+     "meaning": "per-label balance gate",
+     "unit": "amol",
+     "value": 2e-10,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "numerical.contrast_factor",
+     "meaning": "contrast resolved if > factor x largest refinement change",
+     "unit": null,
+     "value": 10.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "numerical.restart_amol",
+     "meaning": "restart agreement gate",
+     "unit": "amol",
+     "value": 1e-10,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "numerical acceptance"
+    },
+    {
+     "name": "pre_state (A_then_B example)",
+     "meaning": "computed pre-challenge bulk and wall inventories passed to the challenge",
+     "unit": "amol",
+     "value": {
+      "old_A": {
+       "bulk": 0.003827777806266913,
+       "wall": 0.03581952374327308
+      },
+      "old_B": {
+       "bulk": 0.0153009858412002,
+       "wall": 0.016300047515965265
+      }
+     },
+     "provenance": "derived",
+     "term": "other",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json",
+     "term_note": "initial condition of the challenge; protocol marks origin 'derived' (synthetic-output). 'Pre-challenge states are computed, not measured.'"
+    },
+    {
+     "name": "aggregation (calibration/test split)",
+     "meaning": "calibration histories A_then_B and simultaneous; test history B_then_A; observation_s 15 (lock/score fixtures)",
+     "unit": null,
+     "value": {
+      "calibration_histories": [
+       "A_then_B",
+       "simultaneous"
+      ],
+      "test_history": "B_then_A"
+     },
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:data/fresh_challenge/synthetic-protocol.json"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "Frantz & Granick 1994 Fig. 4 old-label exchange forecast: ideal-replacement one-rate limit (analysis/surface_exchange.py; C-0005, C-0006, C-0011)",
+   "balance_mapping": "n = old PS-h surface excess after replacement by PS-d. log(Gamma/Gamma0) = -beta*t: a pure loss lambda with J(old)=0 and no rebinding. The preparation age (0.5, 6, 12, 24 h) is the age a of the adsorbed layer at the start of exchange. NOTE: the code's 'beta' is a release rate (lambda), not the beta kernel of the target equation.",
+   "key_results": [
+    "Held-out 24 h: model MAE 0.36570 vs 12 h-trace reference 0.13000 plotted log units; threshold 0.13505 -> numerical verdict 'visible curve-level miss'; scientific decision 'unresolved' (inadequate-extraction clause).",
+    "C-0005: correcting the 12 h / 1 h marker (-0.23 -> about -0.145) changes MAE 0.3657 -> 0.3625.",
+    "C-0011: audit gives 7 of 16 finite intervals; verdict incomplete_source."
+   ],
+   "parameters": [
+    {
+     "name": "AGES (calibration preparation ages)",
+     "meaning": "adsorption time before exchange for the three calibration curves",
+     "unit": "h",
+     "value": [
+      0.5,
+      6.0,
+      12.0
+     ],
+     "provenance": "measured",
+     "term": "a",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py",
+     "term_note": "age of the adsorbed layer at the start of exchange",
+     "provenance_note": "preparation ages of Frantz & Granick 1994 Fig. 4 (doi 10.1021/ma00087a025), digitized"
+    },
+    {
+     "name": "held-out preparation age",
+     "meaning": "24 h curve, not read by the lock",
+     "unit": "h",
+     "value": 24.0,
+     "provenance": "measured",
+     "term": "a",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py",
+     "term_note": "age a of the test cohort"
+    },
+    {
+     "name": "TIMES",
+     "meaning": "readout times after exchange",
+     "unit": "h",
+     "value": [
+      0.5,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py",
+     "term_note": "preselected readout times"
+    },
+    {
+     "name": "beta_log_units_h",
+     "meaning": "single age-independent release rate, least-squares through origin on 12 calibration points",
+     "unit": "plotted log units per h",
+     "value": 0.3435087719298246,
+     "provenance": "fitted",
+     "term": "lambda",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json",
+     "term_note": "named 'beta' in code but it is a loss rate (lambda); assumption C-0006 (ideal replacement, no rebinding, one rate for all ages)",
+     "provenance_note": "fitted to digitized Frantz & Granick 1994 Fig. 4 (ages 0.5, 6, 12 h)"
+    },
+    {
+     "name": "beta_by_age_log_units_h",
+     "meaning": "per-age rate fits used only for the calibration envelope",
+     "unit": "plotted log units per h",
+     "value": {
+      "0.5": 0.5505263157894736,
+      "6.0": 0.287719298245614,
+      "12.0": 0.19228070175438594
+     },
+     "provenance": "fitted",
+     "term": "lambda",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json",
+     "term_note": "lambda(a): the fitted release rate falls with preparation age"
+    },
+    {
+     "name": "conditional_koff_s",
+     "meaning": "beta*ln(10)/3600, used only for the conditional amount ledger",
+     "unit": "1/s",
+     "value": 0.00021971060487730712,
+     "provenance": "fitted",
+     "term": "lambda",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json",
+     "term_note": "conditional on an assumed base-10 log",
+     "provenance_note": "derived from the fitted beta plus the assumption 'base 10 assumed only for conditional ledger'"
+    },
+    {
+     "name": "log_base",
+     "meaning": "logarithm base of the plotted log(Gamma/Gamma0)",
+     "unit": null,
+     "value": "unspecified in source; base 10 assumed only for conditional ledger",
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json"
+    },
+    {
+     "name": "DIGIT_Y (digitization_log_bound)",
+     "meaning": "ordinate reading bound",
+     "unit": "plotted log units",
+     "value": 0.04,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py"
+    },
+    {
+     "name": "DIGIT_T_H (digitization_time_bound_h)",
+     "meaning": "abscissa reading bound",
+     "unit": "h",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py"
+    },
+    {
+     "name": "effective_log_digitization_bound",
+     "meaning": "DIGIT_Y + max per-age rate x DIGIT_T_H (envelope half-width)",
+     "unit": "plotted log units",
+     "value": 0.06752631578947368,
+     "provenance": "derived",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json"
+    },
+    {
+     "name": "score_threshold_log",
+     "meaning": "max(0.05, 2 x half-width): above it a 'visible curve-level miss'",
+     "unit": "plotted log units",
+     "value": 0.13505263157894737,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json",
+     "term_note": "decision rule"
+    },
+    {
+     "name": "accuracy threshold",
+     "meaning": "MAE <= 0.05 -> 'agrees at prespecified resolution'",
+     "unit": "plotted log units",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/surface_exchange.py",
+     "term_note": "decision rule"
+    },
+    {
+     "name": "initial_old_wall_amol_for_ledger",
+     "meaning": "normalization of the conditional ledger",
+     "unit": "amol",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:analysis/results/surface-exchange/forecast.json",
+     "term_note": "normalization"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "reaction-diffusion depth benchmark, periodic closed box (I-0001; C-0001, C-0008)",
+   "balance_mapping": "Closed periodic domain: no J, no washout. Conversion A->P and A+B->P are losses (lambda) of reactants; P is not templated (no beta). The point is an observation-layer result: depth averages hide the covariance that sets the bimolecular rate.",
+   "key_results": [
+    "Mean product at 0.2 s: together 0.211672, uniform 0.167156, opposed 0.104607 uM (normalized initial rates 1.405 and 0.595).",
+    "C-0008: 1D FiPy depth-only reproduces 3D within 0.000373 and 0.000210 uM at 32 cells."
+   ],
+   "parameters": [
+    {
+     "name": "LENGTH_UM",
+     "meaning": "side of periodic square/cube",
+     "unit": "um",
+     "value": 10.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py"
+    },
+    {
+     "name": "D_UM2_S",
+     "meaning": "diffusivity of all species (FiPy depth_profile.py uses the same coeff 1.0)",
+     "unit": "um2/s",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "redistribution in a closed periodic box; no loss"
+    },
+    {
+     "name": "END_S",
+     "meaning": "integration end / readout time",
+     "unit": "s",
+     "value": 0.2,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py"
+    },
+    {
+     "name": "K_LINEAR_S",
+     "meaning": "first-order conversion A->P (linear control)",
+     "unit": "1/s",
+     "value": 0.5,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "loss of A"
+    },
+    {
+     "name": "K_PAIR_PER_UMOLAR_S",
+     "meaning": "bimolecular rate A+B->P",
+     "unit": "1/(uM s)",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "second-order consumption of A and B; P formation is not templated"
+    },
+    {
+     "name": "depth layer amplitude",
+     "meaning": "a = 1 + 0.9 cos(z); b = 1 +/- 0.9 cos(z) ('together'/'opposed'); mean 1 uM each",
+     "unit": "dimensionless",
+     "value": 0.9,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "initial condition; imposes depth covariance of the state"
+    },
+    {
+     "name": "linear-case amplitude",
+     "meaning": "a = 1 + 0.25 cos(x) cos(y)",
+     "unit": "dimensionless",
+     "value": 0.25,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "initial condition"
+    },
+    {
+     "name": "cells per axis",
+     "meaning": "mesh sizes compared",
+     "unit": "cells",
+     "value": [
+      8,
+      16,
+      32
+     ],
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "explicit step rule",
+     "meaning": "steps = ceil(END_S*D/(0.04 dx^2)); FiPy uses twice as many",
+     "unit": null,
+     "value": 0.04,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/reaction-diffusion/benchmark.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "depth-only tolerance",
+     "meaning": "follow-up criterion for 1D vs 3D product at 32 cells",
+     "unit": "uM",
+     "value": 0.002,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:claims/C-0008.md",
+     "term_note": "acceptance on the readout"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "Matreux et al. 2024 four-fraction chamber profiles: observation-format baseline (analysis/chamber_profiles.py; C-0002)",
+   "balance_mapping": "Pure observation layer O: normalized fraction means of a heat-flow chamber; no transport parameters were fitted ('The periodic reference above contains none of those forcing terms').",
+   "key_results": [
+    "Endpoint log-linear MAE 0.1445 vs uniform 0.2499; normalization-only 0.1798; straight-line 0.4672 (56 interior values, 28 solutes)."
+   ],
+   "parameters": [
+    {
+     "name": "normalization",
+     "meaning": "each fraction concentration divided by its chamber mean (Eq. 1 of Matreux et al.)",
+     "unit": "dimensionless",
+     "value": "c/c_mean",
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "origins-of-organization:data/matreux/README.md",
+     "term_note": "observation transform of the source data",
+     "provenance_note": "source workbook Extended Data Fig. 8, SHA-256 4d410268..."
+    },
+    {
+     "name": "fractions",
+     "meaning": "four equal chamber fractions; two endpoints used as inputs, two interior predicted at positions 1/3 and 2/3",
+     "unit": null,
+     "value": 4,
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/chamber_profiles.py",
+     "term_note": "observation unit (fraction mean, averaged over repeats)",
+     "provenance_note": "fraction count measured; interpolation positions assumed"
+    },
+    {
+     "name": "predictors",
+     "meaning": "endpoint log-linear (preselected), uniform = 1, endpoint linear, normalization-only (4-top-bottom)/2",
+     "unit": null,
+     "value": [
+      "endpoint_log",
+      "uniform",
+      "endpoint_linear",
+      "normalization_only"
+     ],
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:analysis/chamber_profiles.py",
+     "term_note": "baseline observation models"
+    },
+    {
+     "name": "solutes / interior values",
+     "meaning": "28 named solutes, 56 interior fraction means",
+     "unit": "count",
+     "value": {
+      "solutes": 28,
+      "interior_values": 56
+     },
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+     "term_note": "'The 56 values share normalization and samples.'"
+    }
+   ]
+  },
+  {
+   "repo": "origins-of-organization",
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)",
+   "balance_mapping": "n(x,a,t) = compartments with non-food composition x and age a since division. beta(x|x',a') = division at m_p >= m_div with Binomial(n_i,1/2) partition (the inheritance kernel); catalysed ligation (kappa, f, drive) is new polymer made by existing polymer and sets the growth that triggers division. J = food influx (k_food*food_conc*Omega) and uncatalysed ligation from food. lambda = leak, cleavage (hydrolysis), serial transfer (uniform removal of compartments). Fusion is a pairwise (coagulation) term outside the linear balance. E = temperature/drive/fusion histories via Arrhenius multipliers. O = similarity, nulls, verdict thresholds. Nothing has been run for H2 yet ('Nothing here has run, and no result is claimed').",
+   "controls": [
+    "Control 1 (RAF threshold): f in {0.75,1,1.25,1.5,2}, 200 networks, n=6,7,8; expect f_half in [1,2], P(RAF|2)>=0.95, P(RAF|0.75)<=0.40 (Hordijk & Steel 2004; Hordijk, Kauffman & Steel 2011, 'cited from memory'); prototype f_half ~1.05, 1.2, 1.25.",
+    "Control 2 (weak compositional heredity, Vasas et al. 2010/2012): drive 2, kappa 100, food_conc 0.5, k_food 10, leak 0, Omega0 50, m_div 1000, M 64, K 2, R 8, g 10, tau_T 1, sync_dt 0.02; S2 spont(r2)=spont(r4)=1e-8; expected S1 persists False, S2 Delta_fresh>=0.15, Delta_spec>=0.2; (c) f=5/T_gen gives Delta_spec(c)<=0.5 Delta_spec(b). ODE on-state tetramer fraction ~0.32, T_gen ~0.47.",
+    "Control 3 (no persistence without reactions): k_lig=k_cleave=0, leak 0.05, forced_division 1 tu, f 0.5, tau_T 2, M 64, R 8, g 6, 40 seeds; p_pass<=0.05 in at most 6 of 40.",
+    "Control 4 (bridge to C-0001): A+B->P, k = 1 uM^-1 s^-1, Omega = n0 = 602.214*V/um3 molecules per uM, P(0.2 s) = 1/6 uM; SSA n0 = 1e3, 1e4; tau-leap n0 = 1e6 at eps 0.001.",
+    "Screen: 13 parameters, Saltelli n=64 -> 960 points; scan 13 log-spaced drives over 1e-2..1e2 (R=8)."
+   ],
+   "parameters": [
+    {
+     "name": "network.model",
+     "meaning": "Kauffman binary polymer ensemble: all binary strings of length 1..n_max; each cut point gives a ligation/cleavage pair",
+     "unit": null,
+     "value": "binary_polymer",
+     "provenance": "assumed",
+     "term": "x",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "defines the composition space x",
+     "provenance_note": "SPEC [A]: modelling choice to be recorded as an assumption claim; BOUNDS 'Proposed for T-0013, not fixed.'"
+    },
+    {
+     "name": "network.n_max (n_max)",
+     "meaning": "maximum polymer length; N = 2^(n+1)-2 species (30-254), P = (n-2)2^(n+1)+4 pairs",
+     "unit": "monomers",
+     "value": 6,
+     "provenance": "assumed",
+     "term": "x",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 4,
+      "hi": 7,
+      "scale": "int"
+     },
+     "term_note": "size of composition space"
+    },
+    {
+     "name": "network.food_max",
+     "meaning": "strings of length <= food_max are food supplied from outside",
+     "unit": "monomers",
+     "value": 2,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": "fixed 2 (SPEC section 4)",
+     "term_note": "defines what is supplied rather than made"
+    },
+    {
+     "name": "network.catalysis_per_species (f)",
+     "meaning": "each species catalyses each pair with probability f/P (both directions equally)",
+     "unit": "pairs per species",
+     "value": 1.5,
+     "provenance": "assumed",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.25,
+      "hi": 4.0,
+      "scale": "log"
+     },
+     "term_note": "catalytic structure that permits autocatalytic (RAF) sets: material made by existing material"
+    },
+    {
+     "name": "kinetics.drive (k_lig; D = k_lig*rho_p/k_cleave)",
+     "meaning": "ligation rate constant relative to cleavage",
+     "unit": "1/(tu rho_p)",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.01,
+      "hi": 100.0,
+      "scale": "log"
+     },
+     "term_note": "ligation; its catalysed part (kappa x catalyst concentration) is beta, its uncatalysed part (spont) is J-like synthesis from food"
+    },
+    {
+     "name": "k_cleave",
+     "meaning": "cleavage rate constant, fixed by definition (time unit tu = 1/k_cleave at T_ref); no scenario key",
+     "unit": "1/tu",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "hydrolytic cleavage (loss of polymer); catalysts speed it equally"
+    },
+    {
+     "name": "kinetics.enhancement (kappa)",
+     "meaning": "catalytic enhancement: e_j = spont_j + kappa*(catalyst concentration)",
+     "unit": "1/rho_p",
+     "value": 1000,
+     "provenance": "assumed",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 10.0,
+      "hi": 10000.0,
+      "scale": "log"
+     },
+     "term_note": "strength of catalysis by existing species"
+    },
+    {
+     "name": "spont",
+     "meaning": "spontaneous (uncatalysed) factor per pair",
+     "unit": "dimensionless",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "uncatalysed ligation from food is supply not made by existing polymer (it equally multiplies cleavage, a lambda); control S2 sets 1e-8 for r2, r4"
+    },
+    {
+     "name": "kinetics.food_exchange (k_food)",
+     "meaning": "food in = k_food*food_conc*Omega; food out = k_food*n_f",
+     "unit": "1/tu",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.1,
+      "hi": 100.0,
+      "scale": "log"
+     },
+     "term_note": "supply of building blocks (and their exchange loss)"
+    },
+    {
+     "name": "kinetics.food_conc",
+     "meaning": "external food concentration",
+     "unit": "rho_p",
+     "value": 0.1,
+     "provenance": "assumed",
+     "term": "J",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.01,
+      "hi": 0.5,
+      "scale": "log"
+     }
+    },
+    {
+     "name": "kinetics.leak (delta)",
+     "meaning": "first-order loss of every species (also applied to the passive shadow)",
+     "unit": "1/tu",
+     "value": 0.01,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.001,
+      "hi": 1.0,
+      "scale": "log"
+     },
+     "term_note": "outflow, degradation"
+    },
+    {
+     "name": "kinetics.scaffold_fraction",
+     "meaning": "Omega0 = frac/(1-frac)*m_div; Omega = Omega0 + m_p*volume_per_monomer",
+     "unit": "dimensionless",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "volume model: growth dilutes concentrations (affects x, not amounts); SPEC fixes Omega0 = 0.05*m_div"
+    },
+    {
+     "name": "volume_per_monomer",
+     "meaning": "volume added per polymer monomer (0 if scaffold_fraction = 1)",
+     "unit": "1/rho_p",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/population.py",
+     "term_note": "volume model"
+    },
+    {
+     "name": "kinetics.Ea_lig_kJ_mol",
+     "meaning": "activation energy of ligation (Arrhenius multiplier)",
+     "unit": "kJ/mol",
+     "value": 50,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "temperature history scales beta/J rates",
+     "provenance_note": "SPEC [H]: house value not yet checked against T-0012"
+    },
+    {
+     "name": "kinetics.Ea_cleave_kJ_mol",
+     "meaning": "activation energy of cleavage",
+     "unit": "kJ/mol",
+     "value": 80,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "temperature history scales lambda",
+     "provenance_note": "SPEC [H]"
+    },
+    {
+     "name": "kinetics.T_ref_K",
+     "meaning": "reference temperature",
+     "unit": "K",
+     "value": 298.15,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": [
+      250,
+      400
+     ]
+    },
+    {
+     "name": "compartment.division_mass (m_div)",
+     "meaning": "polymer mass at which a compartment divides",
+     "unit": "monomers",
+     "value": 1000,
+     "provenance": "assumed",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 100.0,
+      "hi": 100000.0,
+      "scale": "log"
+     },
+     "term_note": "division threshold: produces two units at age 0; with growth sets T_gen ('~3e2 in a 100 nm vesicle at 1 mM, ~3e5 at 1 um')"
+    },
+    {
+     "name": "compartment.partition",
+     "meaning": "a_i ~ Binomial(n_i, 1/2); labels split by count",
+     "unit": null,
+     "value": "binomial",
+     "provenance": "assumed",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "shape of the inheritance kernel beta(x|x')",
+     "provenance_note": "SPEC [A]: modelling choice to be recorded as an assumption claim; BOUNDS 'Proposed for T-0013, not fixed.'"
+    },
+    {
+     "name": "population.size (M)",
+     "meaning": "population kept after serial transfer",
+     "unit": "compartments",
+     "value": 96,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "population cap; the removal itself is lambda (transfer_interval)"
+    },
+    {
+     "name": "population.founders (K)",
+     "meaning": "number of founder lineages (M/K copies each)",
+     "unit": "compartments",
+     "value": 8,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "initial condition"
+    },
+    {
+     "name": "population.burn_in_generations (B)",
+     "meaning": "founders run alone B generations keeping one daughter ('Founders are states the network reaches')",
+     "unit": "generations",
+     "value": 5,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "initial condition",
+     "provenance_note": "SPEC [A]: modelling choice to be recorded as an assumption claim; BOUNDS 'Proposed for T-0013, not fixed.'"
+    },
+    {
+     "name": "population.fusion_rate (f)",
+     "meaning": "per-compartment fusion probability 1-exp(-f*m_fusion*dt) with a uniform partner; contents, labels, shadows add",
+     "unit": "1/tu",
+     "value": 0.01,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.001,
+      "hi": 10.0,
+      "scale": "log"
+     },
+     "term_note": "pairwise coagulation/exchange term outside the linear balance; mixes ancestry and erodes inheritance",
+     "provenance_note": "SPEC [H] 'quiescent vesicles to wet-dry cycling'"
+    },
+    {
+     "name": "population.transfer_interval (tau_T)",
+     "meaning": "every tau_T (or when > 8M) keep M compartments uniformly at random",
+     "unit": "tu",
+     "value": 5.0,
+     "provenance": "assumed",
+     "term": "lambda",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": {
+      "lo": 0.5,
+      "hi": 20.0,
+      "scale": "log"
+     },
+     "term_note": "serial-transfer dilution = washout of units"
+    },
+    {
+     "name": "history.cycle",
+     "meaning": "phases repeat (true) or last phase persists",
+     "unit": null,
+     "value": true,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "history.phases[].duration",
+     "meaning": "phase length (multiple of sync_dt)",
+     "unit": "tu",
+     "value": 5.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "history.phases[].T_K",
+     "meaning": "phase temperature",
+     "unit": "K",
+     "value": 298.15,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": [
+      250,
+      400
+     ]
+    },
+    {
+     "name": "history.phases[].drive_mult",
+     "meaning": "multiplier on ligation",
+     "unit": "dimensionless",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "history.phases[].fusion_mult",
+     "meaning": "multiplier on fusion",
+     "unit": "dimensionless",
+     "value": 1.0,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "T_swing",
+     "meaning": "two-phase temperature swing T_ref +/- T_swing/2",
+     "unit": "K",
+     "value": null,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/sweep.py",
+     "range": {
+      "lo": 0.0,
+      "hi": 40.0,
+      "scale": "linear"
+     },
+     "provenance_note": "SPEC [H] 'diel to hot-spring'"
+    },
+    {
+     "name": "period",
+     "meaning": "cycle period (two half-periods)",
+     "unit": "tu",
+     "value": null,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/sweep.py",
+     "range": {
+      "lo": 0.5,
+      "hi": 50.0,
+      "scale": "log"
+     }
+    },
+    {
+     "name": "a_D",
+     "meaning": "drive swing: drive_mult 1 +/- a_D, mean kept",
+     "unit": "dimensionless",
+     "value": null,
+     "provenance": "assumed",
+     "term": "E",
+     "source_file": "origins-of-organization:simulations/compartment-networks/sweep.py",
+     "range": {
+      "lo": 0.0,
+      "hi": 0.9,
+      "scale": "linear"
+     }
+    },
+    {
+     "name": "numerics.method",
+     "meaning": "tau_leap or ssa",
+     "unit": null,
+     "value": "tau_leap",
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "numerics.epsilon",
+     "meaning": "Cao-Gillespie-Petzold tau-leap bound",
+     "unit": "dimensionless",
+     "value": 0.03,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "range": "(0, 0.1]",
+     "term_note": "numerical; 0.01 for confirmation runs"
+    },
+    {
+     "name": "numerics.sync_dt",
+     "meaning": "synchronization step (<= T_gen/20)",
+     "unit": "tu",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "numerics.test_generation (g)",
+     "meaning": "median generation at which persistence is read; passive old material <= 2^-10",
+     "unit": "generations",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "numerics.replicates (R)",
+     "meaning": "replicates for the exact sign-flip test",
+     "unit": "count",
+     "value": 8,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py"
+    },
+    {
+     "name": "seed",
+     "meaning": "SeedSequence root (streams: network, burn-in, dynamics, shadow, fresh)",
+     "unit": null,
+     "value": 12345,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/scenario.py",
+     "term_note": "numerical"
+    },
+    {
+     "name": "BURN_T_CAP",
+     "meaning": "burn-in gives up after this time",
+     "unit": "tu",
+     "value": 300.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/population.py",
+     "term_note": "numerical [N]"
+    },
+    {
+     "name": "RUN_T_CAP",
+     "meaning": "run truncated after this time",
+     "unit": "tu",
+     "value": 500.0,
+     "provenance": "assumed",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/population.py",
+     "term_note": "numerical [N]"
+    },
+    {
+     "name": "verdict alpha",
+     "meaning": "significance level for p_pass, p_fresh",
+     "unit": null,
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py"
+    },
+    {
+     "name": "verdict min_effect",
+     "meaning": "minimum mean difference d_pass, d_fresh",
+     "unit": "similarity",
+     "value": 0.05,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py"
+    },
+    {
+     "name": "similarity",
+     "meaning": "1 - Bray-Curtis on non-food concentrations",
+     "unit": null,
+     "value": "1 - Bray-Curtis",
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py",
+     "provenance_note": "SPEC [A]: modelling choice to be recorded as an assumption claim; BOUNDS 'Proposed for T-0013, not fixed.'"
+    },
+    {
+     "name": "ancestry threshold",
+     "meaning": "compartment counted for founder k if ancestry_k >= 0.5",
+     "unit": null,
+     "value": 0.5,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py"
+    },
+    {
+     "name": "shadow (passive-transfer null)",
+     "meaning": "founder material moved through the same division, leak, fusion and transfer events with reactions off",
+     "unit": null,
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "null that removes beta: S_pass, d_pass = S_obs - S_pass (ending condition 4 for H2)"
+    },
+    {
+     "name": "fresh (fresh-structure null)",
+     "meaning": "compartments seeded from food only under the same kinetics and history (half-life-3 D-0008, not adopted here)",
+     "unit": null,
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "null that keeps J-made structure but removes inheritance: d_fresh = S_obs - S_fresh"
+    },
+    {
+     "name": "F_old reading condition",
+     "meaning": "persistence read only where old-label share of polymer mass F_old <= 0.01",
+     "unit": "fraction",
+     "value": 0.01,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "isolates beta: 'form kept while material is replaced'"
+    },
+    {
+     "name": "k_turn",
+     "meaning": "-d ln F_old per generation (log-linear fit)",
+     "unit": "1/generation",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py",
+     "term_note": "turnover observable for lambda+dilution (approximate)"
+    },
+    {
+     "name": "J_inc",
+     "meaning": "syn/(m_p*generation): pulse-incorporation reading",
+     "unit": "1/generation",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py",
+     "term_note": "incorporation observable for J+beta (approximate)"
+    },
+    {
+     "name": "x_fus",
+     "meaning": "polymer mass per generation exchanged by fusions between founders' compartments",
+     "unit": "monomers/generation",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py",
+     "term_note": "fusion exchange observable"
+    },
+    {
+     "name": "phi_cat",
+     "meaning": "cat_prop/all_prop: catalysed share of ligation propensity",
+     "unit": "fraction",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/observe.py",
+     "term_note": "share of production that is beta (catalysed) vs J (spontaneous)"
+    },
+    {
+     "name": "threshold rule",
+     "meaning": "breakpoint model beats best smooth model by dAIC >= 10 over >= 2 decades of drive",
+     "unit": "dAIC",
+     "value": 10,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "decision rule (shared vocabulary section 4a)"
+    },
+    {
+     "name": "sharpness rule",
+     "meaning": "Delta_fresh rises from <= 10% to >= 90% of max within one decade",
+     "unit": "fraction",
+     "value": [
+      0.1,
+      0.9
+     ],
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "decision rule"
+    },
+    {
+     "name": "n0 (control 4)",
+     "meaning": "molecules per uM in volume V: 602.214*V/um3",
+     "unit": "molecules/uM",
+     "value": 602.214,
+     "provenance": "literature",
+     "term": "other",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "unit bridge (Avogadro scaling) for the C-0001 large-number limit"
+    },
+    {
+     "name": "f_half expectation (control 1)",
+     "meaning": "catalysis per species at which P(RAF) crosses 0.5; expected in [1,2]",
+     "unit": "pairs per species",
+     "value": [
+      1,
+      2
+     ],
+     "provenance": "literature",
+     "term": "beta",
+     "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+     "term_note": "RAF emergence threshold",
+     "provenance_note": "Hordijk & Steel 2004; Hordijk, Kauffman & Steel 2011 'cited from memory'; expected outcomes are [H] until T-0012"
+    }
+   ]
+  },
+  {
+   "repo": "fate-of-carbon",
+   "model": "iron isotope exchange accounting for ferrihydrite-organic coprecipitates and natural flocs (analysis/iron_exchange.py; ThomasArrigo et al. 2017, 2018; Zhou et al. 2018; C-0007..C-0016, C-0019, C-0020)",
+   "balance_mapping": "n = solid iron in a mineral form (x = phase, C:Fe). Added 57Fe-enriched Fe(II) is J; old iron leaving to solution is lambda (lower bound: 'iron that left and returned is not counted'); new iron incorporated while the ferrihydrite form persists beyond what old iron can account for is the beta-like quantity (form passed to new material). The even-mixing 'exchanged share' is an observation model O, not a measurement.",
+   "parameters": [
+    {
+     "name": "x (mixed_share)",
+     "meaning": "x = N_added (f_spike - f) / (N_solid (f - f_solid)): share of solid Fe that would have to be mixed evenly with added Fe",
+     "unit": "%",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py",
+     "term_note": "observation model mapping dissolved label to an 'exchanged share'; >100% in 8 of 18 pairs (C-0007)",
+     "provenance_note": "model assumption C-0007; equation reproduces the 56 values printed by ThomasArrigo 2017 (C-0008)"
+    },
+    {
+     "name": "f_solid",
+     "meaning": "57Fe fraction of the solid's iron before reaction (natural abundance)",
+     "unit": "% 57Fe",
+     "value": 2.12,
+     "provenance": "literature",
+     "term": "O",
+     "source_file": "fate-of-carbon:claims/C-0020.md",
+     "term_note": "end-member of label accounting",
+     "provenance_note": "taken by the source from its 2017 study (measured 2.04-2.12 there), not measured for these solids; assumption C-0020"
+    },
+    {
+     "name": "f_spike",
+     "meaning": "57Fe fraction of the added iron",
+     "unit": "% 57Fe",
+     "value": 95.08,
+     "provenance": "measured",
+     "term": "J",
+     "source_file": "fate-of-carbon:data/thomasarrigo2018/table-s3.csv",
+     "term_note": "label of the supplied material"
+    },
+    {
+     "name": "N_added (Fe(II) dose)",
+     "meaning": "dissolved Fe(II) added",
+     "unit": "mmol/L",
+     "value": {
+      "2018": [
+       0.5,
+       1.0,
+       5.0
+      ],
+      "2017": [
+       0.1,
+       1.0
+      ]
+     },
+     "provenance": "measured",
+     "term": "J",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py",
+     "term_note": "supply of new material",
+     "provenance_note": "experimental doses as printed (2017: 'under one percent of the iron of the solid')"
+    },
+    {
+     "name": "N_solid",
+     "meaning": "solid iron present",
+     "unit": "mmol/L",
+     "value": {
+      "2018": 10,
+      "2017": "solid-to-solution 2 g/L"
+     },
+     "provenance": "measured",
+     "term": "other",
+     "source_file": "fate-of-carbon:claims/C-0010.md",
+     "term_note": "the stock n itself (not a rate)"
+    },
+    {
+     "name": "f (dissolved)",
+     "meaning": "57Fe fraction in dissolved Fe over time",
+     "unit": "% 57Fe",
+     "value": null,
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "fate-of-carbon:data/thomasarrigo2018/isotopes.csv",
+     "term_note": "label readout"
+    },
+    {
+     "name": "f (solid, end)",
+     "meaning": "57Fe fraction in the solid at 840 h (2018) / 168 h (2017)",
+     "unit": "% 57Fe",
+     "value": null,
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "fate-of-carbon:data/thomasarrigo2018/isotopes.csv",
+     "term_note": "label readout inside the solid"
+    },
+    {
+     "name": "new_share / old_share",
+     "meaning": "(f - f_solid)/(f_spike - f_solid) and its complement: two-end-member accounting without a mixing model (D-0002 point 7)",
+     "unit": "fraction",
+     "value": null,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py",
+     "term_note": "model-free split of new (J/beta) vs old material"
+    },
+    {
+     "name": "reaction time",
+     "meaning": "hours sampled: 2018 6, 24, 72, 168, 336, 840 h; 2017 3-168 h; Zhou 14 d",
+     "unit": "h",
+     "value": {
+      "2018": [
+       6,
+       24,
+       72,
+       168,
+       336,
+       840
+      ],
+      "2017_end": 168
+     },
+     "provenance": "measured",
+     "term": "a",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py",
+     "term_note": "time since exposure to new material (age of the exchange)"
+    },
+    {
+     "name": "pH",
+     "meaning": "solution pH",
+     "unit": null,
+     "value": {
+      "2018": 7,
+      "2017": [
+       7,
+       5.5
+      ]
+     },
+     "provenance": "measured",
+     "term": "E",
+     "source_file": "fate-of-carbon:claims/C-0013.md"
+    },
+    {
+     "name": "carbon content",
+     "meaning": "total C % dry mass and C:Fe mol/mol per solid",
+     "unit": {
+      "C": "% dry mass",
+      "C:Fe": "mol/mol"
+     },
+     "value": {
+      "Fh": [
+       0.1,
+       0.01
+      ],
+      "Fh-PGA_0.05": [
+       0.6,
+       0.05
+      ],
+      "Fh-PGA_0.7": [
+       6.7,
+       0.68
+      ],
+      "Fh-PGA_1.2": [
+       11.5,
+       1.19
+      ],
+      "Floc 5S": [
+       18.1,
+       2.18
+      ],
+      "Fh-PGA_2.5": [
+       16.7,
+       2.47
+      ]
+     },
+     "provenance": "measured",
+     "term": "x",
+     "source_file": "fate-of-carbon:claims/C-0009.md",
+     "term_note": "composition coordinate that modulates retention"
+    },
+    {
+     "name": "ferrihydrite kept",
+     "meaning": "XRD ferrihydrite fraction at an hour / at zero hours",
+     "unit": "%",
+     "value": null,
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py",
+     "term_note": "form (structure) observable"
+    },
+    {
+     "name": "Moessbauer site shares (5 K)",
+     "meaning": "share of 57Fe signal per site class (Table S11)",
+     "unit": "%",
+     "value": null,
+     "provenance": "measured",
+     "term": "O",
+     "source_file": "fate-of-carbon:claims/C-0011.md",
+     "term_note": "second observation of where new iron sits; read as Fe shares under assumption C-0019"
+    },
+    {
+     "name": "ROUNDING",
+     "meaning": "printed precision of isotope fractions",
+     "unit": "% or fraction",
+     "value": 0.005,
+     "provenance": "assumed",
+     "term": "O",
+     "source_file": "fate-of-carbon:analysis/iron_exchange.py"
+    }
+   ]
+  }
+ ],
+ "carbon_road": [
+  {
+   "step": "atom",
+   "grade": "calculation",
+   "grade_in_four_level_scheme": "calculation only (outside the four grades)",
+   "marks": {
+    "calculation": [
+     "fate-of-carbon:claims/C-0017.md",
+     "fate-of-carbon:claims/C-0023.md",
+     "fate-of-carbon:claims/C-0067.md"
+    ]
+   },
+   "note": "holds by arithmetic; no process observed",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "one-carbon",
+   "grade": "earth",
+   "grade_in_four_level_scheme": "found where nothing lives (on the Earth)",
+   "marks": {
+    "earth": [
+     "fate-of-carbon:claims/C-0044.md",
+     "fate-of-carbon:claims/C-0073.md"
+    ],
+    "space": [
+     "fate-of-carbon:claims/C-0043.md"
+    ],
+    "laboratory": [
+     "fate-of-carbon:claims/C-0046.md"
+    ]
+   },
+   "note": "earth: Lost City methane (C-0044; but C-0079 records a living rival on 14C-free carbon), Kidd Creek formate (C-0073)",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "small-compounds",
+   "grade": "earth",
+   "grade_in_four_level_scheme": "found where nothing lives (on the Earth)",
+   "marks": {
+    "earth": [
+     "fate-of-carbon:claims/C-0027.md",
+     "fate-of-carbon:claims/C-0045.md"
+    ],
+    "space": [
+     "fate-of-carbon:claims/C-0041.md",
+     "fate-of-carbon:claims/C-0042.md",
+     "fate-of-carbon:claims/C-0050.md"
+    ],
+    "laboratory": [
+     "fate-of-carbon:claims/C-0028.md",
+     "fate-of-carbon:claims/C-0047.md",
+     "fate-of-carbon:claims/C-0048.md",
+     "fate-of-carbon:claims/C-0049.md",
+     "fate-of-carbon:claims/C-0051.md",
+     "fate-of-carbon:claims/C-0077.md"
+    ]
+   },
+   "note": "earth: Atlantis Massif aromatic amino acids (C-0027), Lost City C2-C4 (C-0045)",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "chains",
+   "grade": "space",
+   "grade_in_four_level_scheme": "found where nothing lives (beyond the Earth)",
+   "marks": {
+    "space": [
+     "fate-of-carbon:claims/C-0068.md"
+    ],
+    "laboratory": [
+     "fate-of-carbon:claims/C-0029.md",
+     "fate-of-carbon:claims/C-0052.md",
+     "fate-of-carbon:claims/C-0053.md",
+     "fate-of-carbon:claims/C-0054.md"
+    ]
+   },
+   "note": "space mark rests on one report (C-0068) that a later search did not confirm (C-0069); without it the best grade is laboratory",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "bodies",
+   "grade": "laboratory",
+   "grade_in_four_level_scheme": "made in a laboratory without biological material",
+   "marks": {
+    "laboratory": [
+     "fate-of-carbon:claims/C-0055.md",
+     "fate-of-carbon:claims/C-0056.md",
+     "fate-of-carbon:claims/C-0057.md",
+     "fate-of-carbon:claims/C-0071.md",
+     "fate-of-carbon:claims/C-0074.md",
+     "fate-of-carbon:claims/C-0075.md"
+    ]
+   },
+   "note": "laboratory only; Tagish Lake globules recorded but not placed (C-0070); Yellowstone vesicles need added amphiphiles (C-0071)",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "keeping",
+   "grade": "laboratory",
+   "grade_in_four_level_scheme": "made in a laboratory without biological material",
+   "marks": {
+    "laboratory": [
+     "fate-of-carbon:claims/C-0058.md"
+    ],
+    "with-life": [
+     "fate-of-carbon:claims/C-0010.md"
+    ]
+   },
+   "note": "laboratory: fuel-driven assembly (C-0058); with-life: ferrihydrite-polygalacturonic acid coprecipitate (C-0010, iron exchange)",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "copied",
+   "grade": "laboratory",
+   "grade_in_four_level_scheme": "made in a laboratory without biological material",
+   "marks": {
+    "laboratory": [
+     "fate-of-carbon:claims/C-0032.md",
+     "fate-of-carbon:claims/C-0033.md",
+     "fate-of-carbon:claims/C-0034.md",
+     "fate-of-carbon:claims/C-0035.md",
+     "fate-of-carbon:claims/C-0040.md",
+     "fate-of-carbon:claims/C-0059.md",
+     "fate-of-carbon:claims/C-0060.md",
+     "fate-of-carbon:claims/C-0063.md"
+    ],
+    "with-life": [
+     "fate-of-carbon:claims/C-0030.md",
+     "fate-of-carbon:claims/C-0031.md",
+     "fate-of-carbon:claims/C-0061.md"
+    ]
+   },
+   "note": "C-0061 moved laboratory -> with-life because the supplied RNA was made with a cell-produced enzyme; copying incubation itself protein-free",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "variation",
+   "grade": "with-life",
+   "grade_in_four_level_scheme": "made only with biological material",
+   "marks": {
+    "with-life": [
+     "fate-of-carbon:claims/C-0036.md",
+     "fate-of-carbon:claims/C-0062.md",
+     "fate-of-carbon:claims/C-0064.md",
+     "fate-of-carbon:claims/C-0065.md",
+     "fate-of-carbon:claims/C-0076.md"
+    ]
+   },
+   "note": "no mark without living things ('provisionally, until the choice T-0019 is made')",
+   "source_file": "fate-of-carbon:build/paper.md"
+  },
+  {
+   "step": "lineage",
+   "grade": "with-life",
+   "grade_in_four_level_scheme": "made only with biological material",
+   "marks": {
+    "with-life": [
+     "fate-of-carbon:claims/C-0066.md"
+    ]
+   },
+   "note": "with-life only (minimal cell, C-0066)",
+   "source_file": "fate-of-carbon:build/paper.md"
+  }
+ ],
+ "measured_numbers": [
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in solid from solid 57Fe, 840 h, 5.0 mmol/L Fe(II) (Fh-PGA_1.2; Fh-PGA_2.5)",
+   "value": "36.7 (36.5-36.9) %; 32.6 (31.9-33.3) % of solid Fe",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "note": "material replaced while ferrihydrite form persists; also bounds J incorporated"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron by balance (added Fe no longer dissolved)",
+   "value": "32.5 %; 32.7 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "old iron of solid now dissolved (lower bound on loss)",
+   "value": "20.0 %; 14.1 % of initial solid Fe",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "note": "'iron that left and returned is not counted'"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite by XRD at end, % of phases fitted",
+   "value": "84.85; 93.68",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "note": "form retained (x)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite end/start",
+   "value": "86.2 %; 93.8 %",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "most of solid Fe that can still be old",
+   "value": "63.3 %; 67.4 %",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite by XRD beyond what old iron can account for",
+   "value": "+21.6; +26.3 points",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "note": "form carried by new material (persistence of form while material replaced)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron at lower doses (0.5; 1.0 mmol/L)",
+   "value": "4.9 and 4.9 %; 9.9 and 8.8 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite beyond old iron at 1.0 mmol/L",
+   "value": "4.4 and 7.6 points (within 0.5 point at 0.5 mmol/L)",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "pairs (of 18) where ferrihydrite exceeds old iron by > 1 point",
+   "value": "4",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "even-mixing share (model, C-0007) Fh-PGA_1.2; Fh-PGA_2.5 at 5.0 mmol/L; Fh-PGA_2.5 at 0.5, 1.0",
+   "value": "86.7 %; 84.5 %; 95.4 and 89.0 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "adsorbed Fe(II) share of 57Fe (Moessbauer) at highest dose",
+   "value": "5.4 %; 9.7 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "note": "supplied but not incorporated"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Moessbauer lepidocrocite-like signal (Fh-PGA_1.2 @1.0, 5.0; Fh-PGA_2.5 @0.5, 1.0, 5.0)",
+   "value": "34.2, 53.4, 38.7, 33.6, 38.7 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "XRD lepidocrocite at 840 h for same spectra",
+   "value": "0.12, 4.34, 0.04, 0.11, 0.00 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "added iron as share of solid 57Fe",
+   "value": "83.1, 96.3, 69.7, 81.3, 95.6 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in lepidocrocite-like sites, highest dose",
+   "value": "18.9-20.4 %; 11.7-13.2 % of solid Fe",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0011.md",
+   "note": "new material not taking the old form"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in ferrihydrite-or-goethite-like sites, highest dose",
+   "value": "10.8-12.2 %; 12.6-14.2 % of solid Fe",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0011.md",
+   "note": "upper bound on new material that took the old form"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Fe(III)-S3 poorly ordered site signal at highest dose",
+   "value": "9.3 %; 10.1 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "natural floc 5S composition",
+   "value": "18.1 % C dry mass; C:Fe 2.18; start 56.50 % ferrihydrite, 35.71 % lepidocrocite, 6.23 % goethite",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc ferrihydrite at 840 h (0.5, 1.0, 5.0 mmol/L)",
+   "value": "60.27, 59.83, 57.73 %",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc lepidocrocite at 840 h",
+   "value": "28.70, 28.98, 19.72 %",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc new iron from solid 57Fe",
+   "value": "5.7, 10.9, 32.1 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc new iron by balance",
+   "value": "4.6, 8.7, 27.4 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc old iron now dissolved",
+   "value": "3.0, 3.9, 16.2 %",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc ferrihydrite vs most old iron can account for",
+   "value": "-34.0, -29.2, -10.1 points",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0012.md",
+   "note": "negative: old iron suffices; no inheritance by new material required"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc even-mixing share (model)",
+   "value": "45.9, 46.1, 44.1 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc share / share of ferrihydrite without carbon",
+   "value": "0.34, 0.38, 0.26 (0.46, 0.46, 0.44 with Fh held at 100 %)",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc iron recovered at end",
+   "value": "55, 57, 65 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc Moessbauer lepidocrocite-like share of 57Fe before / after",
+   "value": "33.0 % / 72.5, 73.2, 61.5 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc new iron in lepidocrocite-like sites",
+   "value": "3.6-5.7, 7.5-9.5, 19.2-20.7 %",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "2017 added Fe as % of solid Fe (Fh; coprecipitate; floc 5S; floc 5L)",
+   "value": "0.51; 0.88; 0.72; 0.88 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "2017 exchanged share after 168 h, pH 7, 0.1 mmol/L (authors' even-mixing measure)",
+   "value": "75.7; 9.2; 21.9; 24.6 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0013.md",
+   "note": "constrains beta/lambda only through C-0007 model"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "2018 coprecipitate exchanged share by supply 0.5, 1.0, 5.0 mmol/L at 168 h; at 840 h",
+   "value": "85.6, 76.9, 77.0 %; 95.4, 89.0, 84.5 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0013.md",
+   "note": "'what moves it is how much iron was supplied and for how long'"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ratio to ferrihydrite alone at 840 h",
+   "value": "0.71, 0.72, 0.49",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite alone, 5.0 mmol/L, 840 h, even-mixing share",
+   "value": "171.4 % (impossible as a share)",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "pH 5.5 low supply exchanged share (Fh; floc 5S)",
+   "value": "10.0 %; 13.9 %",
+   "constrains_term": "E",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc runs exchanged share (7 runs)",
+   "value": "29.7; 45.9, 46.1, 44.1; 21.9, 24.6, 13.9 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "model-free at low supply, 168 h: solid Fe in solution (Fh; coprecipitate)",
+   "value": "0.10 %; 0.46 %",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "model-free at low supply, 168 h: new iron in solid (Fh; coprecipitate)",
+   "value": "0.38 %; 0.70 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "coprecipitate composition 2018",
+   "value": "167 mg C and 314 mg Fe per g (315 in 2017)",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite end/start at 840 h by solid (0.5, 1.0, 5.0 mmol/L)",
+   "value": {
+    "Fh": [
+     25.1,
+     24.7,
+     24.0
+    ],
+    "Fh-PGA_0.05": [
+     10.0,
+     19.9,
+     30.1
+    ],
+    "Fh-PGA_0.7": [
+     57.0,
+     56.2,
+     48.3
+    ],
+    "Fh-PGA_1.2": [
+     97.0,
+     95.9,
+     86.2
+    ],
+    "Floc 5S": [
+     106.7,
+     105.9,
+     102.2
+    ],
+    "Fh-PGA_2.5": [
+     95.0,
+     98.9,
+     93.8
+    ]
+   },
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0009.md",
+   "note": "retention of form rises with carbon (x-dependence)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "rank correlation carbon vs ferrihydrite kept (C per Fe; C per dry mass)",
+   "value": "+0.77, +0.89, +0.94; +0.89, +0.94, +1.00",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0009.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "rank correlation approach-to-even-mixing vs ferrihydrite kept",
+   "value": "-0.66, -0.77, -1.00",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0009.md",
+   "note": "ranks cannot separate the two readings"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "even-mixing share > 100 % at last hour",
+   "value": "8 of 18 solid/dose pairs; other ten 44-95 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0007.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "reproduction of ThomasArrigo 2017 printed exchange",
+   "value": "56 values within 0.5 points, 51 within 0.1; largest diff 0.47 (source SD 9.2 points)",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0008.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "2017 last-hour exchange printed / recomputed",
+   "value": {
+    "5S 0.1 pH7": [
+     21.9,
+     21.96
+    ],
+    "5L 0.1 pH7": [
+     24.6,
+     24.5
+    ],
+    "Fh 0.1 pH7": [
+     75.7,
+     75.27
+    ],
+    "copr 0.1 pH7": [
+     9.2,
+     9.17
+    ],
+    "5S 0.1 pH5.5": [
+     13.9,
+     13.92
+    ],
+    "Fh 0.1 pH5.5": [
+     10.0,
+     10.03
+    ],
+    "5S 1.0 pH7": [
+     29.7,
+     29.79
+    ],
+    "Fh 1.0 pH7": [
+     89.0,
+     88.53
+    ]
+   },
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0008.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "57Fe fraction of solids at start in 2017 study (5S, 5L, Fh, coprecipitate)",
+   "value": "2.09, 2.12, 2.04, 2.10 %",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0020.md",
+   "note": "with 2.04 in place of 2.12 new iron moves by < 0.1 point"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "added iron 57Fe fraction; whole-system even-mixing 57Fe at 0.5, 1.0, 5.0 mmol/L",
+   "value": "95.08 %; 6.55, 10.57, 33.11 %",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:data/thomasarrigo2018/table-s3.csv"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Zhou 2018 measured C:Fe (PP HA, ES HA, PP FA, SR NOM, SR FA) and end mineral",
+   "value": "1.6, 1.6 (goethite); 1.4, 1.2, 1.1 (ferrihydrite)",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0014.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Zhou goethite after 14 d in the two humic solids",
+   "value": "56.52 %; 72.05 %",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0014.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Zhou SR NOM solid after 14 d: even-mixing share; model-free new iron; old Fe in solution; in extract",
+   "value": "88.2 % (82.2-94.9; printed 85 +/- 3); 17.2 %; 5.7 %; 6.4 %",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0014.md",
+   "note": "exchange with form (ferrihydrite) retained"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Zhou printed carbon % vs recomputed with whole organic matter",
+   "value": "printed 11.3-17.7 %; 1.4-2.2 points lower with whole OM; non-C mass 40-49 % of OM",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0015.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "carbon of all iron solids read",
+   "value": "0.1, 0.6, 6.7, 11.5, 16.7, 18.1, 21.8 % dry mass; C:Fe < 0.01 to 3.22 (ThomasArrigo), 1.1-1.6 (Zhou)",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0016.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "goethite Fe exchanged over 30 days, form and size unchanged (Handler 2009)",
+   "value": "near-complete",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0037.md",
+   "note": "form kept while material replaced; or rebuilt (alt. explanation)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "goethite Fe exchanged at pH 7.5; at pH 5.0 (Handler 2014)",
+   "value": "~90 %; less than surface-atom share",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0038.md",
+   "note": "nano 81x11 nm ~110 m2/g and micro 590x42 nm ~40 m2/g alike; pH is E"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "RNA strands on rock glass: length; rate",
+   "value": "100-300 nt; 2e-3 pmol triphosphate per h per g glass at 25 C, pH 7.5; strands lasted months",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0029.md",
+   "note": "months persistence bounds lambda"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "activated monomers on minerals vs in solution: max chain length",
+   "value": "up to 55 units vs ~10 units",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0052.md",
+   "note": "'water breaks the joins as they form' (hydrolysis)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "COS-mediated peptide yield",
+   "value": "up to 80 % within minutes to hours, room temperature",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0053.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "formate, methanol from CO2+H2 on vent minerals at 100 C",
+   "value": "formate up to 200 mM; methanol up to 100 uM",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0046.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "acetate, pyruvate from CO2+H2 on vent minerals",
+   "value": "acetate up to 100 uM; pyruvate up to 10 uM",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0047.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Kidd Creek formate and acetate",
+   "value": "formate 480-1000 umol/L; acetate 1200-1900 umol/L",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0073.md",
+   "note": "standing stock; J only via a turnover model"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "acetate residence time and turnover (Kidd Creek; Birchtree)",
+   "value": "< 1 Myr; production = consumption > 1 nmol/L/yr (Kidd Creek), > 0.1 nmol/L/yr (Birchtree); exchange half-time 250,000 +/- 70,000 yr",
+   "constrains_term": "lambda",
+   "source_file": "fate-of-carbon:claims/C-0072.md",
+   "note": "only under steady state (lambda*n = J)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "glycylglycine in meteorites (Yamato-791198; Murchison); cyclic",
+   "value": "11 and 4 pmol/g; cyclic 18 and 23 pmol/g",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0068.md",
+   "note": "not confirmed by C-0069"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Lost City F14C: squalene, phytanic acid, PMIs, bacterial FAs; methane",
+   "value": "0.17; 0.22; 0.24-0.49; 0.13-0.68; methane 0.002-0.006",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0079.md",
+   "note": "'dead radiocarbon cannot separate a non-living source from living things on the same carbon'"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Bennu: amino acids of the 20 used by life; N-bearing compounds",
+   "value": "14 of 20; about 10,000 kinds; non-protein amino acids near-racemic",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0042.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ligase ribozyme self-copy: length; fidelity; yield",
+   "value": "45 nt; 94.1 % correct nucleotides; ~0.2 % in 72 days",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0034.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "peptide self-replication order in template",
+   "value": "initial rate ~ (template)^(1/2) (parabolic); 32-mer from 15 + 17",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0060.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "cross-catalytic RNA enzymes doubling time",
+   "value": "about 1 hour, exponential, continued indefinitely",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0061.md",
+   "note": "supplied RNA made with a cell-produced enzyme (with-life)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "recombinant replicators after 20 transfers",
+   "value": "93 of 100 sequenced clones",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0062.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "viroid mutation rate",
+   "value": "1 per 400 per site",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0064.md",
+   "note": "copying fidelity: off-diagonal part of beta(x|x')"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "crystal handedness in stirred solution",
+   "value": "99.7 % of crystals of one sample same form",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0039.md",
+   "note": "autocatalytic secondary nucleation"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "minimal genome",
+   "value": "531 kbp; 473 genes; 149 unknown function",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0066.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Q-beta-free T7 polymerase de novo strands",
+   "value": "60-120 units, differing from sample to sample",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0031.md",
+   "note": "copied with-life"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "RNA replicase-encoding population after long serial evolution",
+   "value": "5 coexisting lineages",
+   "constrains_term": "beta",
+   "source_file": "fate-of-carbon:claims/C-0036.md",
+   "note": "variation with-life"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Murchison soluble organic matter",
+   "value": "tens of thousands of molecular compositions",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0041.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "pyruvate + glyoxylate with Fe(II): Krebs intermediates; amino acids with hydroxylamine and Fe0",
+   "value": "9 of 11; 4 amino acids",
+   "constrains_term": "J",
+   "source_file": "fate-of-carbon:claims/C-0051.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "lake article sizes after binder (text vs spreadsheet)",
+   "value": "3.2 um in text = 3168 nm source mean at 6 mmol/L; other means 7.4, 5.1, 4.1, 1.6 um not in text",
+   "constrains_term": "O",
+   "source_file": "fate-of-carbon:claims/C-0006.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "carbon share of E. coli dry mass (prompt, not found in source)",
+   "value": "about 48 %",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0018.md",
+   "note": "status open; reference biomass only"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "dissolved organic carbon of lake waters (Reche 2025)",
+   "value": "18.2 and 4.2 mg/L",
+   "constrains_term": "E",
+   "source_file": "fate-of-carbon:claims/C-0002.md",
+   "note": "of the water, not of the particles"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "DOC of five waters (soil; seawater; Jiaoxi; Wulai; YMS)",
+   "value": "3.206; 0.547; 1.520; 1.436; 14.415 ppm",
+   "constrains_term": "E",
+   "source_file": "fate-of-carbon:claims/C-0003.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "EDTA series: mean size at 2, 4, 6, 8, 10 mmol/L",
+   "value": "7206, 5261, 3178, 4048, 1720 nm (source means 7423, 5103, 3168, 4112, 1649)",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0004.md",
+   "note": "rank correlation -0.886 (means), -0.788 (medians); permutation p 0.00162, 0.01085; 2 mmol/L = 41 x Ca+Fe (0.049 mmol/L)"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "smallest size after binder vs start",
+   "value": "1674 / 1257 / 1606 nm vs 543 nm (SE 117) at start; 2445 nm after day 1",
+   "constrains_term": "x",
+   "source_file": "fate-of-carbon:claims/C-0005.md",
+   "note": "structure kept (size); no exchange traced"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Matreux chamber profiles: endpoint log-linear vs uniform MAE",
+   "value": "0.1445 vs 0.2499 (normalization-only 0.1798; straight line 0.4672)",
+   "constrains_term": "O",
+   "source_file": "origins-of-organization:claims/C-0002.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Frantz Fig. 4 forecast vs held-out 24 h",
+   "value": "model MAE 0.36570; 12 h reference 0.13000; threshold 0.13505 plotted log units",
+   "constrains_term": "lambda",
+   "source_file": "origins-of-organization:claims/C-0005.md",
+   "note": "single age-independent release rate fails against an older layer; unresolved under extraction clause"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Frantz 12 h / 1 h calibration marker re-read",
+   "value": "-0.23 -> about -0.145 (declared bound +/- 0.04); MAE 0.3657 -> 0.3625",
+   "constrains_term": "O",
+   "source_file": "origins-of-organization:claims/C-0005.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Frantz audit finite intervals",
+   "value": "7 of 16 preparation/time combinations; region near 1 h spans -0.17578125 to -0.0546875",
+   "constrains_term": "O",
+   "source_file": "origins-of-organization:claims/C-0011.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Project LIFE well carry-over against passive-transfer null",
+   "value": "-0.001 A400",
+   "constrains_term": "beta",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "note": "cited from sibling project"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Project LIFE descendant trait retention",
+   "value": "0 nN against required 1 nN",
+   "constrains_term": "beta",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "note": "cited from sibling project"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Project LIFE detection: camera arrivals; tracking; mineral false-call",
+   "value": "50 % vs 80 % required; 36 % vs 50 %; 7 % vs 5 % limit",
+   "constrains_term": "O",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "note": "cited from sibling project"
+  }
+ ],
+ "identifiability_statements": [
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta: inheritance not identifiable from a mass balance",
+   "quote": "Provenance can begin with old/new tracer fractions. Molecular ancestry needs an explicit rule for assigning parent material through reactions. A mass balance alone cannot establish that assignment.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta/lambda must be put in, not discovered",
+   "quote": "At chamber scale, transport moves material and chosen reaction laws transform it. A reaction missing from that vocabulary cannot be discovered by refining the grid.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs imposed J",
+   "quote": "If a biological response matters, implement a substrate-dependent rate with an identifiable capacity, stoichiometric products and a measured response time. Distinguish an imposed feedback from a property that emerges in the simulation.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs J: self-maintenance failure mode",
+   "quote": "A control fixes secretion or catalytic activity at its measured baseline. | Apparent self-maintenance is entirely supplied by a programmed source or by old catalyst.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: non-unique inverse",
+   "quote": "One arbitrary reconstruction silently determines the result. Compare an ensemble of lifts if the inverse is ambiguous.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "Distinguish instrument noise, parameter uncertainty, numerical error and uncertainty about the process law. Sweep independently supported ranges and compare competing laws on held-out observables. If both fit, identify a time point, label or spatial fraction that separates them. Preserve non-identifiability as a result.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: projection hides rate-determining covariance",
+   "quote": "The depth average of AB is the product of the depth averages **plus their covariance along depth**. Two samples with the same projected A and B therefore have different initial rates if their high concentrations occur in the same or different layers.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: dependence of observations",
+   "quote": "The 56 values share normalization and samples. They cannot be treated as 56 independent laboratory replicates.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O/transport: shape fit does not identify mechanism",
+   "quote": "Normalization links the two interior fractions to the endpoints. Species share chamber conditions. Endpoint interpolation tests profile shape, and does not establish a causal transport mechanism.",
+   "source_file": "origins-of-organization:claims/C-0002.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: no cohort (old/fresh) resolution",
+   "quote": "These are aggregate measurements. They do not identify individual particle paths or old and fresh material.",
+   "source_file": "origins-of-organization:data/matreux/README.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "x: imposed state",
+   "quote": "The distribution along depth is an imposed input. The output follows from that distribution and nonlinear kinetics. It does not give the distribution for a real chamber.",
+   "source_file": "origins-of-organization:claims/C-0001.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0003",
+   "quote": "In the synthetic I-0002 spatial transport runs, the initial substrate, inlet composition, imposed velocity and diffusivity are uniform along the depth axis of the chamber.",
+   "source_file": "origins-of-organization:claims/C-0003.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "numerical: agreement is not accuracy",
+   "quote": "Both implementations use the same upwind discretization. At fixed dt, the maximum difference between the 16-cell field and the block-averaged 32-cell field was 0.06422 µM after rounding. Agreement at a fixed mesh therefore gives limited information about spatial accuracy.",
+   "source_file": "origins-of-organization:claims/C-0004.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda/J: synthetic only",
+   "quote": "Both engines assume the same imposed velocity, diffusivity and synthetic reaction laws. Agreement tests numerical implementation for this chamber. Testing a material or organism requires measured inputs and a held-out observation.",
+   "source_file": "origins-of-organization:simulations/pulse-wash/README.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda: fitted rate is effective, not material",
+   "quote": "A fitted `koff_A` in an idealized interpretation is an effective timescale unless independent measurements establish a material desorption constant.",
+   "source_file": "origins-of-organization:simulations/surface-exchange/README.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0006: age-independent lambda",
+   "quote": "For I-0003's forecast only, old PS-h in the liquid is set to zero immediately after replacement by PS-d, old PS-h cannot rebind, and its normalized wall amount decays at one effective rate shared across 30-minute, 6-hour, 12-hour and 24-hour preparations.",
+   "source_file": "origins-of-organization:claims/C-0006.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda: washout geometry unidentifiable",
+   "quote": "The paper does not report chamber flow, volume or run-specific starting excess needed to identify a finite-flow geometry.",
+   "source_file": "origins-of-organization:claims/C-0006.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs rebinding confounded",
+   "quote": "A finite fluid residence time can permit old-chain readsorption, and aging can change chain conformation, site accessibility or effective release rates. These alternatives can change the normalized signal without changing the amount of incoming fresh material in the manner assumed here.",
+   "source_file": "origins-of-organization:claims/C-0006.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs transport/rebinding",
+   "quote": "The extracted difference could partly reflect reading error or an age-dependent release process absent from the one-rate ideal limit. Controlled flow/volume and simultaneous old/new surface signals would distinguish transport/rebinding from a changed wall-release law. The numerical fit alone does not establish a material-rate constant or fresh-material uptake.",
+   "source_file": "origins-of-organization:claims/C-0005.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs rebinding",
+   "quote": "Different preparation ages can change the old-polymer loss curve because surface-bound chains change their release behavior, or because old chains occupy different fractions of the liquid and rebind during replacement. The 0.3 one-rate ideal limit cannot distinguish these mechanisms using only normalized old-wall excess.",
+   "source_file": "origins-of-organization:questions/Q-0006.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) non-identifiability",
+   "quote": "Flow-dependent wall loss with recovered old label in bulk/effluent supports transport or rebinding as a contributor. An age-dependent difference persisting after measured state and transport are accounted for is consistent with changed surface kinetics. Both may coexist; neither wall loss alone nor a failed forecast uniquely identifies aging. If the measured errors allow both explanations, the result remains non-identifiable.",
+   "source_file": "origins-of-organization:docs/MEASUREMENT_PLAN_06.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "If the measured series and uncertainties allow both explanations, retain the non-identifiability and specify the next measurement that would separate them.",
+   "source_file": "origins-of-organization:docs/MEASUREMENT_PLAN_04.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "If both fit within error, record the remaining non-identifiability.",
+   "source_file": "origins-of-organization:OPEN_QUESTIONS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "sensitivity is not identifiability",
+   "quote": "This is sensitivity to the fixed, full-history perturbation; it is not empirical parameter uncertainty, identifiability, a fitted confidence interval, monotonicity or global dominance.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs lambda(E)",
+   "quote": "T-0008's age-by-flow measurements remain needed to distinguish transport/rebinding from age-dependent release.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "memory carried by state only",
+   "quote": "The synthetic histories differ in residual state; the accepted identical-state restart control has the same response under every history label. No new history-memory or aging mechanism is established.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "memory kernel vs state",
+   "quote": "The deterministic well-mixed model carries history through its current inventories and parameters; history names have no physical action. This control does not show that real surfaces have no hidden history-dependent state.",
+   "source_file": "origins-of-organization:claims/C-0012.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "confounding of state and response",
+   "quote": "Parameters change both the pre-challenge state and the subsequent response.",
+   "source_file": "origins-of-organization:claims/C-0013.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "hidden state / memory",
+   "quote": "A real surface could have the same residual amounts but different accessibility or chain conformations. A reproducible difference in fresh retention after matching pre-pulse liquid and wall composition, subsequent feed and wash would identify a missing state variable.",
+   "source_file": "origins-of-organization:claims/C-0007.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0014",
+   "quote": "Whatever meets in a compartment is treated as a network of N interacting species (A₁ + … + A_N), of which a reaction between two species, A + B → P, is the special case N = 2.",
+   "source_file": "origins-of-organization:claims/C-0014.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0015: history in E",
+   "quote": "The sequence of conditions a compartment goes through (wetting and drying, temperature, light, flow, freezing) is part of the system studied, so two systems with the same final conditions but different histories are different systems.",
+   "source_file": "origins-of-organization:claims/C-0015.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "alternative to C-0015",
+   "quote": "Only the present state matters; histories that lead to the same state are interchangeable (the restart result, C-0007, shows this when the full state is known).",
+   "source_file": "origins-of-organization:claims/C-0015.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0016: what counts as inheritance",
+   "quote": "A compartment lineage counts as organized only if it keeps or passes on a property better than the same material moved passively, without reactions, would.",
+   "source_file": "origins-of-organization:claims/C-0016.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "persistence is not inheritance",
+   "quote": "Persistence alone could be taken as organization; that reading would count inert carry-over as heredity.",
+   "source_file": "origins-of-organization:claims/C-0016.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H1 autocatalysis",
+   "quote": "In some natural compartments, such networks become autocatalytic.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H2 inheritance",
+   "quote": "When compartments fuse and divide, the composition of such a network is passed on to descendant compartments better than the same material moved passively would be. H2 is adopted at risk: the carry-over and heredity tests of Project LIFE so far came out against it.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H5 distinguishability",
+   "quote": "A lineage of this kind is proposed to be distinguishable from a lineage of living cells, from abiotic look-alikes and from passive carry-over, by a stated twin vector and its rivals.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H1 rate criterion",
+   "quote": "H1 is refuted for a stated class of compartments if a calibrated search, with a positive control, excludes a rate above R per compartment per unit time. R and the class are fixed before the search.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H2 computational refutation",
+   "quote": "if no region within the parameter bounds fixed and dated in T-0013 before any run lets a network in a lineage compartment exceed that null.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H5 observational identifiability",
+   "quote": "It also ends if no observable separates such a lineage from passive carry-over within the limits of detection.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "operational autocatalysis (RAF)",
+   "quote": "Repeat until R′ is unchanged: W = closure(R′); keep the reactions whose reactants and at least one catalyst lie in W.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs lambda coupling",
+   "quote": "A catalyst speeds both directions equally, so drive acts only through k_lig/k_cleave.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "passive-transfer null",
+   "quote": "**Passive null.** The shadow is the founder material moved through the same events with reactions off. Its concentration is shadow/Ω of its host, so growth dilutes it.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "fresh-structure null (J-made structure)",
+   "quote": "The fresh-structure null of half-life-3 D-0008: compartments seeded from food only, under the same kinetics and history.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance criterion",
+   "quote": "**persists** requires p_pass ≤ 0.05, p_fresh ≤ 0.05, and both mean differences ≥ 0.05. This is an intersection–union test, so no correction is needed.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance criterion undecided",
+   "quote": "Which one ends or keeps H2 is the author's decision.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "specificity not required",
+   "quote": "Δ_spec is reported, not required. Requiring it for H2 would be a decision.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "heredity vs attractor",
+   "quote": "Heredity with drift gives D_rep < D_between. An attractor makes both small.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "heredity vs attractor",
+   "quote": "(a) **S1** (Vasas et al. 2010: an attractor, not heredity):",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "passive null insufficient",
+   "quote": "p_pass ≤ 0.05: the passive null alone gives a false positive, and the fresh null catches it.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta: form kept while material replaced",
+   "quote": "Persistence is read only where F_old ≤ 0.01, so a positive means form kept while material is replaced.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: isotope reading of turnover",
+   "quote": "This is the replacement-versus-layering reading of bomb-pulse ¹⁴C.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "threshold criterion",
+   "quote": "A narrow logistic alone is a smooth model and is reported, not counted as a threshold.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "bridge scope",
+   "quote": "**Scope of the claim.** A well-mixed compartment reproduces C-0001's homogeneous reference, and its spatial ordering only in sign; the claim must say so.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "only ratios identifiable",
+   "quote": "The rate constants of thousands of real reactions are unknown, so the simulation cannot say what a given chemistry produces. Its conclusions are kept to what depends on structure and on ratios of time scales, not on particular numbers:",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_SIMULATION_PLAN.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability as deliverable",
+   "quote": "or a demonstration that two specified mechanisms give indistinguishable readings under the available observation schedule.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "J vs arrival; persistence; transmission",
+   "quote": "Formation requires evidence that a structure assembled at the site or a way to distinguish assembly from arrival. Persistence requires following the same object through an environmental change or material exchange. Transmission requires linking an identified parent to physically separate descendants and measuring the property again.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "steady total hides turnover",
+   "quote": "Molecules continually exchange while the total amount inside appears stable. | Measure the old and incoming fractions in an identified droplet alongside its total content.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance evidence",
+   "quote": "Card OC-0002 does not distinguish the readings. In the literature, compositional heredity evolves poorly (Vasas, Szathmáry and Santos 2010), with a partial rescue when networks hold several viable cores and are compartmentalized (Vasas et al. 2012).",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "autocatalysis evidence depends on supplied J",
+   "quote": "**No evidence.** Networks work in the laboratory (Vaidya et al. 2012; Semenov et al. 2016; Lincoln and Joyce 2009), always from supplied, preformed inputs.",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "fusion erodes inheritance; consumption lambda",
+   "quote": "The weakest points are H2 and H3: content exchange by fusion erodes lineage identity, and existing life eats competitors.",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "keeping is not heredity",
+   "quote": "A whole that passes points 2 to 4 has reached the keeping of a capacity. That is not heredity, and no point says that life began independently, then or now.",
+   "source_file": "origins-of-organization:tasks/T-0001.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance definition",
+   "quote": "It begins where the joining and dividing of compartments starts to pass on something beyond what passive transfer of material carries: first a composition, then a sequence.",
+   "source_file": "origins-of-organization:docs/DIRECTION.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance vs carry-over",
+   "quote": "A test that separates inheritance from carried material, with calibrated error",
+   "source_file": "origins-of-organization:docs/SIDE_WORK.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta axis",
+   "quote": "how many times its material was replaced while a function stayed;",
+   "source_file": "origins-of-organization:docs/LOOSE_MODEL.md"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance needs a carrier",
+   "quote": "Nothing is passed on without a carrier that can be named, even when the carrier is not yet identified.",
+   "source_file": "origins-of-organization:docs/LOOSE_MODEL.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0024",
+   "quote": "C-0024: steps that were each shown apart can follow one another in one place;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0025",
+   "quote": "C-0025: what a source says was supplied to an experiment is all that was supplied;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0026",
+   "quote": "C-0026: no step makes or unmakes an atom, and a balance of formulas says which atoms a product needs and nothing of the path.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0007",
+   "quote": "C-0007: a share of iron exchanged, computed from the dissolved iron, assumes that the exchanged iron is mixed evenly;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0019",
+   "quote": "C-0019: in a spectrum of the second method, the share of the signal in a kind of site is the share of the solid's iron-57 in it;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0020",
+   "quote": "C-0020: the iron of the solids holds the natural share of iron-57 before the reaction.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "road grading rule",
+   "quote": "The scenario is the chain of these steps, and it is as near as its least shown step.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "non-observation",
+   "quote": "That the whole road has not been seen in one place counts neither for it nor against it.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024: J of each step is supplied, not made upstream",
+   "quote": "The scenario of this repository sets in one chain steps that were each shown apart: by different experiments, in different places, under different conditions, and each from material supplied afresh. It is taken that the product of one step can be the starting material of the next, where it forms. This is an input of the scenario and no result. For no pair of neighbouring steps is it shown until a claim says that one experiment, or one place, carried material through both.",
+   "source_file": "fate-of-carbon:claims/C-0024.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024: lambda of one step vs J of next",
+   "quote": "The standing objection to every scenario of this kind: the conditions that one step needs destroy or thin out what the step before made, so that a chain of steps each possible alone is not a possible chain.",
+   "source_file": "fate-of-carbon:claims/C-0024.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024 refutation",
+   "quote": "For a pair of neighbouring steps: every known route to the second needs conditions under which the product of the first is measured not to last, or not to reach the amount the second needs. The assumption then fails for that pair, and the scenario is broken there.",
+   "source_file": "fate-of-carbon:claims/C-0024.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0025: provenance of J",
+   "quote": "A claim is placed on the road by what its source says was supplied. Where the source says that nothing made by a living thing entered an experiment or a sample, or where its account of what was used names no such thing, the claim is marked as shown without one. That nothing else entered unnoticed is taken on the source's word.",
+   "source_file": "fate-of-carbon:claims/C-0025.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0025: contamination vs abiotic J",
+   "quote": "What tells the two apart is a control that the source reports: a run with nothing added, a sample kept from the biosphere, or a mark that living things do not leave, such as both hands of a molecule in equal amounts.",
+   "source_file": "fate-of-carbon:claims/C-0025.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0026: balance does not identify path or rate",
+   "quote": "Every step of the road rearranges atoms and makes or unmakes none. So the carbon of a product can be counted from the formulas of what it is made from, and a product whose formula is a sum of the formulas of simpler compounds, less water, can be made from them as far as the atoms go. Such a balance says which atoms are needed. It does not say that the product forms from those compounds, by what path, how fast, or in what yield.",
+   "source_file": "fate-of-carbon:claims/C-0026.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0026",
+   "quote": "Nothing ends the second half. It is a limit on what a balance may be used for, and a claim that reads a path, a rate or a yield from a balance breaks it.",
+   "source_file": "fate-of-carbon:claims/C-0026.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007: exchanged share is O, not data",
+   "quote": "is the output of a model and not a measurement of exchange.",
+   "source_file": "fate-of-carbon:claims/C-0007.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007",
+   "quote": "For the other ten pairs the value is between 44 and 95 percent, and nothing in the dissolved iron alone says whether the model holds for them.",
+   "source_file": "fate-of-carbon:claims/C-0007.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007: layering vs mixing",
+   "quote": "That is a reading, not a result: the tables give the composition of the solid as a whole and only at the last hour.",
+   "source_file": "fate-of-carbon:claims/C-0007.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0019",
+   "quote": "Each kind of site gives signal in proportion to the iron-57 it holds. That is close to true when the spectrum is taken at a temperature low enough that every kind of site is magnetically ordered and absorbs with nearly the same efficiency, and when the fit apportions the area rightly between kinds whose lines overlap.",
+   "source_file": "fate-of-carbon:claims/C-0019.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0020",
+   "quote": "Before the reaction, 2.12 percent of the iron of each of the six solids is iron-57, the share in naturally occurring iron. The source does not measure it for these solids: it takes it from its authors' earlier work and uses it in every calculation, and so does this repository.",
+   "source_file": "fate-of-carbon:claims/C-0020.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta vs low exchange (lambda, J) not separable by ranks",
+   "quote": "Ranks across six solids cannot separate the two readings.",
+   "source_file": "fate-of-carbon:claims/C-0009.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "x confounded",
+   "quote": "The amount of carbon is not separated from the kind of solid.",
+   "source_file": "fate-of-carbon:claims/C-0009.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda is a lower bound",
+   "quote": "The old iron now dissolved is the least that has left the solid: iron that left and returned is not counted.",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta reading not identified",
+   "quote": "Three ordinary readings remain, and the tables do not choose between them.",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta: form passed to new material",
+   "quote": "The structure is then kept as a kind and not as the same atoms.",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "kept through exchange (structure only)",
+   "quote": "This is the one place in what was read where D-0002, point 5, is met for a structure: the carbon of the solid, an exchange traced by a label and the kept mineral phase are given for the same solids at the same doses in one experiment. What is kept is structure, by one method. No function was read.",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "fresh-structure null not applied",
+   "quote": "Against that null no case here has been read. Separately, the carbon-free ferrihydrite loses its form, so the form follows the polymer.",
+   "source_file": "fate-of-carbon:claims/C-0010.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: methods disagree",
+   "quote": "The two methods cannot both be read as shares of the iron by mineral.",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: retention is method-dependent",
+   "quote": "What C-0010 records as kept is therefore kept by diffraction. By the second method a large part of the iron that arrived is somewhere else, in places diffraction does not report.",
+   "source_file": "fate-of-carbon:claims/C-0011.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "low lambda suffices; no beta required",
+   "quote": "Nothing here requires that ferrihydrite was kept through the exchange: the iron that never left is enough to be all of it (D-0002, point 7).",
+   "source_file": "fate-of-carbon:claims/C-0012.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "J sorbed vs exchanged not identifiable",
+   "quote": "With a low supply most of the added iron may simply be held by the organic matter as iron(II), without exchanging with the mineral at all. The dissolved iron then keeps its label, and the measure reads it as little exchange. That is a difference of mechanism and not of amount, and these tables cannot tell the two apart.",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "exchange depends on J and time, not x alone",
+   "quote": "So across these two studies the share exchanged in a solid rich in carbon runs from a tenth to nine tenths, and what moves it is how much iron was supplied and for how long. It is not a property of the solid alone.",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O model",
+   "quote": "The 75.7 percent is what even mixing would need, and no measurement inside the solid shows it.",
+   "source_file": "fate-of-carbon:claims/C-0013.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "persistence of individuals (low lambda) vs rebuild (lambda+beta/J)",
+   "quote": "That the rods seen at the end are not the rods put in. The abstract itself says that the images appear to show some recrystallisation. Then the mineral was taken apart and laid down again as rods of the same kind and about the same size, which is a material rebuilt, and is not one body that kept its form while its atoms passed through. What would tell is whether single rods were followed, which is in the article at most.",
+   "source_file": "fate-of-carbon:claims/C-0037.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "population average hides birth-death",
+   "quote": "The amount is what a model gives: it rests on how the pools of iron are counted, which the abstract states and does not show. And *unchanged* is said of averages: single particles may have dissolved while others grew.",
+   "source_file": "fate-of-carbon:claims/C-0038.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "keeping sustained by J (fuel)",
+   "quote": "What is kept is a structure, the fibres and the stiffness they give, for as long as the fuel lasts, while the molecules pass in and out of it.",
+   "source_file": "fate-of-carbon:claims/C-0058.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda from stock only at steady state",
+   "quote": "assuming present-day concentrations are at steady-state",
+   "source_file": "fate-of-carbon:claims/C-0072.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda not attributed",
+   "quote": "An estimated net radiolytic yield cannot be directly compared with gross production and consumption. No particular removal process was measured at the quoted rate.",
+   "source_file": "fate-of-carbon:claims/C-0072.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: provenance tracer cannot separate",
+   "quote": "it shows only that dead radiocarbon cannot separate a non-living source from living things on the same carbon.",
+   "source_file": "fate-of-carbon:claims/C-0079.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "one system confounds material and mechanism",
+   "quote": "Q-0002 needs at least two, because one system cannot tell what belongs to the question from what belongs to iron.",
+   "source_file": "fate-of-carbon:questions/Q-0006.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "x vs E confounded",
+   "quote": "carbon cannot be separated from ions or acidity",
+   "source_file": "fate-of-carbon:iterations/I-0001.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda and J/beta measured apart",
+   "quote": "Check the loss of old active material and the arrival of new material separately; estimate the largest function the remaining old material could explain.",
+   "source_file": "fate-of-carbon:docs/RESEARCH_PROGRAMME.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "J vs beta; keeping vs heredity",
+   "quote": "how a steady supply of binder is told apart from a function kept by the structure. Keeping a function, acquiring heredity and the independent origin of a lineage stay three separate things.",
+   "source_file": "fate-of-carbon:docs/RESEARCH_PROGRAMME.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "criterion for kept through exchange",
+   "quote": "A property is recorded as *kept through exchange* only where the composition, the exchange of the material and the kept property were measured on the same samples in one experiment, and the exchange was traced by a label and not inferred.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "structure vs function",
+   "quote": "What is kept is named as *structure* (a form that persists: a mineral phase, a size) or as *function* (something the object does to something else: holding a trace element, sticking to a surface). One never stands in for the other.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda lower bound / beta upper bound",
+   "quote": "Where the exchange comes from a tracer, the share exchanged under a mixing model is kept apart from what holds without the model: the least old material that has left, and the share of new material measured in the solid itself. The largest part of the kept property that the remaining old material could account for is stated beside the result.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: keeping",
+   "quote": "A body, a material or a set of reactions keeps a form or a function while its material is replaced, or builds it again after a loss, and is not copied.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: copied (beta)",
+   "quote": "An entity is made again from other material because one like it was there: its presence is why the new one has its form.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: variation",
+   "quote": "Copies differ, the differences are copied in turn, and which kinds persist depends on them.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "what a copying claim must state",
+   "quote": "At `copied`: what does the copying, the entity itself or something supplied to it, and how many forms the entity could have had: one, a few, or an open number, as a sequence has.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "limits of a grade",
+   "quote": "**What a mark does not say.** That a step shown in a laboratory goes on anywhere: the experimenter chose the compounds, their amounts and the order of the steps. That steps shown apart can follow one another (C-0024). That nothing entered unnoticed (C-0025). That an entity placed at a step arose without ancestors.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "autocatalysis (source wording)",
+   "quote": "We show that a 32-residue alpha-helical peptide based on the leucine-zipper domain of the yeast transcription factor GCN4 can act autocatalytically in templating its own synthesis by accelerating the thioester-promoted amide-bond condensation of 15- and 17-residue fragments in neutral, dilute aqueous solutions.",
+   "source_file": "fate-of-carbon:claims/C-0060.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta order 1/2",
+   "quote": "The self-replication process displays parabolic growth pattern with the initial rates of product formation correlating with the square-foot of initial template concentration.",
+   "source_file": "fate-of-carbon:claims/C-0060.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "auto- vs cross-catalysis",
+   "quote": "We provide kinetic evidence that cross-catalytic self-replication of complementary templates can proceed with an efficiency similar to that of autocatalytic self-replication of self-complementary templates.",
+   "source_file": "fate-of-carbon:claims/C-0059.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "autocatalysis in crystals",
+   "quote": "This result represents an experimental demonstration of chiral symmetry breaking or total spontaneous resolution on a macroscopic level brought about by autocatalysis and competition between L- and D-crystals.",
+   "source_file": "fate-of-carbon:claims/C-0039.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta abiotic, J biological",
+   "quote": "The supplied RNA was made with a cell-produced enzyme before purification. The protein-free copying result and the original statement stand. T-0019 records the competing reading that would limit the mark to the contents of the assay.",
+   "source_file": "fate-of-carbon:claims/C-0061.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "variation evidence limit",
+   "quote": "Separate fitness assays support differential amplification, without locating a new genotype's change in frequency in an unmoved sample.",
+   "source_file": "fate-of-carbon:claims/C-0062.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "multiplication without inheritance shown",
+   "quote": "It does not identify heritable variants.",
+   "source_file": "fate-of-carbon:claims/C-0035.md"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "de novo vs contamination (J provenance)",
+   "quote": "What tells the two apart is that the products differ from run to run, which a contaminating strand would not, and the kinetics, which the abstract says were told apart from copying; both are argued in the article, which was not read.",
+   "source_file": "fate-of-carbon:claims/C-0030.md"
+  }
+ ],
+ "counts": {
+  "parameters_total": 158,
+  "parameters_distinct_names_across_models": 150,
+  "parameters_per_repo": {
+   "origins-of-organization": 144,
+   "fate-of-carbon": 14
+  },
+  "parameters_per_model": {
+   "pulse-wash": 29,
+   "surface-exchange": 14,
+   "surface-exchange order challenge": 20,
+   "Frantz & Granick 1994 Fig. 4 old-label exchange forecast": 13,
+   "reaction-diffusion depth benchmark, periodic closed box": 10,
+   "Matreux et al. 2024 four-fraction chamber profiles": 4,
+   "compartment-networks": 54,
+   "iron isotope exchange accounting for ferrihydrite-organic coprecipitates and natural flocs": 14
+  },
+  "parameters_per_provenance": {
+   "measured": 15,
+   "fitted": 3,
+   "literature": 3,
+   "assumed": 135,
+   "derived": 2
+  },
+  "parameters_per_term_and_provenance": {
+   "x": {
+    "measured": 1,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 2,
+    "derived": 0,
+    "total": 3
+   },
+   "a": {
+    "measured": 3,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 2,
+    "derived": 0,
+    "total": 5
+   },
+   "E": {
+    "measured": 1,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 18,
+    "derived": 0,
+    "total": 19
+   },
+   "lambda": {
+    "measured": 0,
+    "fitted": 3,
+    "literature": 0,
+    "assumed": 18,
+    "derived": 0,
+    "total": 21
+   },
+   "J": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 17,
+    "derived": 0,
+    "total": 19
+   },
+   "beta": {
+    "measured": 0,
+    "fitted": 0,
+    "literature": 1,
+    "assumed": 5,
+    "derived": 0,
+    "total": 6
+   },
+   "O": {
+    "measured": 7,
+    "fitted": 0,
+    "literature": 1,
+    "assumed": 33,
+    "derived": 1,
+    "total": 42
+   },
+   "other": {
+    "measured": 1,
+    "fitted": 0,
+    "literature": 1,
+    "assumed": 40,
+    "derived": 1,
+    "total": 43
+   }
+  },
+  "parameters_per_repo_and_term": {
+   "origins-of-organization": {
+    "x": 2,
+    "a": 4,
+    "E": 18,
+    "lambda": 21,
+    "J": 17,
+    "beta": 6,
+    "O": 34,
+    "other": 42
+   },
+   "fate-of-carbon": {
+    "x": 1,
+    "a": 1,
+    "E": 1,
+    "lambda": 0,
+    "J": 2,
+    "beta": 0,
+    "O": 8,
+    "other": 1
+   }
+  },
+  "provenance_note": "'derived' = computed from other inputs (simulated pre-challenge state, envelope half-width); not one of the four requested classes. Numerical/representation choices are counted as 'assumed'. Origins-of-organization has no measured or fitted rate parameter: its only fitted values are the Frantz Fig. 4 release rates (lambda), and its measured inputs are preparation ages and observation formats.",
+  "carbon_road_steps": 9,
+  "carbon_road_steps_per_best_grade": {
+   "calculation": 1,
+   "earth": 2,
+   "space": 1,
+   "laboratory": 3,
+   "with-life": 2
+  },
+  "carbon_road_steps_per_four_level_grade": {
+   "calculation only": 1,
+   "found where nothing lives": 3,
+   "made in a laboratory without biological material": 3,
+   "made only with biological material": 2
+  },
+  "carbon_road_step_mark_cells": {
+   "calculation": 1,
+   "earth": 2,
+   "space": 3,
+   "laboratory": 6,
+   "with-life": 4
+  },
+  "carbon_road_claims_per_mark": {
+   "calculation": 3,
+   "earth": 4,
+   "space": 5,
+   "laboratory": 26,
+   "with-life": 10
+  },
+  "carbon_road_note": "Best grade per step, ranking earth > space > laboratory > with-life > calculation > not-shown. The single 'space' mark for chains (C-0068) was not confirmed by a later search (C-0069); without it chains is 'laboratory' (found-where-nothing-lives would then be 2 steps, laboratory 4). No step carries 'not-shown'.",
+  "measured_numbers_total": 89,
+  "measured_numbers_per_term": {
+   "beta": 25,
+   "J": 15,
+   "lambda": 7,
+   "O": 26,
+   "x": 13,
+   "E": 3
+  },
+  "measured_numbers_per_repo": {
+   "fate-of-carbon": 82,
+   "origins-of-organization": 7
+  },
+  "identifiability_statements_total": 125,
+  "identifiability_statements_per_repo": {
+   "origins-of-organization": 66,
+   "fate-of-carbon": 59
+  }
+ }
+}

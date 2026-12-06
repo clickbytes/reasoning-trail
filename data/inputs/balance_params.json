@@ -1,0 +1,2371 @@
+{
+ "parameters_total": 504,
+ "by_term": {
+  "x": 32,
+  "a": 15,
+  "E": 42,
+  "lambda": 62,
+  "J": 49,
+  "beta": 46,
+  "O": 121,
+  "other": 137
+ },
+ "by_term_provenance": {
+  "x": {
+   "assumed": 27,
+   "measured": 1,
+   "literature": 4
+  },
+  "a": {
+   "assumed": 5,
+   "measured": 3,
+   "literature": 7
+  },
+  "E": {
+   "assumed": 31,
+   "derived": 1,
+   "measured": 2,
+   "literature": 7,
+   "other": 1
+  },
+  "lambda": {
+   "assumed": 40,
+   "fitted": 8,
+   "other": 5,
+   "literature": 3,
+   "measured": 5,
+   "derived": 1
+  },
+  "J": {
+   "assumed": 36,
+   "derived": 1,
+   "measured": 6,
+   "literature": 6
+  },
+  "beta": {
+   "derived": 1,
+   "assumed": 31,
+   "measured": 6,
+   "literature": 5,
+   "fitted": 2,
+   "other": 1
+  },
+  "O": {
+   "assumed": 96,
+   "derived": 4,
+   "literature": 8,
+   "measured": 10,
+   "other": 2,
+   "definition": 1
+  },
+  "other": {
+   "assumed": 81,
+   "derived": 1,
+   "literature": 12,
+   "measured": 15,
+   "other": 27,
+   "fitted": 1
+  }
+ },
+ "by_repo": {
+  "lifeform-wannabies": 123,
+  "origins-of-organization": 144,
+  "fate-of-carbon": 14,
+  "recurrent-abiogenesis": 136,
+  "half-life-3": 55,
+  "reasoning-trail": 32
+ },
+ "by_repo_term": {
+  "fate-of-carbon": {
+   "x": 1,
+   "a": 1,
+   "E": 1,
+   "lambda": 0,
+   "J": 2,
+   "beta": 0,
+   "O": 8,
+   "other": 1
+  },
+  "half-life-3": {
+   "x": 1,
+   "a": 0,
+   "E": 0,
+   "lambda": 6,
+   "J": 1,
+   "beta": 1,
+   "O": 14,
+   "other": 32
+  },
+  "lifeform-wannabies": {
+   "x": 13,
+   "a": 3,
+   "E": 13,
+   "lambda": 10,
+   "J": 18,
+   "beta": 15,
+   "O": 38,
+   "other": 13
+  },
+  "origins-of-organization": {
+   "x": 2,
+   "a": 4,
+   "E": 18,
+   "lambda": 21,
+   "J": 17,
+   "beta": 6,
+   "O": 34,
+   "other": 42
+  },
+  "reasoning-trail": {
+   "x": 4,
+   "a": 7,
+   "E": 6,
+   "lambda": 2,
+   "J": 4,
+   "beta": 0,
+   "O": 9,
+   "other": 0
+  },
+  "recurrent-abiogenesis": {
+   "x": 11,
+   "a": 0,
+   "E": 4,
+   "lambda": 23,
+   "J": 7,
+   "beta": 24,
+   "O": 18,
+   "other": 49
+  }
+ },
+ "provenance_total": {
+  "assumed": 347,
+  "derived": 9,
+  "literature": 52,
+  "measured": 48,
+  "fitted": 11,
+  "other": 36,
+  "definition": 1
+ },
+ "measured_numbers_total": 199,
+ "measured_by_term": {
+  "x": 13,
+  "a": 1,
+  "E": 6,
+  "lambda": 27,
+  "J": 17,
+  "beta": 43,
+  "O": 32,
+  "other": 60
+ },
+ "identifiability_statements": 260,
+ "beta_parameters": [
+  {
+   "repo": "lifeform-wannabies",
+   "name": "core",
+   "term": "beta",
+   "provenance": "derived",
+   "value": 5.0,
+   "model": "descendant-trait"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "contraction",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 0.5,
+   "model": "descendant-trait"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "daughter",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 9,
+   "model": "descendant-trait"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "granddaughter",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 4,
+   "model": "descendant-trait"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "retention",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 0.5,
+   "model": "well-carryover"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "parents (transfer map)",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "fixed maps in fr2.csv (2112 rows)",
+   "model": "well-carryover"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "PM covariate (mean final-recipient pre-feed A400)",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "per-well readings G1-G9 in fr2.csv",
+   "model": "well-carryover"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "feedback",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 0.85,
+   "model": "microgel-chamber (scalar chamber, model.py + observation.py)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "cooperativity",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 4,
+   "model": "microgel-chamber (scalar chamber, model.py + observation.py)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "split rule",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "mass >= 6; age >= 8; 0.10 x shear x min(2, mass/9)",
+   "model": "microgel-chamber (scalar chamber, model.py + observation.py)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "split fraction",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "U(0.40, 0.60)",
+   "model": "microgel-chamber (scalar chamber, model.py + observation.py)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "packing inheritance at split",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "exact copy (fidelity 1)",
+   "model": "microgel-chamber (scalar chamber, model.py + observation.py)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "Feedback",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 0.85,
+   "model": "microgel-chamber / gel network (Go Brownian-dynamics model)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "Cooperativity",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 4,
+   "model": "microgel-chamber / gel network (Go Brownian-dynamics model)"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "name": "SenseRange",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 1.2,
+   "model": "microgel-chamber / gel network (Go Brownian-dynamics model)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "network.catalysis_per_species (f)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 1.5,
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "kinetics.drive (k_lig; D = k_lig*rho_p/k_cleave)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 1.0,
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "kinetics.enhancement (kappa)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 1000,
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "compartment.division_mass (m_div)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": 1000,
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "compartment.partition",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "binomial",
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "origins-of-organization",
+   "name": "f_half expectation (control 1)",
+   "term": "beta",
+   "provenance": "literature",
+   "value": [
+    1,
+    2
+   ],
+   "model": "compartment-networks: binary-polymer reaction network in growing, dividing, fusing lineage compartments with passive and fresh nulls (T-0013 draft; simulations/compartment-networks/)"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "prion [PSI+] appearance rate",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "5.8 x 10^-7 (0.579 per million generations, 95% 0.459 to 0.746, 18 replicates)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "genetic mimic appearance rate",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "2.34 (2.04 to 2.77)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "de novo gene birth (retained)",
+   "term": "beta",
+   "provenance": "literature",
+   "value": "51.5 (rice and wild relatives); about 12 (mouse); 5 to 11 by every route, about one in eight from non-coding (fruit flies)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "T7 polymerase step times",
+   "term": "beta",
+   "provenance": "fitted",
+   "value": "about 80 s binding and synthesis; about 600 s release of the complex",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Desulforudis doubling time",
+   "term": "beta",
+   "provenance": "literature",
+   "value": "<1\u201310",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Aarhus Bay generation time",
+   "term": "beta",
+   "provenance": "fitted",
+   "value": "months to tens of years",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "nucleotide concentration for templated extension",
+   "term": "beta",
+   "provenance": "literature",
+   "value": "1 mM of each nucleotide (with DNA); 4 mM (RNA-only)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "g (FM-001)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "250/63",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k_R (FM-001)",
+   "term": "beta",
+   "provenance": "other",
+   "value": null,
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "a (FM-002 addition rate)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "scale unit (ratios b/a, d/a given)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "b (FM-002 cleavage rate)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "b/a = 1001.001",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "p, R = 2p, P_est (FM-002)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "P_est at d/a = 0.1: 0.789879 (m = 2), 0 (m = 12); at criticality P(reach 64 lineages) = 1/64",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "SDAS rate constants",
+   "term": "beta",
+   "provenance": "literature",
+   "value": "Dummy_rate_const = 0.01 for all 717 entries",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "R (FM-004 copy rate)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "0.01 (synthetic)",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "h = N\u00b7R\u00b7q (FM-004)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": null,
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k (FM-004 first regeneration)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "0.5 when the 3-day window is open, 0 otherwise",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "a (FM-005 renewal)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "0.3",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "aOn, aOff, tOff (FM-005)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "aOn 0.6 for 2 days; aOff 0.05, 0.10, 0.20, 0.30; tOff 10, 30, 100, 200",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "pSplit and partition probability (FM-005)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "pSplit 0.5 (also 0.05; 0.066967 per short cycle); partition 0.5",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "rho (FM-005)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "e.g. 0.84017 (aOff 0.05, 10 d); 1.48295 (aOff 0.3, 100 d); 0.999179 with no split",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "activity retention with Fe supply (Chung)",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "102.74",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sd_parent (fragment-inheritance)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "1.0",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n_fragments (fragment-inheritance)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "2",
+   "model": null
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "g (granule production)",
+   "term": "beta",
+   "provenance": "assumed",
+   "value": "prior 0.0001 to 0.001 (extended to 0.004)",
+   "model": null
+  },
+  {
+   "repo": "half-life-3",
+   "name": "excess_points = F \u2212 B_old",
+   "term": "beta",
+   "provenance": "measured",
+   "value": "\u221285.7 to 26.3",
+   "model": null
+  }
+ ],
+ "beta_measured_numbers": [
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "FR2 vesicle-well genealogy, PM-adjusted two-transfer comparison (Sokolskyi and Baum 2026, Langmuir; Dryad 10.5061/dryad.fbg79cp99 v422652)",
+   "term": "beta"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "FR2 drift one-transfer donor-recipient correlation (companion analysis vesicle_memory.py, reproduced in LIFE)",
+   "term": "beta"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "FR1/FR2/FR3 two-transfer windows (v0.6.7, v0.6.8)",
+   "term": "beta"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "Other FR/FU/UR/UU transfer conditions (v0.6.9, 16 logs)",
+   "term": "beta"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "FR one-transfer donor vs round mean and spatial shuffles",
+   "term": "beta"
+  },
+  {
+   "repo": "lifeform-wannabies",
+   "quantity": "FR series plate turbidity (A400) before donor selection",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in solid from solid 57Fe, 840 h, 5.0 mmol/L Fe(II) (Fh-PGA_1.2; Fh-PGA_2.5)",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite by XRD at end, % of phases fitted",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite end/start",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite by XRD beyond what old iron can account for",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite beyond old iron at 1.0 mmol/L",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "pairs (of 18) where ferrihydrite exceeds old iron by > 1 point",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in lepidocrocite-like sites, highest dose",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "new iron in ferrihydrite-or-goethite-like sites, highest dose",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc ferrihydrite at 840 h (0.5, 1.0, 5.0 mmol/L)",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc ferrihydrite vs most old iron can account for",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "floc new iron in lepidocrocite-like sites",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ferrihydrite end/start at 840 h by solid (0.5, 1.0, 5.0 mmol/L)",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Zhou SR NOM solid after 14 d: even-mixing share; model-free new iron; old Fe in solution; in extract",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "goethite Fe exchanged over 30 days, form and size unchanged (Handler 2009)",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "goethite Fe exchanged at pH 7.5; at pH 5.0 (Handler 2014)",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "ligase ribozyme self-copy: length; fidelity; yield",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "peptide self-replication order in template",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "cross-catalytic RNA enzymes doubling time",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "recombinant replicators after 20 transfers",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "viroid mutation rate",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "crystal handedness in stirred solution",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "Q-beta-free T7 polymerase de novo strands",
+   "term": "beta"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "quantity": "RNA replicase-encoding population after long serial evolution",
+   "term": "beta"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Project LIFE well carry-over against passive-transfer null",
+   "term": "beta"
+  },
+  {
+   "repo": "origins-of-organization",
+   "quantity": "Project LIFE descendant trait retention",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Nucleotide concentration of demonstrated templated extension (audit reading of rnatemplated2025)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Yeast prion [PSI+] appearance (fluctuation test, 18 replicates)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Genetic mimics of nonsense suppression",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "De novo genes (abstracts; timed from trees)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "T7 RNA polymerase kinetics at 1 \u00b5M enzyme (fitted by 1996 authors)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Cellular polymerase RNA-templated extension signature in wild-type sequencing",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Aarhus Bay mean generation time over 0\u20137 m (derived from biomass turnover)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Genetic diversification in >5,000-year-old sediment (Starnawski et al. 2017)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Desulforudis doubling time (Becraft et al., 2021)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: activity after 60 min with Fe supply / initial (29.6025 \u2192 30.415 mA cm\u207b\u00b2, n = 4)",
+   "term": "beta"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Liu et al. 2025 compositional enrichment ratios (photocatalyst / control)",
+   "term": "beta"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Ferrihydrite\u2013polymer solids (fate-of-carbon C-0010)",
+   "term": "beta"
+  }
+ ],
+ "identifiability": [
+  {
+   "topic": "identifiability",
+   "quote": "Estimated from fr2.csv alone, retention and founder SD cannot be identified without truncation in either arm: the point estimate of retention is truncated in both, and the founder variance comes out negative in both, because the generation-0 endpoint variance (0.0007 and 0.0005) is far below the measurement-error variance estimated from the pre-feed and endpoint readings of later generations (error SD 0.099 in drift and 0.082 in selection, against 0.02 assumed).",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The two quantities the null treats as one are not one. The pre-feed reading carries variation of its own that is not a noise of the same size at every generation, so the null's structure does not fit these readings, and a parameter set estimated through that structure is not a measurement.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Absorbance at 400 nm (A400) only. No size, count, composition, label or lineage marker, so the two histories cannot be told apart by what was measured, only by how the readings relate.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Under passive carryover the recipient's pre-feed reading is a noisy copy of what the donor passed, so the grandparent adds only through the noise of the parent's measurement. Under the other history the grandparent contributes by a route the pre-feed reading does not carry. The two differ in the size of the grandparent's residual contribution against the measurement error, which is exactly the quantity the null assumes instead of measures.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "An earlier donor then adds nothing beyond what the donor's own reading and the pre-feed reading already carry, except by the donor's measurement error. A window above the 95th percentile is an artefact of a null whose parameters were chosen, not measured.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "These are reported, and they are not evidence for either history: they are the verdict of a null whose parameters are exactly what the readings could not give.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "An independent estimate of the error of the pre-feed reading, from repeated optical readings of the same well, without a transfer between them. With that, the null can take its error from a measurement, and the founder and retention parameters can be estimated with the error held fixed.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "That anything is inherited. The unit is a well of many vesicles, the readings are of absorbance, and a gain above a calibrated null would show that an earlier donor predicts a recipient beyond what passive carryover with measured parameters produces, on this plate, and nothing about what carries it.",
+   "source_file": "cards/OC-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The observed windows are real FR2 readings; the null's retention and noise parameters are assumed. A calibration from fr2.csv alone (card OC-0003) could not identify them, because the pre-feed reading carries variation the endpoint does not share.",
+   "source_file": "simulations/questions.json",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "The searches found no treatment of physically transferred material as a confound of that regression slope. The public FR2 extract cannot calibrate the null (card OC-0003), so the deciding material needs a request to the authors.",
+   "source_file": "simulations/questions.json",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "The model tests passive carryover conditional on those maps. It does not simulate how donors were selected.",
+   "source_file": "simulations/well-carryover/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "These overlapping comparisons are descriptive. The null parameters are assumed and 100 replicates provide limited tail precision.",
+   "source_file": "simulations/well-carryover/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Mechanistic interpretation needs calibration of measurement error and transfer variability, and replication on another eligible series. A well contains a population of vesicles.",
+   "source_file": "simulations/well-carryover/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Treat shared genealogies and overlapping windows as dependent. Map conditioning does not recreate selection, and the null is uncalibrated. A remaining G5\u2013G7 improvement warrants independent replication.",
+   "source_file": "iterations/plan-simulation-suite.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "A benefit in an individual window could arise if two noisy absorbance readings together provide a better estimate of the material carried forward. The transferred amount was unmeasured in this analysis. These windows share ancestors and generations, so the 12 improvements cannot be treated as independent evidence of heredity.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "The results extend the lack of a consistent benefit beyond FR1 under this specific model. They do not measure carried-over material or distinguish any mechanism of transmission.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Proximity at this block size did not explain away the recorded pair's predictive advantage. Finer spatial effects, differences in transferred material and shared ancestry remain plausible.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Differences in the range of donor absorbances and transfer layout could contribute. Individual vesicle parentage and the quantity of material carried forward remain unresolved.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Selection narrows the turbidity range in that group; cross-arm correlation comparisons include this range restriction. Recipients share donors and successive rounds are linked. Ninety-six wells are not 96 independent replicates of the whole experiment.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Shared cargo or persistent old polymers can produce initial similarity. The inheritance question concerns differences that persist after these are replaced. Bulk turbidity alone measures neither a vesicle's fertility nor the start of an independent lineage.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "The [two-transfer analysis](life.md#transfer-conditions) does not close the descendant-step question. It measures predictive association for well populations, not the fate or material history of a natural object. Measuring the amount and composition transferred remains an open way to distinguish predictive carryover from other explanations.",
+   "source_file": "RESEARCH_PROGRAM.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "2. **Heredity:** descendants retain a specific parental difference across at least one further generation, beyond a shape imposed by the environment.",
+   "source_file": "RESEARCH_PROGRAM.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "A result at one level does not establish a later level. Record both positive and negative evidence, and distinguish an unmeasured property from a measured absence.",
+   "source_file": "RESEARCH_PROGRAM.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "| II. Inheritance | Do differences among parents predict differences among their offspring in a common environment? | Fragmentation, shared substrate, or identical crystallization conditions. |",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "Follow two families through two generations in shared water. On each identified fragment measure the old carrier, newly incorporated material and the property itself (for example adhesion force). Test how much of the signal a small surviving core could supply, and whether two families differ only because different organisms released their polymers.",
+   "source_file": "simulations/STATUS.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "Suppose A sticks more strongly than another gel, B. Test whether fragments of A still stick more strongly than fragments of B in the same water after material exchange. Repeat the measurement after a further division.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "At stationarity, mean objects per liter depend on both arrival rate and mean lifetime. One population snapshot cannot separate them.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A difference between two gel families that survives division may reflect only the organisms that released their polymers, and no test here separates that from inheritance by the gel.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "So biological material does not exclude an object by definition. It does something else: it gives every difference between two gels a ready explanation that needs no inheritance by the gel.",
+   "source_file": "decisions/D-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A model that separates inheritance by the gel from the identity of the organism that produced its polymers does not exist here. Until one does, a difference between two gel families that persists across division is not evidence for the first.",
+   "source_file": "decisions/D-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "A positive result there, a fragment that rebuilds its parent's packing or adhesion with new material, would be a result about heredity in a biological product. It would motivate the same test on a system with non-biological material and would not replace it.",
+   "source_file": "decisions/D-0003.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "If every producer appears in only one family, their effects cannot be separated from that design.",
+   "source_file": "TODO.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Ordinary retention of an old, tightly bound core could also preserve a difference. A discriminating observation would link an old-material tracer to a measurement of newly incorporated material on each identified fragment and repeat it after a second breakup.",
+   "source_file": "simulations/microgel-chamber/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The chamber's result rests on two assumptions the network model does not share: gels grow by taking up dissolved polymer, and a split divides old material in proportion to mass. The 12 of 12 is therefore a property of the scalar chamber, not a finding about gels.",
+   "source_file": "simulations/microgel-chamber/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "In seed 26 the whole-particle contrast was **0.215** in the protected-core model and approximately zero in the ordinary passive model. Newly arriving material showed **zero** excess over the local water. This demonstrates how a false attribution could arise at a specified sensitivity. The probability of such a result in nature is unknown.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A map of the local solvent and a common-water follow-up are needed to separate place from ancestry.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Imagine that most of a gel has been replaced, but a small patch of its original sticky polymer remains exactly where the gel touches the measuring surface. The gel could still stick strongly even if every bit of fresh polymer behaved like ordinary material.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "**How to decide.** If the observed force falls within the matched controls' range, the residual patch remains a sufficient explanation at that precision. If the lower uncertainty bound on force exceeds the upper bound for the matched control, the specified residual-core explanation falls short.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "**What a split adds.** Following one gel through exchange tests persistence. To test inheritance, follow both fragments from each of several independent parent gels in a common environment. Record how much old active material each received, whether its measured trait still resembles its own parent's after further exchange, and which tracks were lost. A fragment that received very little old material is particularly informative.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "With strong feedback in uniform water, the linear rule reached the 0.20 excess target in **0/24** eligible runs. Exponents 2, 4 and 8 each reached it in **8/24**.",
+   "source_file": "simulations/microgel-chamber/ACCURACY.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "This result does not separate the explanations. At unit weight the core-poor sister stayed as close to its parent without feedback (mean distance 0.084, interval 0.079 to 0.089) as with it (0.089, 0.084 to 0.095). Feedback is therefore not what kept it close.",
+   "source_file": "iterations/gel-network/result.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "In this regime almost all free polymer bonds into small gels within the first minutes, and gels then grow by merging. A merger brings in material that took its packing elsewhere.",
+   "source_file": "iterations/gel-network/result.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Whether natural microgels grow by uptake of free polymer or by coalescence of smaller gels is therefore the measurement that would say which model applies. The second assumption is contradicted here in every condition, which matters for the protected-core explanation: one sister can keep most of the old core.",
+   "source_file": "iterations/gel-network/result.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "The simulation cannot establish whether a natural gel implements the rule or how an independently originating hereditary capacity arose.",
+   "source_file": "iterations/plan-microgel-chamber.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The two calculations use identical particle births, mass exchange and breakups. A difference between them identifies a consequence of the assumed rule.",
+   "source_file": "simulations/microgel-chamber/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "A calibrated force contraction requires its own control. Mass dilution need not dilute force in proportion. If a family reverses its contrast sign or either step fits the passive envelope, that step cannot exclude the specified explanation. Empirical interpretation also needs independent families, a shared environment, joint uncertainty and object identity.",
+   "source_file": "simulations/descendant-trait/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "carryover_vs_inheritance",
+   "quote": "Small k lets a small residue supply much of the original force.",
+   "source_file": "simulations/residual-core/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "A real exclusion needs matched geometry and an empirical old-core force envelope across the plausible r and k range.",
+   "source_file": "simulations/residual-core/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A small average site contrast can hide large opposing site effects.",
+   "source_file": "simulations/site-memory/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Images of fixed soil crust show some of the same structures before and after wetting. Their recurrence alone cannot locate memory.",
+   "source_file": "simulations/STATUS.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "In the maximum-intensity projection the two are identical: this repository has already constructed two ten-slice stacks, one connected within a single slice and one split between the first and the tenth slice with eight empty slices between them, whose projections differ by zero pixels.",
+   "source_file": "cards/OC-0001.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A quantity that falls systematically at the event it is meant to conserve is not a conservation test, so projected area cannot separate the two histories in this record.",
+   "source_file": "cards/OC-0002.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The first speck could have broken in two. It could also have drifted out of focus while two others came into view. Both histories fit the pictures.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "The words \"parent\" and \"descendant\" mean only which part arose from which. Whether they inherit anything remains an open question.",
+   "source_file": "simulations/HOW-TO-READ.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Its width alone cannot identify a birth time or separate activation from weak earlier signal.",
+   "source_file": "simulations/onset-history/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Reusing the same negative read in source attribution would count it twice.",
+   "source_file": "simulations/onset-history/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Local assembly can use biologically supplied material. Deciding where a particle assembled leaves the origin of a hereditary mechanism open.",
+   "source_file": "simulations/source-attribution/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "If efficiency can be zero, a null count gives no finite upper limit.",
+   "source_file": "simulations/effective-exposure/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "The upstream recovery term already includes frame opportunity. Counting it twice would shrink the exposure incorrectly.",
+   "source_file": "simulations/effective-exposure/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Counting only successfully tracked particles would inflate recovery.",
+   "source_file": "simulations/tracking-recovery/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A start that takes longer than the window of observation to become detectable cannot be seen by watching, however many sites are watched; only substitutes for time (space for time, archives dated by geology, acceleration, accumulated traces) can reach it.",
+   "source_file": "simulations/questions.json",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "With one bin, all histories give the same total.",
+   "source_file": "simulations/ice-grain/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Segregation allows exact overlap with exposed coating.",
+   "source_file": "TODO.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "Far-apart sections can drive both false positives and sensitivity to zero. A low false-call rate alone can therefore be useless.",
+   "source_file": "simulations/preservation-null/README.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "Even a repeatable parent\u2013offspring difference leaves two questions about origin. When did the capacity to reproduce that difference arise? Could a living organism have supplied an already functioning means of transmission?",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "identifiability",
+   "quote": "A TEP entering a film already formed cannot date its origin.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "Until transmission itself is shown, independent origin of its mechanism cannot be established.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "topic": "heredity_criterion",
+   "quote": "If the latter control accounts for A's force within uncertainty, a surviving patch can explain the observation. Force above the control's upper bound would call for an additional explanation.",
+   "source_file": "life.md",
+   "file": "params_lifeform.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta: inheritance not identifiable from a mass balance",
+   "quote": "Provenance can begin with old/new tracer fractions. Molecular ancestry needs an explicit rule for assigning parent material through reactions. A mass balance alone cannot establish that assignment.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta/lambda must be put in, not discovered",
+   "quote": "At chamber scale, transport moves material and chosen reaction laws transform it. A reaction missing from that vocabulary cannot be discovered by refining the grid.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs imposed J",
+   "quote": "If a biological response matters, implement a substrate-dependent rate with an identifiable capacity, stoichiometric products and a measured response time. Distinguish an imposed feedback from a property that emerges in the simulation.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs J: self-maintenance failure mode",
+   "quote": "A control fixes secretion or catalytic activity at its measured baseline. | Apparent self-maintenance is entirely supplied by a programmed source or by old catalyst.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: non-unique inverse",
+   "quote": "One arbitrary reconstruction silently determines the result. Compare an ensemble of lifts if the inverse is ambiguous.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "Distinguish instrument noise, parameter uncertainty, numerical error and uncertainty about the process law. Sweep independently supported ranges and compare competing laws on held-out observables. If both fit, identify a time point, label or spatial fraction that separates them. Preserve non-identifiability as a result.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: projection hides rate-determining covariance",
+   "quote": "The depth average of AB is the product of the depth averages **plus their covariance along depth**. Two samples with the same projected A and B therefore have different initial rates if their high concentrations occur in the same or different layers.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: dependence of observations",
+   "quote": "The 56 values share normalization and samples. They cannot be treated as 56 independent laboratory replicates.",
+   "source_file": "origins-of-organization:docs/SIMULATION_FRAMEWORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O/transport: shape fit does not identify mechanism",
+   "quote": "Normalization links the two interior fractions to the endpoints. Species share chamber conditions. Endpoint interpolation tests profile shape, and does not establish a causal transport mechanism.",
+   "source_file": "origins-of-organization:claims/C-0002.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: no cohort (old/fresh) resolution",
+   "quote": "These are aggregate measurements. They do not identify individual particle paths or old and fresh material.",
+   "source_file": "origins-of-organization:data/matreux/README.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "x: imposed state",
+   "quote": "The distribution along depth is an imposed input. The output follows from that distribution and nonlinear kinetics. It does not give the distribution for a real chamber.",
+   "source_file": "origins-of-organization:claims/C-0001.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0003",
+   "quote": "In the synthetic I-0002 spatial transport runs, the initial substrate, inlet composition, imposed velocity and diffusivity are uniform along the depth axis of the chamber.",
+   "source_file": "origins-of-organization:claims/C-0003.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "numerical: agreement is not accuracy",
+   "quote": "Both implementations use the same upwind discretization. At fixed dt, the maximum difference between the 16-cell field and the block-averaged 32-cell field was 0.06422 \u00b5M after rounding. Agreement at a fixed mesh therefore gives limited information about spatial accuracy.",
+   "source_file": "origins-of-organization:claims/C-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda/J: synthetic only",
+   "quote": "Both engines assume the same imposed velocity, diffusivity and synthetic reaction laws. Agreement tests numerical implementation for this chamber. Testing a material or organism requires measured inputs and a held-out observation.",
+   "source_file": "origins-of-organization:simulations/pulse-wash/README.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda: fitted rate is effective, not material",
+   "quote": "A fitted `koff_A` in an idealized interpretation is an effective timescale unless independent measurements establish a material desorption constant.",
+   "source_file": "origins-of-organization:simulations/surface-exchange/README.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0006: age-independent lambda",
+   "quote": "For I-0003's forecast only, old PS-h in the liquid is set to zero immediately after replacement by PS-d, old PS-h cannot rebind, and its normalized wall amount decays at one effective rate shared across 30-minute, 6-hour, 12-hour and 24-hour preparations.",
+   "source_file": "origins-of-organization:claims/C-0006.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda: washout geometry unidentifiable",
+   "quote": "The paper does not report chamber flow, volume or run-specific starting excess needed to identify a finite-flow geometry.",
+   "source_file": "origins-of-organization:claims/C-0006.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs rebinding confounded",
+   "quote": "A finite fluid residence time can permit old-chain readsorption, and aging can change chain conformation, site accessibility or effective release rates. These alternatives can change the normalized signal without changing the amount of incoming fresh material in the manner assumed here.",
+   "source_file": "origins-of-organization:claims/C-0006.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs transport/rebinding",
+   "quote": "The extracted difference could partly reflect reading error or an age-dependent release process absent from the one-rate ideal limit. Controlled flow/volume and simultaneous old/new surface signals would distinguish transport/rebinding from a changed wall-release law. The numerical fit alone does not establish a material-rate constant or fresh-material uptake.",
+   "source_file": "origins-of-organization:claims/C-0005.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs rebinding",
+   "quote": "Different preparation ages can change the old-polymer loss curve because surface-bound chains change their release behavior, or because old chains occupy different fractions of the liquid and rebind during replacement. The 0.3 one-rate ideal limit cannot distinguish these mechanisms using only normalized old-wall excess.",
+   "source_file": "origins-of-organization:questions/Q-0006.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) non-identifiability",
+   "quote": "Flow-dependent wall loss with recovered old label in bulk/effluent supports transport or rebinding as a contributor. An age-dependent difference persisting after measured state and transport are accounted for is consistent with changed surface kinetics. Both may coexist; neither wall loss alone nor a failed forecast uniquely identifies aging. If the measured errors allow both explanations, the result remains non-identifiable.",
+   "source_file": "origins-of-organization:docs/MEASUREMENT_PLAN_06.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "If the measured series and uncertainties allow both explanations, retain the non-identifiability and specify the next measurement that would separate them.",
+   "source_file": "origins-of-organization:docs/MEASUREMENT_PLAN_04.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability policy",
+   "quote": "If both fit within error, record the remaining non-identifiability.",
+   "source_file": "origins-of-organization:OPEN_QUESTIONS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "sensitivity is not identifiability",
+   "quote": "This is sensitivity to the fixed, full-history perturbation; it is not empirical parameter uncertainty, identifiability, a fitted confidence interval, monotonicity or global dominance.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "lambda(a) vs lambda(E)",
+   "quote": "T-0008's age-by-flow measurements remain needed to distinguish transport/rebinding from age-dependent release.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "memory carried by state only",
+   "quote": "The synthetic histories differ in residual state; the accepted identical-state restart control has the same response under every history label. No new history-memory or aging mechanism is established.",
+   "source_file": "origins-of-organization:docs/FRESH_CHALLENGE_RESULT_06.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "memory kernel vs state",
+   "quote": "The deterministic well-mixed model carries history through its current inventories and parameters; history names have no physical action. This control does not show that real surfaces have no hidden history-dependent state.",
+   "source_file": "origins-of-organization:claims/C-0012.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "confounding of state and response",
+   "quote": "Parameters change both the pre-challenge state and the subsequent response.",
+   "source_file": "origins-of-organization:claims/C-0013.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "hidden state / memory",
+   "quote": "A real surface could have the same residual amounts but different accessibility or chain conformations. A reproducible difference in fresh retention after matching pre-pulse liquid and wall composition, subsequent feed and wash would identify a missing state variable.",
+   "source_file": "origins-of-organization:claims/C-0007.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0014",
+   "quote": "Whatever meets in a compartment is treated as a network of N interacting species (A\u2081 + \u2026 + A_N), of which a reaction between two species, A + B \u2192 P, is the special case N = 2.",
+   "source_file": "origins-of-organization:claims/C-0014.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0015: history in E",
+   "quote": "The sequence of conditions a compartment goes through (wetting and drying, temperature, light, flow, freezing) is part of the system studied, so two systems with the same final conditions but different histories are different systems.",
+   "source_file": "origins-of-organization:claims/C-0015.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "alternative to C-0015",
+   "quote": "Only the present state matters; histories that lead to the same state are interchangeable (the restart result, C-0007, shows this when the full state is known).",
+   "source_file": "origins-of-organization:claims/C-0015.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "assumption C-0016: what counts as inheritance",
+   "quote": "A compartment lineage counts as organized only if it keeps or passes on a property better than the same material moved passively, without reactions, would.",
+   "source_file": "origins-of-organization:claims/C-0016.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "persistence is not inheritance",
+   "quote": "Persistence alone could be taken as organization; that reading would count inert carry-over as heredity.",
+   "source_file": "origins-of-organization:claims/C-0016.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H1 autocatalysis",
+   "quote": "In some natural compartments, such networks become autocatalytic.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H2 inheritance",
+   "quote": "When compartments fuse and divide, the composition of such a network is passed on to descendant compartments better than the same material moved passively would be. H2 is adopted at risk: the carry-over and heredity tests of Project LIFE so far came out against it.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H5 distinguishability",
+   "quote": "A lineage of this kind is proposed to be distinguishable from a lineage of living cells, from abiotic look-alikes and from passive carry-over, by a stated twin vector and its rivals.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H1 rate criterion",
+   "quote": "H1 is refuted for a stated class of compartments if a calibrated search, with a positive control, excludes a rate above R per compartment per unit time. R and the class are fixed before the search.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H2 computational refutation",
+   "quote": "if no region within the parameter bounds fixed and dated in T-0013 before any run lets a network in a lineage compartment exceed that null.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "H5 observational identifiability",
+   "quote": "It also ends if no observable separates such a lineage from passive carry-over within the limits of detection.",
+   "source_file": "origins-of-organization:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "operational autocatalysis (RAF)",
+   "quote": "Repeat until R\u2032 is unchanged: W = closure(R\u2032); keep the reactions whose reactants and at least one catalyst lie in W.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta vs lambda coupling",
+   "quote": "A catalyst speeds both directions equally, so drive acts only through k_lig/k_cleave.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "passive-transfer null",
+   "quote": "**Passive null.** The shadow is the founder material moved through the same events with reactions off. Its concentration is shadow/\u03a9 of its host, so growth dilutes it.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "fresh-structure null (J-made structure)",
+   "quote": "The fresh-structure null of half-life-3 D-0008: compartments seeded from food only, under the same kinetics and history.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance criterion",
+   "quote": "**persists** requires p_pass \u2264 0.05, p_fresh \u2264 0.05, and both mean differences \u2265 0.05. This is an intersection\u2013union test, so no correction is needed.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance criterion undecided",
+   "quote": "Which one ends or keeps H2 is the author's decision.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "specificity not required",
+   "quote": "\u0394_spec is reported, not required. Requiring it for H2 would be a decision.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "heredity vs attractor",
+   "quote": "Heredity with drift gives D_rep < D_between. An attractor makes both small.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "heredity vs attractor",
+   "quote": "(a) **S1** (Vasas et al. 2010: an attractor, not heredity):",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "passive null insufficient",
+   "quote": "p_pass \u2264 0.05: the passive null alone gives a false positive, and the fresh null catches it.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta: form kept while material replaced",
+   "quote": "Persistence is read only where F_old \u2264 0.01, so a positive means form kept while material is replaced.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "O: isotope reading of turnover",
+   "quote": "This is the replacement-versus-layering reading of bomb-pulse \u00b9\u2074C.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "threshold criterion",
+   "quote": "A narrow logistic alone is a smooth model and is reported, not counted as a threshold.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "bridge scope",
+   "quote": "**Scope of the claim.** A well-mixed compartment reproduces C-0001's homogeneous reference, and its spatial ordering only in sign; the claim must say so.",
+   "source_file": "origins-of-organization:simulations/compartment-networks/SPEC.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "only ratios identifiable",
+   "quote": "The rate constants of thousands of real reactions are unknown, so the simulation cannot say what a given chemistry produces. Its conclusions are kept to what depends on structure and on ratios of time scales, not on particular numbers:",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_SIMULATION_PLAN.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "identifiability as deliverable",
+   "quote": "or a demonstration that two specified mechanisms give indistinguishable readings under the available observation schedule.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "J vs arrival; persistence; transmission",
+   "quote": "Formation requires evidence that a structure assembled at the site or a way to distinguish assembly from arrival. Persistence requires following the same object through an environmental change or material exchange. Transmission requires linking an identified parent to physically separate descendants and measuring the property again.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "steady total hides turnover",
+   "quote": "Molecules continually exchange while the total amount inside appears stable. | Measure the old and incoming fractions in an identified droplet alongside its total content.",
+   "source_file": "origins-of-organization:docs/RESEARCH_PROGRAMME.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance evidence",
+   "quote": "Card OC-0002 does not distinguish the readings. In the literature, compositional heredity evolves poorly (Vasas, Szathm\u00e1ry and Santos 2010), with a partial rescue when networks hold several viable cores and are compartmentalized (Vasas et al. 2012).",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "autocatalysis evidence depends on supplied J",
+   "quote": "**No evidence.** Networks work in the laboratory (Vaidya et al. 2012; Semenov et al. 2016; Lincoln and Joyce 2009), always from supplied, preformed inputs.",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "fusion erodes inheritance; consumption lambda",
+   "quote": "The weakest points are H2 and H3: content exchange by fusion erodes lineage identity, and existing life eats competitors.",
+   "source_file": "origins-of-organization:docs/COMPARTMENT_NETWORKS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "keeping is not heredity",
+   "quote": "A whole that passes points 2 to 4 has reached the keeping of a capacity. That is not heredity, and no point says that life began independently, then or now.",
+   "source_file": "origins-of-organization:tasks/T-0001.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance definition",
+   "quote": "It begins where the joining and dividing of compartments starts to pass on something beyond what passive transfer of material carries: first a composition, then a sequence.",
+   "source_file": "origins-of-organization:docs/DIRECTION.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance vs carry-over",
+   "quote": "A test that separates inheritance from carried material, with calibrated error",
+   "source_file": "origins-of-organization:docs/SIDE_WORK.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "beta axis",
+   "quote": "how many times its material was replaced while a function stayed;",
+   "source_file": "origins-of-organization:docs/LOOSE_MODEL.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "origins-of-organization",
+   "topic": "inheritance needs a carrier",
+   "quote": "Nothing is passed on without a carrier that can be named, even when the carrier is not yet identified.",
+   "source_file": "origins-of-organization:docs/LOOSE_MODEL.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0024",
+   "quote": "C-0024: steps that were each shown apart can follow one another in one place;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0025",
+   "quote": "C-0025: what a source says was supplied to an experiment is all that was supplied;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0026",
+   "quote": "C-0026: no step makes or unmakes an atom, and a balance of formulas says which atoms a product needs and nothing of the path.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0007",
+   "quote": "C-0007: a share of iron exchanged, computed from the dissolved iron, assumes that the exchanged iron is mixed evenly;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0019",
+   "quote": "C-0019: in a spectrum of the second method, the share of the signal in a kind of site is the share of the solid's iron-57 in it;",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0020",
+   "quote": "C-0020: the iron of the solids holds the natural share of iron-57 before the reaction.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "road grading rule",
+   "quote": "The scenario is the chain of these steps, and it is as near as its least shown step.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "non-observation",
+   "quote": "That the whole road has not been seen in one place counts neither for it nor against it.",
+   "source_file": "fate-of-carbon:HYPOTHESIS.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024: J of each step is supplied, not made upstream",
+   "quote": "The scenario of this repository sets in one chain steps that were each shown apart: by different experiments, in different places, under different conditions, and each from material supplied afresh. It is taken that the product of one step can be the starting material of the next, where it forms. This is an input of the scenario and no result. For no pair of neighbouring steps is it shown until a claim says that one experiment, or one place, carried material through both.",
+   "source_file": "fate-of-carbon:claims/C-0024.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024: lambda of one step vs J of next",
+   "quote": "The standing objection to every scenario of this kind: the conditions that one step needs destroy or thin out what the step before made, so that a chain of steps each possible alone is not a possible chain.",
+   "source_file": "fate-of-carbon:claims/C-0024.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0024 refutation",
+   "quote": "For a pair of neighbouring steps: every known route to the second needs conditions under which the product of the first is measured not to last, or not to reach the amount the second needs. The assumption then fails for that pair, and the scenario is broken there.",
+   "source_file": "fate-of-carbon:claims/C-0024.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0025: provenance of J",
+   "quote": "A claim is placed on the road by what its source says was supplied. Where the source says that nothing made by a living thing entered an experiment or a sample, or where its account of what was used names no such thing, the claim is marked as shown without one. That nothing else entered unnoticed is taken on the source's word.",
+   "source_file": "fate-of-carbon:claims/C-0025.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0025: contamination vs abiotic J",
+   "quote": "What tells the two apart is a control that the source reports: a run with nothing added, a sample kept from the biosphere, or a mark that living things do not leave, such as both hands of a molecule in equal amounts.",
+   "source_file": "fate-of-carbon:claims/C-0025.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0026: balance does not identify path or rate",
+   "quote": "Every step of the road rearranges atoms and makes or unmakes none. So the carbon of a product can be counted from the formulas of what it is made from, and a product whose formula is a sum of the formulas of simpler compounds, less water, can be made from them as far as the atoms go. Such a balance says which atoms are needed. It does not say that the product forms from those compounds, by what path, how fast, or in what yield.",
+   "source_file": "fate-of-carbon:claims/C-0026.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0026",
+   "quote": "Nothing ends the second half. It is a limit on what a balance may be used for, and a claim that reads a path, a rate or a yield from a balance breaks it.",
+   "source_file": "fate-of-carbon:claims/C-0026.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007: exchanged share is O, not data",
+   "quote": "is the output of a model and not a measurement of exchange.",
+   "source_file": "fate-of-carbon:claims/C-0007.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007",
+   "quote": "For the other ten pairs the value is between 44 and 95 percent, and nothing in the dissolved iron alone says whether the model holds for them.",
+   "source_file": "fate-of-carbon:claims/C-0007.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "C-0007: layering vs mixing",
+   "quote": "That is a reading, not a result: the tables give the composition of the solid as a whole and only at the last hour.",
+   "source_file": "fate-of-carbon:claims/C-0007.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0019",
+   "quote": "Each kind of site gives signal in proportion to the iron-57 it holds. That is close to true when the spectrum is taken at a temperature low enough that every kind of site is magnetically ordered and absorbs with nearly the same efficiency, and when the fit apportions the area rightly between kinds whose lines overlap.",
+   "source_file": "fate-of-carbon:claims/C-0019.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "assumption C-0020",
+   "quote": "Before the reaction, 2.12 percent of the iron of each of the six solids is iron-57, the share in naturally occurring iron. The source does not measure it for these solids: it takes it from its authors' earlier work and uses it in every calculation, and so does this repository.",
+   "source_file": "fate-of-carbon:claims/C-0020.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta vs low exchange (lambda, J) not separable by ranks",
+   "quote": "Ranks across six solids cannot separate the two readings.",
+   "source_file": "fate-of-carbon:claims/C-0009.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "x confounded",
+   "quote": "The amount of carbon is not separated from the kind of solid.",
+   "source_file": "fate-of-carbon:claims/C-0009.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda is a lower bound",
+   "quote": "The old iron now dissolved is the least that has left the solid: iron that left and returned is not counted.",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta reading not identified",
+   "quote": "Three ordinary readings remain, and the tables do not choose between them.",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta: form passed to new material",
+   "quote": "The structure is then kept as a kind and not as the same atoms.",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "kept through exchange (structure only)",
+   "quote": "This is the one place in what was read where D-0002, point 5, is met for a structure: the carbon of the solid, an exchange traced by a label and the kept mineral phase are given for the same solids at the same doses in one experiment. What is kept is structure, by one method. No function was read.",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "fresh-structure null not applied",
+   "quote": "Against that null no case here has been read. Separately, the carbon-free ferrihydrite loses its form, so the form follows the polymer.",
+   "source_file": "fate-of-carbon:claims/C-0010.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: methods disagree",
+   "quote": "The two methods cannot both be read as shares of the iron by mineral.",
+   "source_file": "fate-of-carbon:claims/C-0011.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: retention is method-dependent",
+   "quote": "What C-0010 records as kept is therefore kept by diffraction. By the second method a large part of the iron that arrived is somewhere else, in places diffraction does not report.",
+   "source_file": "fate-of-carbon:claims/C-0011.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "low lambda suffices; no beta required",
+   "quote": "Nothing here requires that ferrihydrite was kept through the exchange: the iron that never left is enough to be all of it (D-0002, point 7).",
+   "source_file": "fate-of-carbon:claims/C-0012.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "J sorbed vs exchanged not identifiable",
+   "quote": "With a low supply most of the added iron may simply be held by the organic matter as iron(II), without exchanging with the mineral at all. The dissolved iron then keeps its label, and the measure reads it as little exchange. That is a difference of mechanism and not of amount, and these tables cannot tell the two apart.",
+   "source_file": "fate-of-carbon:claims/C-0013.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "exchange depends on J and time, not x alone",
+   "quote": "So across these two studies the share exchanged in a solid rich in carbon runs from a tenth to nine tenths, and what moves it is how much iron was supplied and for how long. It is not a property of the solid alone.",
+   "source_file": "fate-of-carbon:claims/C-0013.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O model",
+   "quote": "The 75.7 percent is what even mixing would need, and no measurement inside the solid shows it.",
+   "source_file": "fate-of-carbon:claims/C-0013.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "persistence of individuals (low lambda) vs rebuild (lambda+beta/J)",
+   "quote": "That the rods seen at the end are not the rods put in. The abstract itself says that the images appear to show some recrystallisation. Then the mineral was taken apart and laid down again as rods of the same kind and about the same size, which is a material rebuilt, and is not one body that kept its form while its atoms passed through. What would tell is whether single rods were followed, which is in the article at most.",
+   "source_file": "fate-of-carbon:claims/C-0037.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "population average hides birth-death",
+   "quote": "The amount is what a model gives: it rests on how the pools of iron are counted, which the abstract states and does not show. And *unchanged* is said of averages: single particles may have dissolved while others grew.",
+   "source_file": "fate-of-carbon:claims/C-0038.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "keeping sustained by J (fuel)",
+   "quote": "What is kept is a structure, the fibres and the stiffness they give, for as long as the fuel lasts, while the molecules pass in and out of it.",
+   "source_file": "fate-of-carbon:claims/C-0058.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda from stock only at steady state",
+   "quote": "assuming present-day concentrations are at steady-state",
+   "source_file": "fate-of-carbon:claims/C-0072.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda not attributed",
+   "quote": "An estimated net radiolytic yield cannot be directly compared with gross production and consumption. No particular removal process was measured at the quoted rate.",
+   "source_file": "fate-of-carbon:claims/C-0072.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "O: provenance tracer cannot separate",
+   "quote": "it shows only that dead radiocarbon cannot separate a non-living source from living things on the same carbon.",
+   "source_file": "fate-of-carbon:claims/C-0079.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "one system confounds material and mechanism",
+   "quote": "Q-0002 needs at least two, because one system cannot tell what belongs to the question from what belongs to iron.",
+   "source_file": "fate-of-carbon:questions/Q-0006.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "x vs E confounded",
+   "quote": "carbon cannot be separated from ions or acidity",
+   "source_file": "fate-of-carbon:iterations/I-0001.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda and J/beta measured apart",
+   "quote": "Check the loss of old active material and the arrival of new material separately; estimate the largest function the remaining old material could explain.",
+   "source_file": "fate-of-carbon:docs/RESEARCH_PROGRAMME.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "J vs beta; keeping vs heredity",
+   "quote": "how a steady supply of binder is told apart from a function kept by the structure. Keeping a function, acquiring heredity and the independent origin of a lineage stay three separate things.",
+   "source_file": "fate-of-carbon:docs/RESEARCH_PROGRAMME.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "criterion for kept through exchange",
+   "quote": "A property is recorded as *kept through exchange* only where the composition, the exchange of the material and the kept property were measured on the same samples in one experiment, and the exchange was traced by a label and not inferred.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "structure vs function",
+   "quote": "What is kept is named as *structure* (a form that persists: a mineral phase, a size) or as *function* (something the object does to something else: holding a trace element, sticking to a surface). One never stands in for the other.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "lambda lower bound / beta upper bound",
+   "quote": "Where the exchange comes from a tracer, the share exchanged under a mixing model is kept apart from what holds without the model: the least old material that has left, and the share of new material measured in the solid itself. The largest part of the kept property that the remaining old material could account for is stated beside the result.",
+   "source_file": "fate-of-carbon:decisions/D-0002.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: keeping",
+   "quote": "A body, a material or a set of reactions keeps a form or a function while its material is replaced, or builds it again after a loss, and is not copied.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: copied (beta)",
+   "quote": "An entity is made again from other material because one like it was there: its presence is why the new one has its form.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "definition: variation",
+   "quote": "Copies differ, the differences are copied in turn, and which kinds persist depends on them.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "what a copying claim must state",
+   "quote": "At `copied`: what does the copying, the entity itself or something supplied to it, and how many forms the entity could have had: one, a few, or an open number, as a sequence has.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "limits of a grade",
+   "quote": "**What a mark does not say.** That a step shown in a laboratory goes on anywhere: the experimenter chose the compounds, their amounts and the order of the steps. That steps shown apart can follow one another (C-0024). That nothing entered unnoticed (C-0025). That an entity placed at a step arose without ancestors.",
+   "source_file": "fate-of-carbon:decisions/D-0004.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "autocatalysis (source wording)",
+   "quote": "We show that a 32-residue alpha-helical peptide based on the leucine-zipper domain of the yeast transcription factor GCN4 can act autocatalytically in templating its own synthesis by accelerating the thioester-promoted amide-bond condensation of 15- and 17-residue fragments in neutral, dilute aqueous solutions.",
+   "source_file": "fate-of-carbon:claims/C-0060.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta order 1/2",
+   "quote": "The self-replication process displays parabolic growth pattern with the initial rates of product formation correlating with the square-foot of initial template concentration.",
+   "source_file": "fate-of-carbon:claims/C-0060.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "auto- vs cross-catalysis",
+   "quote": "We provide kinetic evidence that cross-catalytic self-replication of complementary templates can proceed with an efficiency similar to that of autocatalytic self-replication of self-complementary templates.",
+   "source_file": "fate-of-carbon:claims/C-0059.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "autocatalysis in crystals",
+   "quote": "This result represents an experimental demonstration of chiral symmetry breaking or total spontaneous resolution on a macroscopic level brought about by autocatalysis and competition between L- and D-crystals.",
+   "source_file": "fate-of-carbon:claims/C-0039.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "beta abiotic, J biological",
+   "quote": "The supplied RNA was made with a cell-produced enzyme before purification. The protein-free copying result and the original statement stand. T-0019 records the competing reading that would limit the mark to the contents of the assay.",
+   "source_file": "fate-of-carbon:claims/C-0061.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "variation evidence limit",
+   "quote": "Separate fitness assays support differential amplification, without locating a new genotype's change in frequency in an unmoved sample.",
+   "source_file": "fate-of-carbon:claims/C-0062.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "multiplication without inheritance shown",
+   "quote": "It does not identify heritable variants.",
+   "source_file": "fate-of-carbon:claims/C-0035.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "repo": "fate-of-carbon",
+   "topic": "de novo vs contamination (J provenance)",
+   "quote": "What tells the two apart is that the products differ from run to run, which a contaminating strand would not, and the kinetics, which the abstract says were told apart from copying; both are argued in the article, which was not read.",
+   "source_file": "fate-of-carbon:claims/C-0030.md",
+   "file": "params_origins_foc.json"
+  },
+  {
+   "quote": "The product is measurable in principle and the factors are not separable from it. If a graded series yields R = p/p\u2080, then C = 1 \u2212 R/(1+S), so **every value of S has a C consistent with the same measurement**; separating them needs both stages observed on the same unit against a stated reference.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Worse for the form of the equation: **if p\u2080 is identically zero, no finite S describes a route that exists only because the biosphere does** \u2014 and that is precisely the route S2 proposes, a replicator assembled from biological debris that could not assemble without it. The multiplicative form therefore cannot represent the paper's own central claim, and version 2.6 records this as a defect in the model rather than patching it. What the form does support is a bound on the product, which is still the quantity the dispute turns on.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Writing the biosphere-assisted rate as *p\u2080(1 + S)(1 \u2212 C)* makes it a multiple of the biosphere-free rate. So **if *p\u2080* is zero, the assisted rate is zero whatever *S* is** \u2014 and the paper then cannot express the possibility it exists to examine: that the remnants of an existing biosphere make origins possible which bare chemistry cannot reach. The formula forbids S2 wherever S3 fails, by its algebra and not by any evidence. A repair means an additive term that does not vanish with *p\u2080*, which is a reformulation and so a decision; D-0020 records the defect and declines to make the repair in the same version that found it.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "The factorisation matters more than the arithmetic: it separates three quantities that the literature conflates and that have entirely different evidential standing.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**It forbids reading a null result as a bound on *p* without the suitable fraction.** A negative search in a setting bounds *p* only for that setting, and only above the detection floor.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**It forbids the claim that an empty niche is a favourable niche.** *C* near zero is worthless if *S* is also near zero, which is exactly the situation in the sterile brines of Section 20.6.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Dilution changes the chemical matrix as well as microbial abundance. This measures a gradient in marker loss. The contribution of consumption and the supply of functional material on this gradient remain unresolved.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**The two factors are not separable from their product**: every supply value has a loss value consistent with the same measurement. And if the rate in a lifeless setting is identically zero, no finite supply term describes a route that exists only because the biosphere does \u2014 which is the paper's own central claim. The multiplicative form cannot represent it.",
+   "source_file": "recurrent-abiogenesis:questions/Q-009.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "The comparison of whole water against filtrate specified so that it separates being eaten from a changed chemistry: taking the cells out also takes out what they supply, so the two differ in more than who eats. At the least a third arm with the cells returned inactivated, and the supply side measured in every arm",
+   "source_file": "recurrent-abiogenesis:questions/Q-009.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**lifetime**: how long an object stays at a rung. **Stock = flux \u00d7 lifetime**: a search at stated sensitivity that finds far fewer objects than this product predicts counts against the models with flows.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**turnover**: replacement of the material of a structure. It is read from the shape of a bomb-pulse profile only if a reservoir offset is fixed independently.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**threshold**: a value of a driving variable past which a flow switches on. It is claimed only when a model with a breakpoint beats a smooth model across at least two decades of the variable.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**flow** (or **flux**): the rate at which matter moves between rungs, in either direction. It is measured with a label (\u00b9\u00b3C, \u00b9\u2075N, \u2075\u2077Fe) or a clock (bomb \u00b9\u2074C, \u00b2\u00b9\u2070Pb, \u00b9\u2074C), and it is stated against a null: a structure formed fresh under the same conditions, or passive transfer.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "The rule of three gives the bound. If N sites are watched for T years and no event is seen, the rate \u03bb per site per year is below 3/(N\u00b7T) at about 95 percent confidence. This is a calculation of this paper, not a published value.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "An event that takes longer than the window of observation to become detectable cannot be seen by watching, however many sites are watched.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Space for time assumes that sites at different stages stand for one site over time. That is an ergodic assumption, and it must be stated and tested.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "If r varies in time, zero events bound a **weighted integral** of r, not r at any particular moment, so no finite search can bound \"the rate today\" as such. And if q is zero for some class of possible systems, the search yields **no finite bound for that class at all**, however large V and T are.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "No search in this literature, including every one this paper proposes, has ever reported its effective exposure. Without E the expression yields nothing, so the paper has **no upper bound on the rate of origination in any setting whatever** \u2014 not a weak one, none.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Writing E as volume times time times a single sensitivity assumes that an event is as likely to be caught whenever it happens. It is not: an event near the end of the observation has less chance of reaching a confirmed endpoint than one near the start.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "\u03bb observed = \u03bb origination + \u03bb influx, and no sequencing depth or number of dates separates them",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Arrivals land everywhere but **persist longer** where host composition suits them. With zero local births, signature density then predicts replicon presence exactly as the hypothesis says it should. The same confusion runs the other way: a longer-lasting precursor has more time to make a first transmission, so persistence imitates frequent births on both sides of the event.",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "What would move that claim is unchanged and unmet: one dated history, in one setting, linking a recognised precursor, a first distinct copy, and a further copy descended from it, with the prior presence or arrival of a competent lineage estimated.",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A closed vessel does not remove the confound. It converts an **unidentifiable** confound into a **measurable background**, which is a real gain of a smaller kind.",
+   "source_file": "recurrent-abiogenesis:decisions/D-0018.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "zero against a known background bounds a rate, while zero against an unknown background bounds nothing.",
+   "source_file": "recurrent-abiogenesis:decisions/D-0018.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "An appearance in a sample series is an origination or an arrival, and no depth of sequencing separates the two, so the row can yield an upper bound on origination and never a measurement of it.",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**The total historical number of origins is formally non-identifiable in this observation scheme, even with perfect sequence data**, because origins that left no descendants in the sample can be added without limit and the distribution of the observed descendants is unchanged.",
+   "source_file": "recurrent-abiogenesis:manuscript/14-line-11-most-beginnings-cannot-evolve-without-li.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "And *k* and *t* enter the formula only as a product, so no identity measurement constrains either without the other.",
+   "source_file": "recurrent-abiogenesis:manuscript/14-line-11-most-beginnings-cannot-evolve-without-li.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "the only way to establish the ancestry of a capacity rather than of a sequence is to have the precursor and the product in one series of observations.",
+   "source_file": "recurrent-abiogenesis:manuscript/02-the-null-model.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**One experiment, not two.** A conclusion needing two facts needs them from the same experiment.",
+   "source_file": "recurrent-abiogenesis:CLAUDE.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Not an ensemble average, and not a composition measured before and after: a single object, tracked.",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**new active material enters the object, and its later activity still depends on the object's earlier history even after the conditions have been equalised.**",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**The time for which an object keeps its organisation under turnover, as a distribution that includes the objects that did not keep it,** is the one quantity that serves for both",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Adsorption, slow release, a sustained gradient and an ordinary bistable system all produce the same appearance, which is what the second rung of the table above has to exclude.",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "For a natural object, the missing measurement is a property tracked in the same identified object through measured turnover. To test heredity as well, the experiment must follow its descendants and distinguish a difference rebuilt in new material from material carried over. None of the cases shows both in the same object.",
+   "source_file": "recurrent-abiogenesis:manuscript/companion/00a-abstract.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A final measurement that destroys the sample can be useful: the object's function can be observed first, and its composition measured afterwards. The condition is that an identifier linking the two readings is kept. A measurement on other, similarly prepared specimens alone needs a separate assumption of their comparability.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "In a conditional calculation, dividing activity retention by label retention gives about **3.82**. If the whole effect still came from the old remainder, the mean function per unit of that remainder would have to be 3.82 times the mean per unit of the initial pool.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "The share of 57Fe in the signal does not mean that exactly that percentage of the whole catalyst or of its active centres was replaced.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "We separate two achievements. The first is **exchange of material in the same working object**. The second is the stronger finding that **the function can no longer be explained by the old remainder and the action of the surroundings**.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Source XLSX has no chronoamperometry time-series or sample-ID crosswalk connecting four activity measurements to three isotope measurements.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "An ideal positive-time curve with positive rates identifies lambda*k and k+d, not lambda,k,d separately; with unknown constant q it identifies q*lambda*k and k+d.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "We reproduced the nonidentifiability in the incoming audit. Two parameter sets give identical unseeded curves and different success probabilities for a single added seed.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-004.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "For stochastic exposure X, P(0)=E[exp(-R X)] (expectation over gate histories), not exp(-R E[X]). By convexity the first is at least the second. More units within one environment do not necessarily supply more independent opportunity histories.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A late sample alone cannot distinguish origination, maintenance and rare replication.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-004.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A passive control matches the same endpoint probability if the loss rate is reduced to 0.00340776/day. Every active constituent then comes from the starting material. Persistence alone leaves renewal unidentified. Track the material responsible for the function.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-005.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "It shows why greater persistence can increase the observed number of crossings without changing the intrinsic transition hazard.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "If the high state merely lasts longer, report the residence-time contribution separately from changes in the transition hazard per unit at risk. Neither is known yet.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "An instantaneous snapshot cannot in general identify the history that produced x.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A model can constrain a mechanism conditional on its parameters; only an appropriate sampling denominator and measured detection/survival can constrain the original rate per suitable litre-year.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Residence time can increase the total number of opportunities; changes in rate per unit exposure and changes in survival should also be reported separately.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "It identifies a local obstruction: graph reachability and positive stoichiometric flux alone do not guarantee dilute invasion.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Zero opportunity or unknown detection makes a null result noninformative.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/measurement-and-falsifiers.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Dilution or washing alone; one old catalyst can persist despite turnover of bulk water",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/measurement-and-falsifiers.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "With function only and no gap sampled, P and R look alike; the classifier must say so.",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/SPEC.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "With one time point S and F cannot be separated by construction",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/SPEC.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "The expected stock is flux \u00d7 lifetime. A search at stated sensitivity that finds far fewer intermediates than this expected stock (Poisson, p < 0.01) contradicts the models with flows. So does an upward flux no larger than the fresh-structure null across at least two decades of drive in at least three life-free settings. The freezing analogy excuses only intermediates whose measured lifetime is short.",
+   "source_file": "half-life-3:docs/FRAME.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A continuous process can leave few intermediate states when they are short-lived, as in freezing water. So an empty middle refutes nothing *by itself*.",
+   "source_file": "half-life-3:docs/FRAME.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "**The empty-middle test is kept only with its two flows.** Until flux and lifetime are measured, a count of the middle informs nothing, as the count below shows.",
+   "source_file": "half-life-3:docs/FRAME.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "It guards against the commonest error, \"we see no intermediates, so there are none\", and against its mirror image, \"intermediates must be there, only unseen\". That second error is guarded by the stock = flux \u00d7 lifetime rule.",
+   "source_file": "half-life-3:docs/FRAME.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Non-detections are recorded as an exposure (the number of searched settings \u00d7 the sensitivity of each search) and an upper bound on the rate: after no detection, 4.6 / exposure at 99%.",
+   "source_file": "half-life-3:docs/FRAME.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "flat profiles cannot be told from one another, whatever their level: one-pool replacement at any turnover, two pools and a passive pool;",
+   "source_file": "half-life-3:claims/C-0029.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "A flat profile's level reads turnover only if the offset is fixed independently, for example by a modern reference at the same site.",
+   "source_file": "half-life-3:claims/C-0029.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Flat profiles (replacement, two-pool, passive) differ only by level, so with a\nfree offset they are indistinguishable from each other by shape; the pair rows\nshow chi2 = 0 for them.",
+   "source_file": "half-life-3:analysis/bomb_profiles.py",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Rung 1 is met only against a **fresh structure null**: a structure formed from fresh material under the same final conditions, without the old structure. The form kept must exceed both B_old and what the fresh null gives. B_old alone is an accounting, recorded but not sufficient.",
+   "source_file": "half-life-3:decisions/D-0008.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Any phase that recrystallizes in a steady state passes that test: new iron(III) may come down as ferrihydrite with no old solid present.",
+   "source_file": "half-life-3:decisions/D-0008.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Passive carry-over predicts that the label fraction falls with the dilution at each transfer and the property falls with it. Rebuilding predicts that the label falls while the property stays.",
+   "source_file": "half-life-3:questions/Q-0004.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "Both hold if the state includes the hidden arrangement (item 7). This reconciles the two by definition, by widening \"state\"; it gains content only if Q-0006 measures the arrangement.",
+   "source_file": "half-life-3:docs/SYNTHESIS.md",
+   "file": "params_ra_hl3.json"
+  },
+  {
+   "quote": "If offsets cannot be read for most rows because the source pool is unknown, the offset column is reported as coverage only, and the verdicts stay absolute with that limit stated.",
+   "source_file": "half-life-3:decisions/D-0010.md",
+   "file": "params_ra_hl3.json"
+  }
+ ]
+}

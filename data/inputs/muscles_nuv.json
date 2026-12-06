@@ -1,0 +1,182 @@
+{
+ "threshold": 6800000000.0,
+ "threshold_err": 3600000000.0,
+ "stars": [
+  {
+   "host": "Proxima Cen",
+   "file": "hlsp_muscles_multi_multi_gj551_broadband_v22_const-res-sed.fits",
+   "n_earth": 0.00016116804541924226,
+   "galex_equiv_ab": 18.07,
+   "band_sources": {
+    "HST STIS G230LB": 0.96,
+    "MODEL POLYNOMIAL-FIT NA + HST STIS G230LB": 0.04,
+    "MODEL POLYNOMIAL-FIT NA": 0.0
+   },
+   "negative_bins": 0.05,
+   "observed_frac": 1.0
+  },
+  {
+   "host": "GJ 667 C",
+   "file": "hlsp_muscles_multi_multi_gj667c_broadband_v22_const-res-sed.fits",
+   "n_earth": 3.2668687277089474e-05,
+   "galex_equiv_ab": 19.78,
+   "band_sources": {
+    "HST COS G230L": 0.13,
+    "HST COS G230L + HST STIS G230L": 0.0,
+    "HST STIS G230L": 0.87
+   },
+   "negative_bins": 0.16,
+   "observed_frac": 1.0
+  },
+  {
+   "host": "L 98-59",
+   "file": "hlsp_muscles_multi_multi_l-98-59_broadband_v24_const-res-sed.fits",
+   "n_earth": 7.350360815440767e-06,
+   "galex_equiv_ab": 21.42,
+   "band_sources": {
+    "PROXY --- ---": 0.74,
+    "HST STIS G230L": 0.26
+   },
+   "negative_bins": 0.06,
+   "observed_frac": 0.26
+  },
+  {
+   "host": "TRAPPIST-1",
+   "file": "hlsp_muscles_multi_multi_trappist-1_broadband_v25_const-res-sed.fits",
+   "n_earth": 1.5987922619409315e-06,
+   "galex_equiv_ab": 22.94,
+   "band_sources": {
+    "HST COS G230L": 0.14,
+    "MOD GAP FILL-": 0.86
+   },
+   "negative_bins": 0.06,
+   "observed_frac": 0.14
+  },
+  {
+   "host": "GJ 1061",
+   "file": "STIS G230L x1d, programme 15463, MAST (raw, not an HLSP)",
+   "n_earth": 1.3408489206758683e-06,
+   "galex_equiv_ab": null,
+   "band_sources": {
+    "HST STIS G230L": 1.0
+   },
+   "negative_bins": 0.4,
+   "observed_frac": 1.0,
+   "n_earth_min": 8.253388590937467e-07,
+   "n_earth_max": 2.043484340292434e-06,
+   "exposures": 4,
+   "exposure_total_s": 11054
+  }
+ ],
+ "planets": [
+  {
+   "planet": "Proxima Cen b",
+   "host": "Proxima Cen",
+   "s_earth": 0.641,
+   "n_toa": 4626229100.696868,
+   "ratio": 0.68032780892601,
+   "ratio_lo": 0.4448297212208527,
+   "ratio_hi": 1.4456965939677713,
+   "ratio_geometric": 0.8638430187614061
+  },
+  {
+   "planet": "GJ 667 C f",
+   "host": "GJ 667 C",
+   "s_earth": 0.5633,
+   "n_toa": 3174357880.8903356,
+   "ratio": 0.46681733542504933,
+   "ratio_lo": 0.3052267193163784,
+   "ratio_hi": 0.9919868377782298
+  },
+  {
+   "planet": "GJ 667 C c",
+   "host": "GJ 667 C",
+   "s_earth": 0.8774,
+   "n_toa": 4944401925.604794,
+   "ratio": 0.727117930235999,
+   "ratio_lo": 0.475423262077384,
+   "ratio_hi": 1.545125601751498
+  },
+  {
+   "planet": "GJ 667 C e",
+   "host": "GJ 667 C",
+   "s_earth": 0.3022,
+   "n_toa": 1702984114.3352733,
+   "ratio": 0.25043884034342256,
+   "ratio_lo": 0.16374847253223782,
+   "ratio_hi": 0.5321825357297729
+  },
+  {
+   "planet": "L 98-59 f",
+   "host": "L 98-59",
+   "s_earth": 1.1,
+   "n_toa": 4065822954.5123363,
+   "ratio": 0.5979151403694613,
+   "ratio_lo": 0.3909445148569554,
+   "ratio_hi": 1.270569673285105,
+   "ratio_geometric": 0.46772047903634967
+  },
+  {
+   "planet": "TRAPPIST-1 d",
+   "host": "TRAPPIST-1",
+   "s_earth": 1.115,
+   "n_toa": 20793648772.993767,
+   "ratio": 3.0578895254402596,
+   "ratio_lo": 1.9993893050955545,
+   "ratio_hi": 6.4980152415605525,
+   "ratio_geometric": 3.105052272763803
+  },
+  {
+   "planet": "TRAPPIST-1 e",
+   "host": "TRAPPIST-1",
+   "s_earth": 0.646,
+   "n_toa": 12047261979.689663,
+   "ratio": 1.771656173483774,
+   "ratio_lo": 1.15839057497016,
+   "ratio_hi": 3.7647693686530195,
+   "ratio_geometric": 1.798980958031764
+  },
+  {
+   "planet": "TRAPPIST-1 f",
+   "host": "TRAPPIST-1",
+   "s_earth": 0.373,
+   "n_toa": 6956081607.467871,
+   "ratio": 1.0229531775688046,
+   "ratio_lo": 0.6688540007180644,
+   "ratio_hi": 2.1737755023337098,
+   "ratio_geometric": 1.0387304912474427
+  },
+  {
+   "planet": "TRAPPIST-1 g",
+   "host": "TRAPPIST-1",
+   "s_earth": 0.252,
+   "n_toa": 4699551112.820116,
+   "ratio": 0.6911104577676641,
+   "ratio_lo": 0.45187991469424194,
+   "ratio_hi": 1.4686097227562862,
+   "ratio_geometric": 0.7017696616470658
+  },
+  {
+   "planet": "GJ 1061 c",
+   "host": "GJ 1061",
+   "s_earth": 1.4,
+   "ratio": 0.09502576396044993,
+   "ratio_lo": 0.062132230281832644,
+   "ratio_hi": 0.2019297484159561,
+   "ratio_min": 0.058491642423142476,
+   "ratio_max": 0.1448214318430628
+  },
+  {
+   "planet": "GJ 1061 d",
+   "host": "GJ 1061",
+   "s_earth": 0.6,
+   "ratio": 0.04072532741162139,
+   "ratio_lo": 0.026628098692213983,
+   "ratio_hi": 0.08654132074969545,
+   "ratio_min": 0.025067846752775343,
+   "ratio_max": 0.06206632793274118
+  }
+ ],
+ "source": "MUSCLES and Mega-MUSCLES panchromatic SEDs at MAST (hlsp_muscles, const-res-sed files v22, v24, v25); flux at the planet = insolation x solar constant x SED normalised by its bolometric flux",
+ "notes": "GJ 1061 added from raw HST STIS G230L spectra (four exposures, 2018-09-25 and 2019-02-21), integrated over 2000-2800 A and scaled to the planet with a = sqrt(L/S), L from the archive radius and temperature. Band signal-to-noise 5 to 12; about 40 percent of the bins are negative."
+}

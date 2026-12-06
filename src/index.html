@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ślad rozumowania: sygnatury powstawania życia w 500 ly</title>
+  <meta name="description" content="Interaktywna mapa tego, jak doszliśmy do odpowiedzi: co zmierzono, co z pamięci, co wycofano.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <header class="top">
+    <p class="kicker">Lab · ślad rozumowania</p>
+    <h1>Czy mamy więcej sygnatur powstawania życia, niż myśleliśmy?</h1>
+    <p class="verdict" id="verdict"></p>
+    <p class="warn">To mapa rozumowania, nie dowód. Nic na tej stronie nie jest wykryciem życia ani jego powstania.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Widoki">
+    <button role="tab" id="tab-trail" aria-controls="view-trail" aria-selected="true">Ślad rozumowania</button>
+    <button role="tab" id="tab-measurements" aria-controls="view-measurements" aria-selected="false" tabindex="-1">Pomiary 500 ly</button>
+    <button role="tab" id="tab-sensitivity" aria-controls="view-sensitivity" aria-selected="false" tabindex="-1">Czułość detektora</button>
+    <button role="tab" id="tab-census" aria-controls="view-census" aria-selected="false" tabindex="-1">Spis half-life-3</button>
+    <button role="tab" id="tab-gaps" aria-controls="view-gaps" aria-selected="false" tabindex="-1">Luki</button>
+    <button role="tab" id="tab-ledger" aria-controls="view-ledger" aria-selected="false" tabindex="-1">Księga zmian</button>
+  </nav>
+
+  <main id="main">
+    <section id="view-trail" role="tabpanel" aria-labelledby="tab-trail">
+      <p class="lede">Każdy węzeł to krok rozumowania. Kształt i opis mówią, na ile jest pewny; kliknij węzeł, by zobaczyć, z czego wynika i co by go obaliło. Linie przerywane to zależności poza drzewem; ich opis pojawia się po wybraniu węzła.</p>
+      <p class="hint">Graf przewija się w bok; węzły można wybierać klawiaturą (Tab, Enter).</p>
+      <div class="chips" id="chips" role="group" aria-label="Filtr statusu"></div>
+      <div class="trail">
+        <div class="graph-wrap"><svg id="graph" role="img" aria-label="Graf rozumowania"></svg></div>
+        <aside id="panel" class="panel" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="view-measurements" role="tabpanel" aria-labelledby="tab-measurements" hidden>
+      <h2>Moc rozbłysków względem progu</h2>
+      <p class="lede">Każdy punkt to gwiazda, a próg liczony jest dla planety przy nasłonecznieniu Ziemi i skalowany jasnością gwiazdy (Günther i in. 2020). Skala logarytmiczna; prawa krawędź to próg. Puste punkty to gwiazdy bez wykrytych rozbłysków: ich moc jest nieznana, nie zerowa. Wartości dla konkretnych planet są w tabeli niżej.</p>
+      <div id="dotplot" class="chart"></div>
+      <h2>Światło spoczynkowe NUV względem progu</h2>
+      <p class="lede">Każdy wiersz to planeta, strumień liczony na szczycie atmosfery. Kwadrat to wartość z widma w dokładnym paśmie progu (pusty, gdy większość pasma pochodzi z modelu lub gwiazdy zastępczej), koło to fotometria z katalogu GALEX, a pusty trójkąt to górne ograniczenie: prawdziwa wartość leży gdzieś na lewo od niego. Kreska pokazuje niepewność samego progu.</p>
+      <div id="nuvplot" class="chart"></div>
+      <h2>31 planet</h2>
+      <p class="lede">Klik w nagłówek sortuje. Pusta komórka znaczy „brak danych”, nie zero.</p>
+      <div class="table-wrap"><table id="planet-table"></table></div>
+      <h2>Gwiazdy typu słonecznego z samym zimnym olbrzymem</h2>
+      <p class="lede">Układy, na które wskazują korelacje, choć planety skalistej jeszcze w nich nie znamy. Dobór progów jest mój; „nic bliżej” znaczy „nie wykryto”.</p>
+      <div class="table-wrap"><table id="solar-table"></table></div>
+    </section>
+
+    <section id="view-sensitivity" role="tabpanel" aria-labelledby="tab-sensitivity" hidden>
+      <h2>Jaki rozbłysk detektor w ogóle zauważa</h2>
+      <p class="lede">Odsetek odzyskanych wstrzykniętych rozbłysków w funkcji energii w paśmie U. Zero rozbłysków u gwiazdy znaczy „nic powyżej progu jej krzywej”, nie „nic”.</p>
+      <div id="sens" class="chart"></div>
+    </section>
+
+    <section id="view-census" role="tabpanel" aria-labelledby="tab-census" hidden>
+      <h2>Spis klas: relacja do życia i stan pomiaru ¹⁴C</h2>
+      <p class="lede">Kopia spisu z projektu half-life-3 (bez duplikatów). Kandydatów jest dużo, pomiarów prawie nie ma.</p>
+      <div id="census" class="chart"></div>
+      <div class="table-wrap"><table id="census-table"></table></div>
+    </section>
+
+    <section id="view-gaps" role="tabpanel" aria-labelledby="tab-gaps" hidden>
+      <h2>Co wiemy o każdej planecie</h2>
+      <p class="lede">Każda komórka mówi, skąd pochodzi wartość: ● zmierzona, ◐ częściowo (dolna granica, górne ograniczenie, model w części), ○ brak albo tylko model. Ostatni wiersz liczy braki w kolumnie.</p>
+      <div class="table-wrap"><table id="gap-table" class="gaps"></table></div>
+      <h2>Twierdzenia na najsłabszej wiedzy</h2>
+      <p class="lede">Węzły grafu, które są hipotezą albo pytaniem otwartym, albo opierają się na pamięci lub samym streszczeniu. Przy każdym: co by je rozstrzygnęło.</p>
+      <div id="gap-claims"></div>
+    </section>
+
+    <section id="view-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+      <h2>Co zmieniło się po drodze</h2>
+      <p class="lede">Zapis dopisywany, nigdy nadpisywany: błędne twierdzenie zostaje, z datą i powodem.</p>
+      <ol id="ledger" class="ledger"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p id="sources"></p>
+    <p>Teksty i dane CC-BY-4.0, kod MIT. Brak zależności zewnętrznych: strona działa bez sieci.</p>
+  </footer>
+
+  <script src="data/data.js"></script>
+  <script src="data/graph.js"></script>
+  <script src="js/resolve.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "source_note": "Published JWST results found by web search on 2026-12-06; abstracts and summaries read, not full texts. Planets not listed: no result found, which is not the same as no atmosphere.",
+ "planets": {
+  "TRAPPIST-1 d": {
+   "kind": "thin-or-none",
+   "text": "bez atmosfery podobnej do ziemskiej; najwyżej bardzo cienka albo z aerozolami, możliwie brak",
+   "source": "Piaulet-Ghorayeb et al. 2025, arXiv:2508.08416 (NIRSpec)"
+  },
+  "TRAPPIST-1 e": {
+   "kind": "inconclusive",
+   "text": "niejednoznaczne: słabo (2σ) przeciw gęstej atmosferze CO₂, zakłócenia od gwiazdy",
+   "source": "Glidden et al. 2025, arXiv:2509.05407"
+  },
+  "LHS 1140 b": {
+   "kind": "heavy-or-none",
+   "text": "bez atmosfery wodorowej; ciężka atmosfera albo brak; ślad N₂ tylko ~2σ, możliwe zakłócenie przez fakule",
+   "source": "Cadieux et al. 2024, arXiv:2406.15136; Damiano et al. 2024, arXiv:2403.13265"
+  }
+ }
+}

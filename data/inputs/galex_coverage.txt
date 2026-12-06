@@ -1,0 +1,22 @@
+GJ 1002            GALEX obs  10  NUV obs   5  NUV exp     1320 s
+GJ 1061            GALEX obs   7  NUV obs   4  NUV exp     2186 s
+GJ 251             GALEX obs   2  NUV obs   1  NUV exp      210 s
+GJ 273             GALEX obs   8  NUV obs   5  NUV exp     5265 s
+GJ 3378            GALEX obs   6  NUV obs   3  NUV exp     1048 s
+GJ 667 C           GALEX obs   4  NUV obs   4  NUV exp      416 s
+Gl 725 B           GALEX obs   9  NUV obs   6  NUV exp     5617 s
+K2-3               GALEX obs  15  NUV obs   8  NUV exp     7315 s
+K2-72              GALEX obs  11  NUV obs   6  NUV exp     9052 s
+Kepler-1649        GALEX obs   7  NUV obs   5  NUV exp    16403 s
+L 98-59            GALEX obs   4  NUV obs   2  NUV exp      284 s
+LHS 1140           GALEX obs  10  NUV obs   5  NUV exp      714 s
+LP 890-9           GALEX obs  11  NUV obs   6  NUV exp     2870 s
+Proxima Cen        GALEX obs   3  NUV obs   3  NUV exp      289 s
+Ross 128           GALEX obs  17  NUV obs   9  NUV exp    12992 s
+TOI-1266           GALEX obs  14  NUV obs   8  NUV exp     8376 s
+TOI-700            GALEX obs  11  NUV obs   6  NUV exp     2703 s
+TOI-715            GALEX obs   4  NUV obs   2  NUV exp      468 s
+TRAPPIST-1         GALEX obs   9  NUV obs   6  NUV exp     1180 s
+Teegarden's Star   GALEX obs   4  NUV obs   2  NUV exp      416 s
+Wolf 1061          GALEX obs   4  NUV obs   4  NUV exp     1650 s
+Wolf 1069          GALEX obs  17  NUV obs   9  NUV exp     3252 s

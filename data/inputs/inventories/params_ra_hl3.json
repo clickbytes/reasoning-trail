@@ -1,0 +1,3029 @@
+{
+ "repos": [
+  {
+   "name": "recurrent-abiogenesis",
+   "path": "recurrent-abiogenesis:",
+   "branch": "research/twins-fix",
+   "commit": "90d2f5c771fd0a9aabac32b2b765edb071a23cfd",
+   "scope_read": "manuscript sections 02, 03, 04, 08, 09, 14, 20, 25, 27; NUMBERS.json; companion abstract; questions Q-009, Q-032, Q-051; decision D-0018; docs/VOCABULARY.md 4a; research/functional-memory THEORY (FM-001), FM-002 to FM-007 with analysis READMEs and Chung reanalysis JSON; simulations scenarios and SPECs"
+  },
+  {
+   "name": "half-life-3",
+   "path": "half-life-3:",
+   "branch": "version/0.8",
+   "commit": "941ad08717530767c5e234e7ee42efcf0deb7cfe",
+   "scope_read": "docs/FRAME.md, docs/SYNTHESIS.md; analysis voi.py, census.py, bomb_profiles.py, exchange_table.py; data census.csv, exchange.csv, exchange-cases.csv, bomb-profiles.csv, study-ranking.csv; decisions D-0007, D-0008, D-0010; claims C-0012, C-0029 and grep of C-0014, C-0025, C-0031, C-0032; question Q-0004"
+  }
+ ],
+ "parameters": [
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "N",
+   "meaning": "Expected number of originations in a region over an interval, N = n·v·p·T",
+   "unit": "count",
+   "value": null,
+   "provenance": "none",
+   "term": "other;J;beta | the output observable: N = ∫_T ∫_(suitable volume) n(x*,0,t) dV dt, the integrated boundary flux into the origin state x*",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n",
+   "meaning": "Number density of suitable microsites (the suitable fraction is n·v)",
+   "unit": "microsites per litre of region",
+   "value": null,
+   "provenance": "none",
+   "term": "E | n·v is the measure of the E-domain where conditions are suitable; it sets where the boundary condition is evaluated. It is NOT the n(x,a,t) of the target equation. 'Which fraction is suitable is unknown'",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "v",
+   "meaning": "Mean volume of a suitable microsite",
+   "unit": "litres",
+   "value": null,
+   "provenance": "none",
+   "term": "E;x | with n gives the suitable volume; microsite size could also be an x (compartment) attribute",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "p",
+   "meaning": "Rate of origination per unit volume of suitable microsite; 'All disagreement about whether life still arises is disagreement about p'",
+   "unit": "per litre-year",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta;lambda | p is the boundary flux density into the origin state that survives to propagate: p ≈ [J(x*,E) + ∬β(x*|x′,a′,E)·n(x′,a′,t)dx′da′] × P(survive to propagation). p0 is the J part with the biosphere absent; S scales J and β; (1−C) is the survival factor exp(−∫λ da). Source: 'Nothing. No experiment has produced an origination from a natural sample, so no value and no upper bound exists for any setting'",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "T",
+   "meaning": "The interval (epoch length) over which originations are counted",
+   "unit": "years",
+   "value": "Measured, for every epoch (no single number given)",
+   "provenance": "measured",
+   "term": "other;O | integration window in t; when it is the watching window it is an observation-layer quantity",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "r = n·v·p",
+   "meaning": "Rate of origination per litre-year of the whole region",
+   "unit": "per litre-year",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta;E | volume-averaged boundary flux",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "p0 (p₀)",
+   "meaning": "Origination rate in a setting with no life in it",
+   "unit": "per litre-year",
+   "value": null,
+   "provenance": "none",
+   "term": "J | abiotic supply into x* with all biosphere-derived inputs (and β from biosphere material) set to zero; Kipping's Bayesian argument bears on p₀ only (Section 25.3 item 4)",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "S",
+   "meaning": "Enrichment of the setting by biological debris: free nucleotides, polymerases, vesicles, membranes, reducing equivalents; ≥0 and unbounded above",
+   "unit": "dimensionless",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta | S raises J (debris supplies precursors) and β (biosphere-made polymerases/templates/compartments help make new material). Multiplicative form p₀(1+S) cannot represent a β-only route when abiotic J=0 (defect recorded as D-0020); the target equation's additive boundary J + ∬βn can",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "C",
+   "meaning": "Probability that a product is consumed, outcompeted or diluted before it propagates; between 0 and 1",
+   "unit": "dimensionless",
+   "value": null,
+   "provenance": "none",
+   "term": "lambda | C = 1 − exp(−∫ over pre-propagation ages of λ(x,a,E) da); consumption, competition, dilution and washout all enter λ",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "R = p/p0",
+   "meaning": "Ratio yielded by a graded series of settings (sterile brine → hot sediment → biofilm) with one detector; equals (1+S)(1−C)",
+   "unit": "dimensionless",
+   "value": null,
+   "provenance": "none",
+   "term": "other | observable product; S and C are not separable from it (C = 1 − R/(1+S))",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "E_eff",
+   "meaning": "Effective exposure, E_eff = Σ ∫ V(t) q(t) dt",
+   "unit": "litre-years",
+   "value": null,
+   "provenance": "none",
+   "term": "O | no published search reports it ('Without E the expression yields nothing')",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "q(t)",
+   "meaning": "Probability that an event at time t yields a confirmed detection before observation ends; absorbs survival of the product, time to detectability, recovery and correct attribution",
+   "unit": "dimensionless",
+   "value": null,
+   "provenance": "none",
+   "term": "O;lambda | contains the survival exp(−∫λ da) between event and sample, so λ enters the observation layer",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "V(t)",
+   "meaning": "Volume under observation at time t",
+   "unit": "litres",
+   "value": null,
+   "provenance": "none",
+   "term": "O;E",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "r95 = 2.996/E_eff",
+   "meaning": "95 percent upper bound on the rate for zero events (rounded to 3/E)",
+   "unit": "per litre-year",
+   "value": "2.996/E_eff",
+   "provenance": "literature",
+   "term": "O | Poisson zero-event bound",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k (marker loss rate, section 9.1)",
+   "meaning": "First-order loss rate of an unmaintained product used to compute the fraction left at sampling",
+   "unit": "per hour",
+   "value": "ln(2)/5.72",
+   "provenance": "fitted",
+   "term": "lambda | from Endo et al. fitted half-life 5.72 h (50% seawater, 22 °C light)",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Δ (sampling interval)",
+   "meaning": "Interval between samples over which release is uniform",
+   "unit": "hours",
+   "value": "1 day; 1 week (illustrative)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "mean remaining fraction (1 − exp(−kΔ))/(kΔ)",
+   "meaning": "Mean fraction of an unmaintained product still present at the next sample (a ceiling on q)",
+   "unit": "dimensionless",
+   "value": "0.3251 (one day); 0.04912 (one week)",
+   "provenance": "fitted",
+   "term": "O;lambda | derived from the fitted half-life and the assumed interval",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "V_crust",
+   "meaning": "Fluid volume of the upper oceanic crust (an upper limit on n·v for that setting)",
+   "unit": "litres",
+   "value": "about 2.7 x 10^19",
+   "provenance": "literature",
+   "term": "E | 'volume is not suitability' (Section 8.1)",
+   "source_file": "recurrent-abiogenesis:manuscript/08-line-5-there-is-room-and-time.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "laboratory search effort",
+   "meaning": "Whole prebiotic laboratory record: 100,000 experiments of 0.1 litre for 0.1 year",
+   "unit": "litre-years",
+   "value": "1,000",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/08-line-5-there-is-room-and-time.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "r (illustrative)",
+   "meaning": "Illustrative origination rate used to compare crust and laboratory",
+   "unit": "per litre-year",
+   "value": "10^-17 (about 270 per year in the crust)",
+   "provenance": "assumed",
+   "term": "J;beta",
+   "source_file": "recurrent-abiogenesis:manuscript/08-line-5-there-is-room-and-time.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "λ observed",
+   "meaning": "Appearance rate of lineages in a sample series",
+   "unit": "per host per year",
+   "value": null,
+   "provenance": "none",
+   "term": "O;J;beta | NB the symbol λ here is an event (appearance) rate, not the loss rate λ of the target equation",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "λ origination",
+   "meaning": "Part of the appearance rate due to origination in the setting",
+   "unit": "per host per year",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta | boundary flux into x* from within the setting",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "λ influx",
+   "meaning": "Part of the appearance rate due to arrival of already-competent material from outside",
+   "unit": "per host per year",
+   "value": null,
+   "provenance": "none",
+   "term": "J;other | import of already organized material; arrivals carry age, so in the target equation influx is a source at a>0 that the stated boundary-only form lacks",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "process background (closed vessel)",
+   "meaning": "Competent templates present at the start, their later activation, and material introduced during preparation; must be calibrated for the whole preparation and read-out",
+   "unit": "events per vessel-time",
+   "value": null,
+   "provenance": "none",
+   "term": "J;O | closure sets influx to zero only from the moment of closure (D-0018)",
+   "source_file": "recurrent-abiogenesis:decisions/D-0018.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "frequency per supplied fragment molecule",
+   "meaning": "Amplifiable molecules formed from two fragments that cannot amplify (phage replicase supplied); a frequency with no time in it",
+   "unit": "per molecule",
+   "value": "5.56 × 10⁻⁸ (at most 150 colonies from 2.7 × 10⁹ molecules of each fragment; authors: about 10⁻⁷)",
+   "provenance": "measured",
+   "term": "J;beta | transition into the replicating state from supplied non-replicating fragments; both fragments came from an RNA that had replicated before",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Stage 1 design exposure",
+   "meaning": "A hundred reactions of ten microlitres run for a day",
+   "unit": "litre-hours",
+   "value": "0.024 litre-hours; zero events bound the rate at about 1.1 × 10⁶ events per litre-year at perfect detection",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "prion [PSI+] appearance rate",
+   "meaning": "Rate at which a new heritable state appears inside an existing lineage (second meaning of new, not an origin)",
+   "unit": "per cell per generation",
+   "value": "5.8 x 10^-7 (0.579 per million generations, 95% 0.459 to 0.746, 18 replicates)",
+   "provenance": "measured",
+   "term": "beta | transition kernel β(x|x′) within an existing population",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "genetic mimic appearance rate",
+   "meaning": "Genetic mimics of the prion phenotype",
+   "unit": "per million generations",
+   "value": "2.34 (2.04 to 2.77)",
+   "provenance": "measured",
+   "term": "beta",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "de novo gene birth (retained)",
+   "meaning": "Genes that arose from non-genic sequence and were kept, timed from a tree",
+   "unit": "genes per million years",
+   "value": "51.5 (rice and wild relatives); about 12 (mouse); 5 to 11 by every route, about one in eight from non-coding (fruit flies)",
+   "provenance": "literature",
+   "term": "beta;lambda | counts of retained genes = β × survival, not appearance rates",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "first-detection rate, Obelisk-alpha and delta",
+   "meaning": "First detection after an empty run, per donor-year at risk, in 762 metatranscriptomes of 104 donors; not rates of origination",
+   "unit": "per donor-year",
+   "value": "alpha 0.250 (15 in 60.0, 95% 0.140 to 0.412); delta 0.354 (21 in 59.3, 95% 0.219 to 0.541)",
+   "provenance": "measured",
+   "term": "O;J | arrival or return from below detection of known elements",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "survey-rule bound, Obelisk-alpha",
+   "meaning": "Upper bound from one first detection in 68.5 donor-years at risk (different detection rule)",
+   "unit": "per donor-year",
+   "value": "at most 0.081 at 95 percent",
+   "provenance": "measured",
+   "term": "O;J",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "T7 polymerase step times",
+   "meaning": "Fitted kinetics at 1 µM enzyme; release, not synthesis, is the slow step",
+   "unit": "seconds",
+   "value": "about 80 s binding and synthesis; about 600 s release of the complex",
+   "provenance": "fitted",
+   "term": "beta | template turnover limits whether a first copy becomes a productive template",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k (substitution rate) and t (branch time)",
+   "meaning": "Kullback-Leibler divergence between independent origins and common ancestry for n free sites goes as n·exp(−16kt/3)",
+   "unit": "per site per year; years",
+   "value": null,
+   "provenance": "none",
+   "term": "a;x | sequence state x diverges with age a; k and t enter only as a product",
+   "source_file": "recurrent-abiogenesis:manuscript/14-line-11-most-beginnings-cannot-evolve-without-li.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "cell-free RNA recovery",
+   "meaning": "Recovery of cell-free RNA from >40 mL seawater through 0.2 µm, calibrated on rRNA, three replicates",
+   "unit": "percent",
+   "value": "83.1 plus or minus 6.5 (cellular fraction 21.9 plus or minus 5.7)",
+   "provenance": "measured",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/20-the-designed-experiment.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "λ (Q-051 event rate per site)",
+   "meaning": "Rate of events per site per year bounded by the rule of three after zero events in N sites over T years",
+   "unit": "per site per year",
+   "value": "< 3/(N·T); example 10⁴ sites × 30 years gives < 10⁻⁵",
+   "provenance": "assumed",
+   "term": "O;J;beta | an event (boundary-flux) rate per site, NOT the loss rate λ of the target equation",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "N (sites watched)",
+   "meaning": "Number of sites watched",
+   "unit": "count",
+   "value": "10⁴ (example)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "T (window of observation)",
+   "meaning": "Years watched; set by the span of environmental sequencing and a working career",
+   "unit": "years",
+   "value": "30 (example)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Desulforudis doubling time",
+   "meaning": "Doubling time of Desulforudis (Becraft et al., 2021)",
+   "unit": "years",
+   "value": "<1–10",
+   "provenance": "literature",
+   "term": "beta | growth by existing organized material",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sub-seafloor biomass turnover",
+   "meaning": "Turnover of biomass in sub-seafloor sediments (Hoehler and Jørgensen, 2013)",
+   "unit": "years",
+   "value": "a few hundred to a few thousand; 100 to 1,000 times slower than in surface sediments",
+   "provenance": "literature",
+   "term": "lambda;beta | at steady state turnover time = stock/flux",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "isotope clock windows",
+   "meaning": "Ladder of clocks substituting for waiting",
+   "unit": "years",
+   "value": "bomb ¹⁴C and ¹³⁷Cs decades; ²¹⁰Pb about 150 years; ¹⁴C about 50 thousand; U–Th hundreds of thousands; ¹⁰Be and ³⁶Cl longer",
+   "provenance": "literature",
+   "term": "a;O | maximum age a each clock can read",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Aarhus Bay generation time",
+   "meaning": "Estimated mean generation time over 0–7 m depth, derived by the authors from biomass turnover assuming growth by division (Starnawski et al. 2017)",
+   "unit": "years",
+   "value": "months to tens of years",
+   "provenance": "fitted",
+   "term": "beta;lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sediment microbial biomass turnover (Lomstein et al. 2012)",
+   "meaning": "Biomass turnover times",
+   "unit": "years",
+   "value": "hundreds to thousands of years",
+   "provenance": "literature",
+   "term": "lambda;beta",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "dissolved ATP (upper ocean, ALOHA)",
+   "meaning": "Dissolved ATP; audit divided pools of 13.8 ± 1.1 and 5.7 ± 1.1 µmol m⁻² in the upper 100 m by the layer thickness",
+   "unit": "pM",
+   "value": "138 (summer); 57 (winter)",
+   "provenance": "measured",
+   "term": "J | S-type supply concentration (derived by the audit, not printed by the source)",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "dissolved ATP pool turnover",
+   "meaning": "Turnover time of the ambient dissolved ATP pool, estimated from uptake of labelled ATP at concentrations above ambient, for the lowest uptake rate observed",
+   "unit": "days",
+   "value": "1 to 2 (table of the source: 4.2 to 230 days for the concentrations added)",
+   "provenance": "fitted",
+   "term": "lambda;J | pool turnover; supply flux J = stock / turnover time",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "free nucleosides (reef waters)",
+   "meaning": "Free nucleoside concentrations",
+   "unit": "pM",
+   "value": "adenosine 23.9 to 58.4 (surface), 28.6 to 70.3 (reef depth); inosine 3.44 to 13.0; thymidine 0 to 16.7; xanthosine 0 to 6.33; guanosine 0 to 39.0",
+   "provenance": "measured",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "extracellular nucleotides (EBPR reactor broth)",
+   "meaning": "Filtered broth of a laboratory phosphorus-removal reactor grown as a granular biofilm (preprint table); <1% of broth total",
+   "unit": "µM",
+   "value": "ATP 0.48 ± 0.07; ADP 0.48 ± 0.06; AMP 0.66 ± 0.08; GTP 0.14 ± 0.02",
+   "provenance": "measured",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "nucleotide concentration for templated extension",
+   "meaning": "Concentration at which extension reactions of rnatemplated2025 ran (audit's reading)",
+   "unit": "mM",
+   "value": "1 mM of each nucleotide (with DNA); 4 mM (RNA-only)",
+   "provenance": "literature",
+   "term": "beta;E | the supply level at which β has been demonstrated; three to seven orders above measured environmental ATP. What the enzyme needs is task T-0329",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "dissolved RNA (Kahana Bay)",
+   "meaning": "Dissolved RNA, water column (March 1988) and porewater of upper 15 cm",
+   "unit": "µg per litre",
+   "value": "51.1 (water); 54.4 to 192.8 (porewater)",
+   "provenance": "measured",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "cell-free rRNA (euphotic)",
+   "meaning": "Cell-free 18S rRNA",
+   "unit": "copies per mL",
+   "value": "(2.20 ± 2.18) × 10^5",
+   "provenance": "measured",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "membrane vesicles (Vineyard Sound)",
+   "meaning": "Vesicles in surface coastal water (audit conversion from per-mL counts; authors treat counts as lower estimates)",
+   "unit": "per litre",
+   "value": "about 6 × 10^9",
+   "provenance": "measured",
+   "term": "J | compartment supply",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "extracellular DNA turnover",
+   "meaning": "Ratio of pool to degradation rate of a fluorescent DNA analogue (nuclease-hydrolysable fraction)",
+   "unit": "days",
+   "value": "93, 45 and 29 (three Adriatic sediments); 0.41 (about 10 h) in surface seawater outside one harbour",
+   "provenance": "measured",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "eDNA half-life",
+   "meaning": "Fitted model to qPCR counts, two animals in tanks of seawater",
+   "unit": "hours",
+   "value": "26.2 [23.4, 29.7] natural water; 36.8 [31.2, 44.7] made seawater",
+   "provenance": "fitted",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "dsRNA DT50 in soil",
+   "meaning": "DvSnf7 dsRNA in soil mixed with maize tissue, 3-parameter logistic with lag",
+   "unit": "hours",
+   "value": "19, 28, 15 (QuantiGene); 18, 29, 14 (insect bioassay); <24 in soil alone",
+   "provenance": "fitted",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "spike-in rRNA half-life (Endo et al. 2025)",
+   "meaning": "Purified ribosomes added to 50% natural, 1% natural and artificial seawater",
+   "unit": "hours",
+   "value": "22 °C light: 5.72, 18.71, 30.70; 10 °C dark: 8.66, 47.46, 62.07",
+   "provenance": "fitted",
+   "term": "lambda;E | loss rate as a function of biological density and temperature (dilution changes chemistry too)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "rRNA persistence after phage lysis",
+   "meaning": "No detectable change in rRNA concentration in filtrate, whole seawater and pure water at 21 °C in the dark",
+   "unit": "days",
+   "value": "at least 10",
+   "provenance": "measured",
+   "term": "lambda | upper bound on λ in the laboratory",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "cells in artificial control water",
+   "meaning": "Cells remaining in the artificial seawater arm of Endo et al.",
+   "unit": "cells per mL",
+   "value": "3.65 x 10^2",
+   "provenance": "measured",
+   "term": "E | biological density on the loss gradient",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "x (FM-001)",
+   "meaning": "Active fraction of a well-mixed open pool of constant total material normalised to one",
+   "unit": "dimensionless",
+   "value": "0 to 1",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "b (FM-001)",
+   "meaning": "Background conversion of inactive to active material, independent of active material",
+   "unit": "per unit (dimensionless) time",
+   "value": "1/14",
+   "provenance": "assumed",
+   "term": "J | de novo entry into the organized state",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/model.py"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "g (FM-001)",
+   "meaning": "Cooperative positive feedback g·x² converting inactive to active, saturating by depletion",
+   "unit": "dimensionless",
+   "value": "250/63",
+   "provenance": "assumed",
+   "term": "beta | new organized material made by existing organized material",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/model.py"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "outflow/replacement rate (FM-001)",
+   "meaning": "All material leaves at unit rate and is replaced by fresh inactive material",
+   "unit": "per unit time",
+   "value": "1",
+   "provenance": "assumed",
+   "term": "lambda;J | non-selective washout λ = 1, and supply of fresh inactive material at the same rate",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "fixed points (FM-001)",
+   "meaning": "Constructed steady states",
+   "unit": "dimensionless",
+   "value": "1/10 stable; 3/10 unstable (separatrix); 3/5 stable",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/results.txt"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "J (FM-001 output flux)",
+   "meaning": "Active-material production flux (b + g·x²)(1−x); equals x at equilibrium",
+   "unit": "per unit time",
+   "value": "1/10 (low), 3/5 (high); high/low ratio 6",
+   "provenance": "assumed",
+   "term": "J;beta",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/results.txt"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "L(t) (FM-001 tracer law)",
+   "meaning": "Fraction of originally present material under ideal non-selective outflow",
+   "unit": "dimensionless",
+   "value": "exp(−t); 0.1% at t = ln(1000)",
+   "provenance": "assumed",
+   "term": "a;lambda | survival of the initial age cohort",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "feedback-off relaxation (FM-001)",
+   "meaning": "With g = 0, unique equilibrium b/(1+b) and relaxation rate 1+b",
+   "unit": "per unit time",
+   "value": "equilibrium 1/15; gap 0.5·exp(−(1+b)t), 0.000305 at t = ln(1000)",
+   "provenance": "assumed",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k_R (FM-001)",
+   "meaning": "Constant transition hazard into event R (first acquisition of new self-propagating organisation)",
+   "unit": "per time",
+   "value": null,
+   "provenance": "none",
+   "term": "beta;J | hazard into the hereditary state",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "d (FM-001 loss hazard)",
+   "meaning": "Constant loss hazard competing with k_R; P_R(T) = k_R/(k_R+d)·(1−exp(−(k_R+d)T))",
+   "unit": "per time",
+   "value": null,
+   "provenance": "none",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Δ(T) (FM-001 causal contrast)",
+   "meaning": "p_R(high,T) − p_R(low,T) for matched inputs",
+   "unit": "probability",
+   "value": null,
+   "provenance": "none",
+   "term": "other | effect of history-held state x on the boundary hazard",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "m (FM-002)",
+   "meaning": "Number of sequential additions before cleavage",
+   "unit": "count",
+   "value": "2; 12 (examples)",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "a (FM-002 addition rate)",
+   "meaning": "Rate of each sequential addition",
+   "unit": "per time",
+   "value": "scale unit (ratios b/a, d/a given)",
+   "provenance": "assumed",
+   "term": "beta",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "b (FM-002 cleavage rate)",
+   "meaning": "Cleavage into two new initial units",
+   "unit": "per time",
+   "value": "b/a = 1001.001",
+   "provenance": "assumed",
+   "term": "beta | birth of two new units from an existing one",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "d (FM-002 loss rate)",
+   "meaning": "Independent loss at every stage",
+   "unit": "per time",
+   "value": "d/a = 0.1 (example); critical d/a 0.413921259 (m = 2), 0.059457850 (m = 12)",
+   "provenance": "assumed",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "p, R = 2p, P_est (FM-002)",
+   "meaning": "p = (a/(a+d))^m·b/(b+d); P_est = max(0, 2 − 1/p)",
+   "unit": "probability",
+   "value": "P_est at d/a = 0.1: 0.789879 (m = 2), 0 (m = 12); at criticality P(reach 64 lineages) = 1/64",
+   "provenance": "assumed",
+   "term": "beta;lambda | establishment gate set by β against λ",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "h_established = h_seed·P_est (FM-002)",
+   "meaning": "Hazard of establishment as seed-formation hazard times establishment probability",
+   "unit": "per time",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta;lambda | h_seed is J into the seed state; P_est is the β-vs-λ gate",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "r1, p_first, J_first (formose initiation, Kan et al. 2026 input)",
+   "meaning": "J_first = r1·p_first, p_first = uz/(uz+vz+vw), at fixed initial substrate, 328.15 K, computed barriers",
+   "unit": "M/s; dimensionless",
+   "value": "r1 = 0.00506001449 M/s; p_first = 2.17596548 × 10^-7; J_first = 1.10104169 × 10^-9 M/s; ±2 kcal/mol on capture changes J_first by ×21.4771 / ×0.0465611",
+   "provenance": "literature",
+   "term": "J | computed (not measured) barriers; closed batch without dilution",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "u, v, w, z (formose first-passage rates)",
+   "meaning": "Capture, reset, return and completion rates of the reduced initiation chain",
+   "unit": "per time",
+   "value": null,
+   "provenance": "literature",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "Liu–Sumpter initiation and growth",
+   "meaning": "Stipulated Figure 2 energies (10 versus 100 kJ/mol barriers); 32 stochastic runs from one seed molecule",
+   "unit": "hours; molecules",
+   "value": "mean first-initiation wait 14.795 h (14.810 finite-particle); P(initiation within seeded window) ≈ 3.75 × 10^-12; median 2725.5, mean 3701.625 molecules at 2 × 10^-7 s",
+   "provenance": "literature",
+   "term": "J;beta | initiation (J) and seeded amplification (β) differ by the chosen barriers",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "SDAS rate constants",
+   "meaning": "Numerical rate column of the 717-reaction dataset",
+   "unit": "dimensionless placeholder",
+   "value": "Dummy_rate_const = 0.01 for all 717 entries",
+   "provenance": "literature",
+   "term": "beta;J | no measured kinetics",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "first-order removal (SDAS stability proof)",
+   "meaning": "Strictly positive first-order removal rate for every internal species",
+   "unit": "per time",
+   "value": null,
+   "provenance": "assumed",
+   "term": "lambda | with λ > 0 the empty state is locally stable: β·n alone cannot invade from n = 0 without J",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "R (FM-004 copy rate)",
+   "meaning": "Rate of forming a new verified unit per at-risk parent per favourable day",
+   "unit": "per favourable parent-day",
+   "value": "0.01 (synthetic)",
+   "provenance": "assumed",
+   "term": "beta",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "q (FM-004 detection)",
+   "meaning": "Calibrated probability of detecting and correctly assigning a copy event",
+   "unit": "dimensionless",
+   "value": "0.8 (synthetic)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "E (FM-004 exposure)",
+   "meaning": "E = Σ_i ∫ a_i(t)·g_i(t)·q_i(t) dt; P(0|R,E) = exp(−R·E); 95% upper limit −ln(0.05)/E",
+   "unit": "effective parent-days",
+   "value": "2400, 240, 24, 0 for f = 1, 0.1, 0.01, 0 (100 parents, 30 days)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "a_i(t) (FM-004)",
+   "meaning": "Indicator that tracked parent i is present and at risk",
+   "unit": "indicator",
+   "value": null,
+   "provenance": "none",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "g_i(t) and f (FM-004)",
+   "meaning": "Favourable-condition gate and its known favourable fraction",
+   "unit": "indicator; fraction",
+   "value": "f = 1, 0.1, 0.01 (synthetic)",
+   "provenance": "assumed",
+   "term": "E",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "alpha, beta (FM-004 gate switching)",
+   "meaning": "Gate off→on at alpha, on→off at beta (NB beta here is NOT the target β)",
+   "unit": "per day",
+   "value": "alpha 0.01, beta 0.09 (stationary f = 0.1)",
+   "provenance": "assumed",
+   "term": "E",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "h = N·R·q (FM-004)",
+   "meaning": "Total detectable copy hazard when all parents share the on state",
+   "unit": "per day",
+   "value": null,
+   "provenance": "assumed",
+   "term": "beta;O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "lambda (FM-004 seed arrival)",
+   "meaning": "Seeds arrive at Poisson rate per setting-time (NB not the target loss λ)",
+   "unit": "seeds per setting per day",
+   "value": "0.1 (timing example); (lambda,k,d) = (1,1,2) vs (0.5,2,1) (non-identifiability example)",
+   "provenance": "assumed",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k (FM-004 first regeneration)",
+   "meaning": "Rate of a seed's first specified successful regeneration (establishment)",
+   "unit": "per day",
+   "value": "0.5 when the 3-day window is open, 0 otherwise",
+   "provenance": "assumed",
+   "term": "beta | transition of an unestablished seed into a regenerating unit",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "d (FM-004 seed/parent loss)",
+   "meaning": "Loss rate of unestablished seeds; also parent death rate",
+   "unit": "per day",
+   "value": "0.05",
+   "provenance": "assumed",
+   "term": "lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "M(T) (FM-004)",
+   "meaning": "Expected detected first events, M = ∫ q·k·n dt with dn/dt = lambda − (k+d)n",
+   "unit": "count",
+   "value": "P(positive) 0.105370 (early window) vs 0.625396 (late window)",
+   "provenance": "assumed",
+   "term": "O;J;beta;lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "N (FM-005 slots)",
+   "meaning": "Capacity of conserved-mass slots in a compartment",
+   "unit": "count",
+   "value": "24 (also 8, 12)",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "m (FM-005 threshold)",
+   "meaning": "Function F(n) = 1 if n ≥ m; arbitrary, not a definition of life",
+   "unit": "count",
+   "value": "4 (also 6)",
+   "provenance": "assumed",
+   "term": "x;O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n0 (FM-005)",
+   "meaning": "Initially labelled active units",
+   "unit": "count",
+   "value": "12",
+   "provenance": "assumed",
+   "term": "x | initial condition",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "a (FM-005 renewal)",
+   "meaning": "Active units catalyse activation of inactive feed at total rate a·n·(1−n/N)",
+   "unit": "per day",
+   "value": "0.3",
+   "provenance": "assumed",
+   "term": "beta",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "d (FM-005 loss)",
+   "meaning": "Active units leave at rate d·n and are replaced by fresh inactive feed",
+   "unit": "per day",
+   "value": "0.1",
+   "provenance": "assumed",
+   "term": "lambda;J",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "t (FM-005 horizon)",
+   "meaning": "Interval without division",
+   "unit": "days",
+   "value": "100",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "d_passive (FM-005)",
+   "meaning": "Loss rate at which a passive (a = 0) model matches the endpoint survival exactly",
+   "unit": "per day",
+   "value": "0.0034077608",
+   "provenance": "assumed",
+   "term": "lambda | derived",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "aOn, aOff, tOff (FM-005)",
+   "meaning": "Renewal in a short favourable window and in the off interval",
+   "unit": "per day; days",
+   "value": "aOn 0.6 for 2 days; aOff 0.05, 0.10, 0.20, 0.30; tOff 10, 30, 100, 200",
+   "provenance": "assumed",
+   "term": "beta;E",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "pSplit and partition probability (FM-005)",
+   "meaning": "Imposed fission at end of on window; each active unit goes to a daughter with probability 0.5",
+   "unit": "probability",
+   "value": "pSplit 0.5 (also 0.05; 0.066967 per short cycle); partition 0.5",
+   "provenance": "assumed",
+   "term": "beta | birth of whole units and inheritance kernel",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "rho (FM-005)",
+   "meaning": "Perron root of the mean offspring matrix: asymptotic growth per cycle",
+   "unit": "per cycle",
+   "value": "e.g. 0.84017 (aOff 0.05, 10 d); 1.48295 (aOff 0.3, 100 d); 0.999179 with no split",
+   "provenance": "assumed",
+   "term": "beta;lambda | derived",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "A-base probability (Machatzke library)",
+   "meaning": "Nominal per-position A probability of 30-mer libraries",
+   "unit": "probability",
+   "value": "0.25; 0.76",
+   "provenance": "literature",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm005/README.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "OD600 lifetime and longevity thresholds (Machatzke)",
+   "meaning": "Authors' thresholds for droplet-population lifetime",
+   "unit": "OD600",
+   "value": "0.12 (lifetime); 0.20 (longevity)",
+   "provenance": "literature",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "OD600 sampling cadence",
+   "meaning": "Readings every 30 s over a 30-minute run (61 readings)",
+   "unit": "minutes",
+   "value": "0.5",
+   "provenance": "literature",
+   "term": "O | censoring of lifetimes",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "de Jong standard DHA dose",
+   "meaning": "Standard recipient volume and concentration of DHA initiator",
+   "unit": "mM; mL; µmol",
+   "value": "35 mM in 0.6 mL = 21 µmol",
+   "provenance": "literature",
+   "term": "J | seed dose a supply must deliver",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "56Fe retention (Chung, 60 min)",
+   "meaning": "Remaining 56Fe isotope signal relative to initial",
+   "unit": "percent",
+   "value": "26.90",
+   "provenance": "measured",
+   "term": "lambda | survival of the initial cohort",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "57Fe share (Chung, 60 min)",
+   "meaning": "Share of 57Fe in the final reported sum 56Fe + 57Fe",
+   "unit": "percent",
+   "value": "72.39",
+   "provenance": "measured",
+   "term": "J | share of material younger than 60 min",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "retained isotope sum (Chung, 60 min)",
+   "meaning": "Sum of both isotopes relative to initial sum",
+   "unit": "percent",
+   "value": "97.33",
+   "provenance": "measured",
+   "term": "other | stock near steady: J ≈ λ·stock",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "activity retention with Fe supply (Chung)",
+   "meaning": "Activity after 60 min relative to initial, Fe-input variant",
+   "unit": "percent",
+   "value": "102.74",
+   "provenance": "measured",
+   "term": "beta;J | function maintained while material is exchanged",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "activity retention without Fe supply (Chung)",
+   "meaning": "Activity after 60 min relative to initial, Fe-free control",
+   "unit": "percent",
+   "value": "13.73",
+   "provenance": "measured",
+   "term": "lambda | function lost when J = 0",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "activity per old unit ratio (Chung)",
+   "meaning": "Activity retention divided by label retention: required per-unit function of the old remainder if it alone carried the function",
+   "unit": "ratio",
+   "value": "3.82 (3.8196577)",
+   "provenance": "measured",
+   "term": "a;x | age-cohort dependence of function; conditional illustration, not a measured site activity",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "turnover (persistence-through-exchange)",
+   "meaning": "Per unit time each unit of an object is replaced with this probability; label share follows (1 − turnover)^t",
+   "unit": "per unit time",
+   "value": "0.005, 0.03, 0.15",
+   "provenance": "assumed",
+   "term": "lambda;J",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n_units (persistence-through-exchange)",
+   "meaning": "Units of material per object",
+   "unit": "count",
+   "value": "100",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "F0, sd_drift (persistence-through-exchange)",
+   "meaning": "Function level and its slow random-walk step in P",
+   "unit": "arbitrary",
+   "value": "F0 10.0; sd_drift 0.1",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sd_new (persistence-through-exchange)",
+   "meaning": "Spread of the function of a newly formed replacement object, Normal(F0, sd_new)",
+   "unit": "arbitrary",
+   "value": "1.0",
+   "provenance": "assumed",
+   "term": "J | new object formed fresh in place",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "gap (persistence-through-exchange)",
+   "meaning": "Time function is zero between the end of an object and a new one forming",
+   "unit": "time units",
+   "value": "6.0",
+   "provenance": "assumed",
+   "term": "lambda;O",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "horizon (persistence-through-exchange)",
+   "meaning": "Simulated time",
+   "unit": "time units",
+   "value": "60",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sd_measure, sd_label (persistence-through-exchange)",
+   "meaning": "Noise of function and of label-share measurements",
+   "unit": "arbitrary; fraction",
+   "value": "0.5; 0.03",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n_samples (persistence-through-exchange)",
+   "meaning": "Equally spaced sampling times",
+   "unit": "count",
+   "value": "3, 7, 13, 31",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "p_miss_break, p_false_break (persistence-through-exchange)",
+   "meaning": "Continuity-observation error rates per interval",
+   "unit": "probability",
+   "value": "0, 0.1, 0.3; 0, 0.02, 0.1",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "E, sd_env (fragment-inheritance)",
+   "meaning": "Shared hole environment, one value per hole",
+   "unit": "arbitrary",
+   "value": "mean 0.0, sd 1.0",
+   "provenance": "assumed",
+   "term": "E",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sd_parent (fragment-inheritance)",
+   "meaning": "Granule's own binding effect u ~ Normal(0, sd_parent) passed to fragments",
+   "unit": "arbitrary",
+   "value": "1.0",
+   "provenance": "assumed",
+   "term": "beta | heritable component",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sd_regrow (fragment-inheritance)",
+   "meaning": "New variation of each regrowing fragment",
+   "unit": "arbitrary",
+   "value": "0.5",
+   "provenance": "assumed",
+   "term": "J",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "tau (fragment-inheritance)",
+   "meaning": "Decay time of the inherited sheath effect u·exp(−t/tau) in world S",
+   "unit": "time units",
+   "value": "2.0",
+   "provenance": "assumed",
+   "term": "a;beta | age-dependent memory kernel of inherited organization",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "n_fragments (fragment-inheritance)",
+   "meaning": "Fragments per broken parent",
+   "unit": "count",
+   "value": "2",
+   "provenance": "assumed",
+   "term": "beta",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "observer (fragment-inheritance)",
+   "meaning": "sd_measure, p_missing, times, n_granules",
+   "unit": "mixed",
+   "value": "0.5; 0.05; [0, 1, 2, 4, 8]; 40 (grid 10–80)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "beta (granule aggregation preference)",
+   "meaning": "Merging weight w = (c/c_mean)^beta (NB not the target β: aggregation moves material in x, makes none)",
+   "unit": "dimensionless",
+   "value": "prior 0.5 to 2.0 (extended 0.25 to 1.5)",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "g (granule production)",
+   "meaning": "Each aggregate gains carbon mass g·m per round",
+   "unit": "per round",
+   "value": "prior 0.0001 to 0.001 (extended to 0.004)",
+   "provenance": "assumed",
+   "term": "beta | existing aggregates make new carbon",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "k (granule merge)",
+   "meaning": "Merge probability scale",
+   "unit": "dimensionless",
+   "value": "0.5",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "starting population (granule)",
+   "meaning": "n_particles, lognormal mass, carbon-rich share",
+   "unit": "mixed",
+   "value": "3000 particles; median 1.0, sigma 0.5; rich_share 0.3; c_rich 0.03; c_poor 0.008; d_ref 80 µm at m_ref 1",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "observer (granule)",
+   "meaning": "Sieve, breakage and noise",
+   "unit": "mixed",
+   "value": "p_break 0.3 above 600 µm; sieve edges 30, 100, 250, 1000 µm; noise_cv 0.1; p_missing 0.05",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "published carbon shares by size (uetake2016)",
+   "meaning": "Ranges over five cryoconite sites; per-site values not held",
+   "unit": "percent",
+   "value": "small 0.81 to 1.19; large 2.10 to 4.54; ratio 1.76 to 5.60",
+   "provenance": "literature",
+   "term": "x",
+   "source_file": "recurrent-abiogenesis:simulations/granule-growth-or-sorting/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "sampling cadence scenario",
+   "meaning": "Recurring visible signal against sampling schedules",
+   "unit": "hours",
+   "value": "period 24; visible 2",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "recurrent-abiogenesis:simulations/sampling-cadence/scenario.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "stock (VOCABULARY 4a)",
+   "meaning": "The number or amount of objects at one rung of organization at one time",
+   "unit": "count or amount",
+   "value": null,
+   "provenance": "none",
+   "term": "x;other | stock = ∫ n(x,a,t) da over the rung",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "flow / flux (VOCABULARY 4a)",
+   "meaning": "Rate at which matter moves between rungs, in either direction, stated against a null",
+   "unit": "amount per time",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "lifetime (VOCABULARY 4a)",
+   "meaning": "How long an object stays at a rung; stock = flux × lifetime",
+   "unit": "time",
+   "value": null,
+   "provenance": "none",
+   "term": "lambda | mean residence 1/λ for constant λ",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "threshold (VOCABULARY 4a)",
+   "meaning": "Value of a driving variable past which a flow switches on",
+   "unit": "units of drive",
+   "value": null,
+   "provenance": "none",
+   "term": "E;J;beta",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "name": "drive (VOCABULARY 4a)",
+   "meaning": "Supply of energy or cycling a flow may depend on: light, chemical disequilibrium, radiolysis, wet–dry or freeze–thaw frequency",
+   "unit": "varies",
+   "value": null,
+   "provenance": "none",
+   "term": "E",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "rung (0–4)",
+   "meaning": "Organization state: 0 chemistry; 1 form kept while material replaced; 2 hidden arrangement; 3 difference passed to separated descendants; 4 lineage with variation and selection",
+   "unit": "category",
+   "value": "0 to 4",
+   "provenance": "assumed",
+   "term": "x",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "upward flux into a rung",
+   "meaning": "Measured as a label chase above the fresh-structure null",
+   "unit": "amount per time",
+   "value": null,
+   "provenance": "none",
+   "term": "J;beta",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "lifetime at a rung",
+   "meaning": "Measured with bomb-pulse ¹⁴C or another clock",
+   "unit": "years",
+   "value": null,
+   "provenance": "none",
+   "term": "lambda",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "expected stock = flux × lifetime",
+   "meaning": "Expected number of intermediates; a search finding far fewer (Poisson, p < 0.01) contradicts models with flows",
+   "unit": "count",
+   "value": null,
+   "provenance": "none",
+   "term": "other;O | steady-state integral of n over age",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "drive, density, diversity, time",
+   "meaning": "Variables the upward flow rates may depend on; may switch on at a threshold",
+   "unit": "varies",
+   "value": null,
+   "provenance": "none",
+   "term": "E;x",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "claim A decision rule",
+   "meaning": "Flux above null at p < 0.01/k for k settings tested, or replicated in a second setting",
+   "unit": "p-value",
+   "value": "0.01/k",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "claim B (threshold) decision rule",
+   "meaning": "Breakpoint model beats best smooth monotone model by ΔAIC ≥ 10 over ≥ 2 decades of drive in ≥ 3 settings without detected life",
+   "unit": "ΔAIC; decades; settings",
+   "value": "10; 2; 3",
+   "provenance": "assumed",
+   "term": "E;O",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "rate bound after no detection (claim C)",
+   "meaning": "Upper bound on the rate after no detection",
+   "unit": "per exposure",
+   "value": "4.6 / exposure at 99%",
+   "provenance": "literature",
+   "term": "O | Poisson",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "exposure (claim C)",
+   "meaning": "Number of searched settings × the sensitivity of each search",
+   "unit": "settings",
+   "value": null,
+   "provenance": "none",
+   "term": "O",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "fresh-structure null (D-0008)",
+   "meaning": "A structure formed from fresh material under the same final conditions, without the old structure",
+   "unit": "same as the readout",
+   "value": null,
+   "provenance": "none",
+   "term": "J | organized state reached by fresh material alone; the excess above it is what history/existing structure adds (β)",
+   "source_file": "half-life-3:decisions/D-0008.md"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "prior over N0..N3 (voi)",
+   "meaning": "House prior over models",
+   "unit": "probability",
+   "value": "(0.55, 0.25, 0.15, 0.05)",
+   "provenance": "assumed",
+   "term": "other | decision layer",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "p_effect (voi)",
+   "meaning": "Chance of the effect under N0..N3 per nature study",
+   "unit": "probability",
+   "value": "P2 (0.05, 0.35, 0.35, 0.4); P6 (0.02, 0.3, 0.6, 0.65); P7 (0.01, 0.05, 0.1, 0.3); P8 (0.01, 0.05, 0.08, 0.25)",
+   "provenance": "assumed",
+   "term": "other;O",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "sens (voi)",
+   "meaning": "Study sensitivity",
+   "unit": "probability",
+   "value": "P2 0.6; P6 0.6; P7 0.5; P8 0.5",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "fpr (voi)",
+   "meaning": "Study false-positive rate",
+   "unit": "probability",
+   "value": "P2 0.1; P6 0.05; P7 0.05; P8 0.05",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "q (voi inconclusive)",
+   "meaning": "Probability of an inconclusive outcome, same under every model",
+   "unit": "probability",
+   "value": "P2 0.3; P6 0.3; P7 0.4; P8 0.4",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "cost (voi)",
+   "meaning": "Study cost",
+   "unit": "person-months",
+   "value": "P2 9; P6 30; P7 24; P8 24; methods P1 6, P3 4, P4 4, P5 2, P9 2, P10 1",
+   "provenance": "assumed",
+   "term": "other",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "robustness sweep (voi)",
+   "meaning": "Prior grid step, cost exponent, likelihood multipliers",
+   "unit": "mixed",
+   "value": "step 0.1 (84 priors); a ∈ {0, 0.5, 1}; p_effect ×2 or ÷2 clipped to [0.01, 0.99]; 2268 cases",
+   "provenance": "assumed",
+   "term": "other",
+   "source_file": "half-life-3:analysis/voi.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "verdict_gain (census)",
+   "meaning": "1.0 unmeasured; 0.6 bulk-only or compound; 0 measured or not applicable",
+   "unit": "dimensionless",
+   "value": "1.0; 0.6; 0",
+   "provenance": "assumed",
+   "term": "other;O",
+   "source_file": "half-life-3:analysis/census.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "prior_change (census)",
+   "meaning": "0.1 predictable, 0.5 uncertain, 1 open (default 0.5)",
+   "unit": "dimensionless",
+   "value": "0.1 (65 rows); 0.5 (63); 1 (3); blank 9",
+   "provenance": "assumed",
+   "term": "other",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "axis_weight (census)",
+   "meaning": "2 only for no-life-detected (a quoted detection limit), else 1",
+   "unit": "dimensionless",
+   "value": "2; 1",
+   "provenance": "assumed",
+   "term": "other;E",
+   "source_file": "half-life-3:analysis/census.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "cost per sample (census)",
+   "meaning": "Bulk radiocarbon 400, compound-specific 2000, laser ablation 800 (no published price), nanoSIMS 950 per day, other 1000",
+   "unit": "GBP (indicative)",
+   "value": "400; 2000; 800; 950; 1000",
+   "provenance": "assumed",
+   "term": "other;O",
+   "source_file": "half-life-3:analysis/census.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "default samples (census)",
+   "meaning": "Samples when not stated: bulk 5, compound 8, laser ablation 10, nanoSIMS 3 days, other 10",
+   "unit": "count",
+   "value": "5; 8; 10; 3; 10",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/census.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "process blanks (census)",
+   "meaning": "Two process blanks added when a unit holds under 100 µg of carbon",
+   "unit": "count; µg C",
+   "value": "+2 below 100 µg C",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/census.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "access (census)",
+   "meaning": "1 routine, 3 cruise, core or collection, 10 curated or rare",
+   "unit": "dimensionless",
+   "value": "1 (30 rows); 3 (59); 10 (42); blank 9",
+   "provenance": "assumed",
+   "term": "O;other",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "n_min, n_max (census)",
+   "meaning": "Minimum and maximum number of component kinds in a structure class (parsed from n_kinds)",
+   "unit": "count",
+   "value": "0 to 10 (134 numeric rows of 140; modal n_min 3, modal n_max 5)",
+   "provenance": "literature",
+   "term": "x | compositional dimension, NOT the stock n",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "ug_c_per_unit (census)",
+   "meaning": "Estimated micrograms of carbon per sampled unit",
+   "unit": "µg C",
+   "value": "6 of 140 rows numeric: 1 to 100 (also '10-50', '1-10', '<1')",
+   "provenance": "literature",
+   "term": "O;x",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "n_source_pools, source_pool (census)",
+   "meaning": "Number and name of carbon source pools feeding the structure",
+   "unit": "count",
+   "value": "1 (33 rows); 2 (62); 3 (31); 4 (4); blank 10",
+   "provenance": "literature",
+   "term": "J",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "source_pool_d14c (census)",
+   "meaning": "Radiocarbon of the structure's source pool",
+   "unit": "Δ14C or F14C",
+   "value": "not read in every row (131 'not-read', 9 blank)",
+   "provenance": "none",
+   "term": "J | isotopic signature of the supply",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "offset_code (census)",
+   "meaning": "Structure's carbon younger, equal or older than its own source pool",
+   "unit": "category",
+   "value": "older 2; younger 1; not-read 116; not-applicable 21",
+   "provenance": "measured",
+   "term": "a | age of the organized carbon relative to its supply",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "c14_status (census)",
+   "meaning": "Whether the structure's own radiocarbon is measured",
+   "unit": "category",
+   "value": "measured 6; bulk-only 38; compound 5; unmeasured 72; not-applicable 19",
+   "provenance": "measured",
+   "term": "O",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "relation_to_life (census)",
+   "meaning": "made-by-life, hosts-life, made-without-life, no-life-detected, not-known, mixed-sources",
+   "unit": "category",
+   "value": "46; 34; 31; 2; 23; 4",
+   "provenance": "literature",
+   "term": "E | biosphere presence (the S and C context)",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "life_limit (census)",
+   "meaning": "Quoted detection limit of the life search, required for no-life-detected",
+   "unit": "varies",
+   "value": null,
+   "provenance": "literature",
+   "term": "O",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "separable (census)",
+   "meaning": "Whether the structure's carbon can be separated for measurement",
+   "unit": "category",
+   "value": "yes 7; partly 74; no 50; blank 9",
+   "provenance": "literature",
+   "term": "O",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "SIGMA (per-spot precision)",
+   "meaning": "Laser-ablation AMS precision per spot; to be checked against Welte et al. 2016",
+   "unit": "F14C",
+   "value": "0.015",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "SPOT_MM and n_spots",
+   "meaning": "Spot size 100 µm; n = floor(L/0.1 mm)",
+   "unit": "mm; count",
+   "value": "0.1 mm (about 10 spots per mm)",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "L (structure thickness)",
+   "meaning": "Thicknesses tested",
+   "unit": "mm",
+   "value": "0.3, 1, 3, 10",
+   "provenance": "assumed",
+   "term": "x;O",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "SAMPLED",
+   "meaning": "Sampling year",
+   "unit": "year",
+   "value": "2026",
+   "provenance": "assumed",
+   "term": "other | time of observation t",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "Z99 / chi-square threshold",
+   "meaning": "99th percentile of chi-square with n − 1 degrees of freedom (Wilson–Hilferty)",
+   "unit": "dimensionless",
+   "value": "z = 2.3263478740",
+   "provenance": "literature",
+   "term": "O",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "DELTA and window W",
+   "meaning": "Integration cell width and window W = max(300, 10/k)",
+   "unit": "years",
+   "value": "0.05; max(300, 10/k)",
+   "provenance": "assumed",
+   "term": "other | numerics",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "schematic atmospheric F14C curve",
+   "meaning": "1.000 before 1955; linear rise to 1.90 at 1964; e-folding 16 y to 2000; excess decays with e-folding 6.5 y after 2000",
+   "unit": "F14C; years",
+   "value": "1.000; 1.90; 16; 6.5",
+   "provenance": "assumed",
+   "term": "J | time course of the supply's isotopic signature",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "replacement F(T) = ∫ atm(s)·k·exp(−k(T−s)) ds",
+   "meaning": "One pool exchanging with the source at rate k: the age-structured balance with constant λ = k and boundary supply from the atmosphere",
+   "unit": "F14C",
+   "value": null,
+   "provenance": "none",
+   "term": "lambda;J;a | age density k·exp(−k·a) is the steady solution of ∂n/∂a = −λn",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "k (replacement turnover)",
+   "meaning": "Turnover rate of a one-pool structure",
+   "unit": "per year",
+   "value": "1/5; 1/30",
+   "provenance": "assumed",
+   "term": "lambda",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "two-pool parameters",
+   "meaning": "Fraction f_fast at k_fast, rest at k_slow",
+   "unit": "fraction; per year",
+   "value": "f 0.3; k_fast 1/2; k_slow 1/100",
+   "provenance": "assumed",
+   "term": "x;lambda | two x-classes with different λ",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "outside-in k_rim and lambda",
+   "meaning": "k(r) = k_rim·exp(−lambda·(1 − r)), slower toward the core (lambda here is a spatial decay constant)",
+   "unit": "per year; dimensionless",
+   "value": "k_rim 1/5; lambda 3",
+   "provenance": "assumed",
+   "term": "lambda;x",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "layered start year",
+   "meaning": "Each layer keeps the atmospheric F14C of the year it formed",
+   "unit": "year",
+   "value": "1990; 1950; 2005",
+   "provenance": "assumed",
+   "term": "a | λ = 0; age mapped to radius",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "inherited core",
+   "meaning": "Dead/old core inside a layered rim",
+   "unit": "radius fraction; F14C",
+   "value": "r_core 0.5; f_core 0.0; rim since 1990",
+   "provenance": "assumed",
+   "term": "a | old cohort beyond the window (initial condition)",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "passive pool F",
+   "meaning": "Structure carries the constant F14C of a mixed pool",
+   "unit": "F14C",
+   "value": "0.60; 1.12",
+   "provenance": "assumed",
+   "term": "J | no organized stock of its own",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "reservoir offset c",
+   "meaning": "Free additive offset fitted per pair, c = mean(A − B)",
+   "unit": "F14C",
+   "value": null,
+   "provenance": "none",
+   "term": "J;O | nuisance offset of the source pool; must be fixed independently",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "radiocarbon decay inside the structure",
+   "meaning": "Omitted: about 1% per century",
+   "unit": "fraction per century",
+   "value": "about 1%",
+   "provenance": "assumed",
+   "term": "lambda | label decay, not material loss",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "new_pct",
+   "meaning": "New iron in the solid",
+   "unit": "percent",
+   "value": "4.3 to 36.7 (F01–F18)",
+   "provenance": "measured",
+   "term": "J | share of material entering during the experiment",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "B_old_pct",
+   "meaning": "The most of the solid's iron that can still be old (100 − new)",
+   "unit": "percent",
+   "value": "63.3 to 95.7 (F01–F18)",
+   "provenance": "measured",
+   "term": "lambda | survival of the initial cohort",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "F_pct",
+   "meaning": "Ferrihydrite found by diffraction (form)",
+   "unit": "percent",
+   "value": "9.90 to 98.79 (F01–F18)",
+   "provenance": "measured",
+   "term": "x | organization state (form)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "excess_points = F − B_old",
+   "meaning": "Form beyond what the old material can account for",
+   "unit": "percentage points",
+   "value": "−85.7 to 26.3",
+   "provenance": "measured",
+   "term": "beta;J | accounting only; a fresh-structure null is needed to split J from β",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "excess THRESHOLD",
+   "meaning": "Verdict 'beyond the old material' if excess exceeds one point",
+   "unit": "percentage points",
+   "value": "1.0",
+   "provenance": "assumed",
+   "term": "O",
+   "source_file": "half-life-3:analysis/exchange_table.py"
+  },
+  {
+   "repo": "half-life-3",
+   "name": "Fe(II) dose, C/Fe, duration",
+   "meaning": "Experimental conditions of the iron-exchange experiment",
+   "unit": "mmol/L; mol/mol; h",
+   "value": "0.5, 1.0, 5.0 mmol/L; C/Fe 0 to 2.47; 840 h",
+   "provenance": "measured",
+   "term": "E;x",
+   "source_file": "half-life-3:data/exchange.csv"
+  }
+ ],
+ "measured_numbers": [
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Dissolved ATP, upper 100 m at ALOHA (audit-derived from 13.8 ± 1.1 and 5.7 ± 1.1 µmol m⁻²)",
+   "value": "138 pM summer; 57 pM winter",
+   "constrains_term": "J (S supply)",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Dissolved ATP pool turnover (source estimate, lowest uptake rate, tests above ambient)",
+   "value": "1 to 2 days (source table: 4.2 to 230 days for added concentrations)",
+   "constrains_term": "lambda of the supply pool; J = stock/turnover",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Free nucleosides, reef waters",
+   "value": "adenosine 23.9–58.4 pM (surface), 28.6–70.3 pM (reef depth); inosine 3.44–13.0; thymidine 0–16.7; xanthosine 0–6.33; guanosine 0–39.0 pM",
+   "constrains_term": "J (S supply)",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Extracellular nucleotides, EBPR reactor broth (preprint table)",
+   "value": "ATP 0.48 ± 0.07 µM; ADP 0.48 ± 0.06; AMP 0.66 ± 0.08; GTP 0.14 ± 0.02; <1% of broth total",
+   "constrains_term": "J (S supply)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Dissolved RNA, Kahana Bay (March 1988)",
+   "value": "51.1 µg/L water column; 54.4–192.8 µg/L porewater (upper 15 cm)",
+   "constrains_term": "J (S supply)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Cell-free 18S rRNA, euphotic zone",
+   "value": "(2.20 ± 2.18) × 10^5 copies per mL",
+   "constrains_term": "J (S supply)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Membrane vesicles, Vineyard Sound (audit conversion; lower estimates)",
+   "value": "about 6 × 10^9 per litre",
+   "constrains_term": "J (S supply: compartments)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Nucleotide concentration of demonstrated templated extension (audit reading of rnatemplated2025)",
+   "value": "1 mM each (with DNA); 4 mM (RNA-only)",
+   "constrains_term": "beta (supply level at which β is demonstrated)",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Extracellular DNA turnover (pool / degradation of fluorescent analogue)",
+   "value": "93, 45, 29 days (sediments); 0.41 day (seawater)",
+   "constrains_term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "eDNA half-life, two animals in seawater tanks (fitted)",
+   "value": "26.2 h [23.4, 29.7] natural; 36.8 h [31.2, 44.7] made seawater",
+   "constrains_term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "dsRNA DT50 in soil with maize tissue (fitted, with lag)",
+   "value": "19, 28, 15 h (QuantiGene); 18, 29, 14 h (bioassay); <24 h soil alone",
+   "constrains_term": "lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Spike-in rRNA half-life, 50% / 1% natural / artificial seawater (Endo et al. 2025)",
+   "value": "22 °C light: 5.72, 18.71, 30.70 h; 10 °C dark: 8.66, 47.46, 62.07 h",
+   "constrains_term": "lambda (as a function of E: biological density, matrix, temperature)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "rRNA from phage lysis, filtrate / whole / pure water, 21 °C dark",
+   "value": "no detectable change for at least 10 days",
+   "constrains_term": "lambda (upper bound, laboratory)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Cells remaining in artificial control seawater (Endo)",
+   "value": "3.65 × 10^2 per mL",
+   "constrains_term": "E",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Fraction of 5.72/18.71/30.70-h marker left at 1 h / 24 h / 7 d (first-order extrapolation)",
+   "value": "0.886/0.055/1.4 × 10⁻⁹; 0.964/0.411/0.0020; 0.978/0.582/0.023",
+   "constrains_term": "O;lambda (derived from fitted half-lives)",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Upper oceanic crust fluid volume",
+   "value": "about 2.7 x 10^19 litres",
+   "constrains_term": "E (upper limit on n·v)",
+   "source_file": "recurrent-abiogenesis:manuscript/08-line-5-there-is-room-and-time.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Exposure of published searches and q required to bound 1 event per litre-year",
+   "value": "0.045, 0.055, 0.548, 0.014, 0.137 litre-years; q 66, 55, 5.5, 219, 22",
+   "constrains_term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Yeast prion [PSI+] appearance (fluctuation test, 18 replicates)",
+   "value": "5.8 x 10^-7 per cell per generation (0.459–0.746 per million, 95%)",
+   "constrains_term": "beta (new heritable state within an existing lineage)",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Genetic mimics of nonsense suppression",
+   "value": "2.34 per million generations (2.04–2.77)",
+   "constrains_term": "beta",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "De novo genes (abstracts; timed from trees)",
+   "value": "51.5 per Myr (rice); about 12 per Myr (mouse); 5–11 per Myr (fruit flies)",
+   "constrains_term": "beta × survival",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "First detections after an empty run, 762 metatranscriptomes, 104 donors",
+   "value": "alpha 0.250 per donor-year (15 in 60.0; 0.140–0.412); delta 0.354 (21 in 59.3; 0.219–0.541)",
+   "constrains_term": "O;J (arrival / return from below detection; not origination)",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Obelisk-alpha, survey-table rule",
+   "value": "one first detection in 68.5 donor-years at risk; at most 0.081 per donor-year (95%)",
+   "constrains_term": "O;J",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Donor carriage among 30 never-positive donors, deepest sample",
+   "value": "below 10 percent at 95 percent",
+   "constrains_term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Amplifiable molecules from two non-amplifiable fragments (phage replicase)",
+   "value": "at most 150 colonies from 2.7 × 10⁹ molecules = 5.56 × 10⁻⁸ per molecule",
+   "constrains_term": "J;beta (frequency, no time)",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "T7 RNA polymerase kinetics at 1 µM enzyme (fitted by 1996 authors)",
+   "value": "about 80 s binding and synthesis; about 600 s release",
+   "constrains_term": "beta",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Cellular polymerase RNA-templated extension signature in wild-type sequencing",
+   "value": "roughly one qualifying read in 100,000",
+   "constrains_term": "beta;O",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Cell-free RNA recovery (Endo et al. 2025)",
+   "value": "83.1 ± 6.5 percent (cellular 21.9 ± 5.7)",
+   "constrains_term": "O",
+   "source_file": "recurrent-abiogenesis:manuscript/20-the-designed-experiment.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Aarhus Bay mean generation time over 0–7 m (derived from biomass turnover)",
+   "value": "months to tens of years",
+   "constrains_term": "beta;lambda",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Sediment microbial biomass turnover (Lomstein et al. 2012, abstract)",
+   "value": "hundreds to thousands of years",
+   "constrains_term": "lambda;beta",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Genetic diversification in >5,000-year-old sediment (Starnawski et al. 2017)",
+   "value": "uniformly low, did not change with age and depth",
+   "constrains_term": "beta (variation kernel)",
+   "source_file": "recurrent-abiogenesis:manuscript/NUMBERS.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Desulforudis doubling time (Becraft et al., 2021)",
+   "value": "<1–10 years",
+   "constrains_term": "beta",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Sub-seafloor sediment biomass turnover (Hoehler and Jørgensen, 2013)",
+   "value": "a few hundred to a few thousand years; 100–1,000× slower than surface sediments",
+   "constrains_term": "lambda;beta",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: remaining 56Fe signal after 60 min / initial",
+   "value": "26.90%",
+   "constrains_term": "lambda (old-cohort survival)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: 57Fe share of final 56Fe + 57Fe after 60 min",
+   "value": "72.39%",
+   "constrains_term": "J (new-material share)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: retained sum of both isotopes after 60 min",
+   "value": "97.33%",
+   "constrains_term": "other (stock steady: J ≈ λ·stock)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: activity after 60 min with Fe supply / initial (29.6025 → 30.415 mA cm⁻², n = 4)",
+   "value": "102.74%",
+   "constrains_term": "beta;J (function kept under exchange)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: activity after 60 min without Fe supply / initial (29.775 → 4.0875 mA cm⁻², n = 4)",
+   "value": "13.73%",
+   "constrains_term": "lambda (function lost without J)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: activity retention / label retention (conditional, old-only illustration)",
+   "value": "3.82",
+   "constrains_term": "a;x (age-cohort function)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Liu et al. 2025 compositional enrichment ratios (photocatalyst / control)",
+   "value": "2.461563 (Fig. 4e, n = 6); 1.937603 (Fig. 5e, n = 3)",
+   "constrains_term": "beta (local capture of catalytic benefit)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Vinogradoff DHA from formaldehyde + olivine (table S1)",
+   "value": "90 ± 77 µM (2 d); 12.8 ± 7.3 µM (7 d); 25.6 ± 5.7 µM (45 d)",
+   "constrains_term": "J (seed supply)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Standard dose / source mean; source volume holding 21 µmol",
+   "value": "389, 2,734, 1,367; 233, 1,641, 820 mL",
+   "constrains_term": "J (supply shortfall)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Machatzke Fig. 6a first sampled time below OD600 0.20 / 0.12 (min; >20 censored)",
+   "value": "G8N14G8 16.5, 14.0, >20 / >20 ×3; G10A20 10.5, 11.5, 9.0 / 12.0, 13.5, 11.0; N30 12.0, 10.5, 11.0 / 13.0, 12.0, 12.5",
+   "constrains_term": "lambda;O (lifetime with censoring)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Machatzke Fig. 5h edge / centre first-below means",
+   "value": "0.12: 9.67 ± 0.29 and 12.17 ± 0.58 min; 0.20: 9.17 ± 0.29 and 11.00 ± 0.87 min",
+   "constrains_term": "lambda",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Baltar et al. gel-associated organic carbon after 0.3-unit pH reduction (digitised)",
+   "value": "+16.0 pp (SD 5.0, 6 visits, 10 March 2015); +10.3 pp (SD 1.7, 8 visits, 21 April 2015)",
+   "constrains_term": "J;E (assembly into gel state as a function of E)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Orellana et al. marine microgel assembly",
+   "value": "followed 5 days at 4 °C, plateau around 6 h; volume response to pH under a minute",
+   "constrains_term": "J;x",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Matreux Fig. 4b section ratios (asparagine/isoleucine)",
+   "value": "max 23.93 (row 14); largest inverse 4.21 (row 25)",
+   "constrains_term": "E;J (local concentration)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Wu et al. source waters",
+   "value": "pH 2.99 to 7.97",
+   "constrains_term": "E",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-006.md"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: 57Fe fraction of reported 56Fe + 57Fe sum (ratio of means, n = 3 per point)",
+   "value": "0 min 0.0010; 1 min 0.4474; 2 min 0.5058; 5 min 0.5795; 10 min 0.6533; 30 min 0.7019; 60 min 0.7239",
+   "constrains_term": "J;lambda (exchange kinetics)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "recurrent-abiogenesis",
+   "quantity": "Chung 2020: mean 56Fe in electrode (%) by time",
+   "value": "0 min 97.69; 1 min 57.00; 2 min 48.60; 5 min 42.95; 10 min 34.18; 30 min 28.37; 60 min 26.28",
+   "constrains_term": "lambda (old-cohort decay)",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F01: Fe oxyhydroxide without carbon, Fh, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 4.3; F_pct 24.97; B_old_pct 95.7; excess -70.7 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F02: Fe oxyhydroxide with organic carbon (C/Fe 0.05), Fh-PGA_0.05, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 4.4; F_pct 9.90; B_old_pct 95.6; excess -85.7 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F03: Fe oxyhydroxide with organic carbon (C/Fe 0.68), Fh-PGA_0.7, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 4.9; F_pct 56.74; B_old_pct 95.1; excess -38.3 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F04: Fe oxyhydroxide with organic carbon (C/Fe 1.19), Fh-PGA_1.2, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 4.9; F_pct 95.53; B_old_pct 95.1; excess 0.5 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F05: natural Fe-organic floc (C/Fe 2.18), Floc 5S, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 5.7; F_pct 60.27; B_old_pct 94.3; excess -34.0 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F06: Fe oxyhydroxide with organic carbon (C/Fe 2.47), Fh-PGA_2.5, 0.5 mmol/L Fe(II), 840 h",
+   "value": "new_pct 4.9; F_pct 94.85; B_old_pct 95.1; excess -0.3 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F07: Fe oxyhydroxide without carbon, Fh, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 7.9; F_pct 24.58; B_old_pct 92.1; excess -67.5 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F08: Fe oxyhydroxide with organic carbon (C/Fe 0.05), Fh-PGA_0.05, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 8.4; F_pct 19.73; B_old_pct 91.6; excess -71.8 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F09: Fe oxyhydroxide with organic carbon (C/Fe 0.68), Fh-PGA_0.7, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 9.1; F_pct 56.02; B_old_pct 90.9; excess -34.9 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F10: Fe oxyhydroxide with organic carbon (C/Fe 1.19), Fh-PGA_1.2, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 9.9; F_pct 94.46; B_old_pct 90.1; excess 4.4 points (beyond the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F11: natural Fe-organic floc (C/Fe 2.18), Floc 5S, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 10.9; F_pct 59.83; B_old_pct 89.1; excess -29.2 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F12: Fe oxyhydroxide with organic carbon (C/Fe 2.47), Fh-PGA_2.5, 1.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 8.8; F_pct 98.79; B_old_pct 91.2; excess 7.6 points (beyond the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F13: Fe oxyhydroxide without carbon, Fh, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 32.8; F_pct 23.80; B_old_pct 67.2; excess -43.4 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F14: Fe oxyhydroxide with organic carbon (C/Fe 0.05), Fh-PGA_0.05, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 26.4; F_pct 29.80; B_old_pct 73.6; excess -43.8 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F15: Fe oxyhydroxide with organic carbon (C/Fe 0.68), Fh-PGA_0.7, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 33.9; F_pct 48.13; B_old_pct 66.1; excess -17.9 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F16: Fe oxyhydroxide with organic carbon (C/Fe 1.19), Fh-PGA_1.2, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 36.7; F_pct 84.85; B_old_pct 63.3; excess 21.6 points (beyond the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F17: natural Fe-organic floc (C/Fe 2.18), Floc 5S, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 32.1; F_pct 57.73; B_old_pct 67.9; excess -10.1 points (within the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Iron exchange F18: Fe oxyhydroxide with organic carbon (C/Fe 2.47), Fh-PGA_2.5, 5.0 mmol/L Fe(II), 840 h",
+   "value": "new_pct 32.6; F_pct 93.68; B_old_pct 67.4; excess 26.3 points (beyond the old material)",
+   "constrains_term": "J (new_pct); lambda (B_old_pct, old-cohort survival); x (F_pct); beta vs J (excess, accounting only)",
+   "source_file": "half-life-3:data/exchange.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "X10 goethite, aqueous 57Fe(II), pH 7.5 (abstract)",
+   "value": "about 90% exchanged; phase, size, crystallinity, reactivity unchanged",
+   "constrains_term": "J;lambda",
+   "source_file": "half-life-3:data/exchange-cases.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "X11 goethite, 57Fe(II), 30 days (abstract)",
+   "value": "near complete (unverified)",
+   "constrains_term": "J;lambda",
+   "source_file": "half-life-3:data/exchange-cases.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "X12 magnetite, 57Fe(II) (abstract)",
+   "value": "54 to 71% exchanged",
+   "constrains_term": "J;lambda",
+   "source_file": "half-life-3:data/exchange-cases.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "X13 hematite 80 nm and 50 nm, 30 days (abstract)",
+   "value": "about 5% and about 25%",
+   "constrains_term": "J;lambda;x (size)",
+   "source_file": "half-life-3:data/exchange-cases.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "X18 Achilles tendon core and lens nucleus (bomb 14C)",
+   "value": "about 0 (no renewal)",
+   "constrains_term": "lambda ≈ 0",
+   "source_file": "half-life-3:data/exchange-cases.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Carbon-free ferrihydrite at 5.0 mmol/L Fe(II)",
+   "value": "23.80% ferrihydrite (form lost)",
+   "constrains_term": "x;J (fresh form not kept)",
+   "source_file": "half-life-3:decisions/D-0008.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Ferrihydrite–polymer solids (fate-of-carbon C-0010)",
+   "value": "replace 33 to 37% of iron, stay 85 to 94% ferrihydrite, 22 to 26 points beyond old iron, in 4 of 18 solid-dose pairs",
+   "constrains_term": "beta;J",
+   "source_file": "half-life-3:docs/SYNTHESIS.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "GP04 deep-sea black coral skeletons (abstract)",
+   "value": "colony longevities 2,742 y (Gerardia) and 4,265 y (Leiopathes); radial growth 4–35 µm/yr from 14C",
+   "constrains_term": "lambda (lifetime); J (growth flux)",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "GP11 glomalin (OSTI abstract)",
+   "value": "turnover at time scales of several years to decades",
+   "constrains_term": "lambda",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "DS01 Lost City chimney organics (repo extract)",
+   "value": "TOC F14C 0.480–0.888; C16:0 0.13 ± 0.02; C16:1+C18:1 0.68 ± 0.03; squalene 0.17 ± 0.02; phytanic acid 0.22 ± 0.02; PMIs 0.24–0.49",
+   "constrains_term": "J (source-pool mixing); a",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "DS02 / C-0014 Lost City formate",
+   "value": "F14C 0.09 ± 0.09 (Marker 2); 0.14–0.56 (Markers B and 3)",
+   "constrains_term": "J (source signature); O (blank-dominated)",
+   "source_file": "half-life-3:claims/C-0014.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "DS03 Lost City methane",
+   "value": "F14C 0.002–0.006",
+   "constrains_term": "J",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "DS09 / C-0025 Kidd Creek fracture fluid",
+   "value": "acetate residence time <1 Myr (H-exchange); fluid noble-gas mean residence ≥ about 1.5 billion years; DOC >2 mM, up to 68% acetate + formate",
+   "constrains_term": "lambda (residence); E",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "SP06 martian meteorite organic fraction (abstract)",
+   "value": "14C 40 to 60 percent of modern; δ13C −22 to −33 per mil",
+   "constrains_term": "O (terrestrial contamination); J",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "AT19 black carbon in snow and ice (abstract)",
+   "value": "fossil 73% ± 5%; biomass 24 ± 4% → 30 ± 4% since 1990",
+   "constrains_term": "J (source apportionment)",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "AT07 soot / EC (abstract)",
+   "value": "urban Chinese EC 75 ± 8% fossil; South Asia biomass two-thirds of bulk aerosol",
+   "constrains_term": "J",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "GP09 calcium-oxalate rock crusts (abstract)",
+   "value": "AMS ages from modern to 2410 ± 35 BP",
+   "constrains_term": "a",
+   "source_file": "half-life-3:data/census.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Life detection limits in candidate life-free settings (C-0032)",
+   "value": "Nankai quantification limit 16 cells per cm³; Atlantis Massif about 10 cells per cm³ (16S sequences still found)",
+   "constrains_term": "O;E",
+   "source_file": "half-life-3:claims/C-0032.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Coverage of structure-level radiocarbon (C-0031)",
+   "value": "97 classes; own 14C measured in 6; offset from source pool read in 3",
+   "constrains_term": "O",
+   "source_file": "half-life-3:claims/C-0031.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Fat cell turnover (Spalding et al. 2008, [V])",
+   "value": "number persists while cells are replaced every 8 to 10 years",
+   "constrains_term": "lambda; J = λ·stock",
+   "source_file": "half-life-3:docs/SYNTHESIS.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "210Pb clock",
+   "value": "half-life about 22 years; reach about 150 years",
+   "constrains_term": "a;O",
+   "source_file": "half-life-3:docs/SYNTHESIS.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Bomb-pulse laser-ablation per-spot sigma — ASSUMED, not measured (to be checked against Welte et al. 2016)",
+   "value": "0.015 F14C",
+   "constrains_term": "O",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Laser-ablation AMS spot size (Welte et al. 2016; Yeman et al. 2019, [V])",
+   "value": "about 100 µm; used so far only on carbonates",
+   "constrains_term": "O",
+   "source_file": "half-life-3:docs/SYNTHESIS.md"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Bomb-profile pair replacement 5 y vs 30 y (computed, schematic curve, assumed sigma)",
+   "value": "chi2 0.00 at L = 0.3, 1, 3, 10 mm: not distinguishable",
+   "constrains_term": "lambda (unidentifiable from a flat profile with free offset)",
+   "source_file": "half-life-3:data/bomb-profiles.csv"
+  },
+  {
+   "repo": "half-life-3",
+   "quantity": "Bomb-profile pair replacement 30 y vs outside-in (computed)",
+   "value": "chi2 26.80 / 88.76 / 266.03 / 886.67 vs threshold 9.22 / 21.70 / 49.61 / 134.66 at L = 0.3 / 1 / 3 / 10 mm",
+   "constrains_term": "lambda(x) spatial structure identifiable",
+   "source_file": "half-life-3:data/bomb-profiles.csv"
+  }
+ ],
+ "identifiability_statements": [
+  {
+   "quote": "The product is measurable in principle and the factors are not separable from it. If a graded series yields R = p/p₀, then C = 1 − R/(1+S), so **every value of S has a C consistent with the same measurement**; separating them needs both stages observed on the same unit against a stated reference.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "Worse for the form of the equation: **if p₀ is identically zero, no finite S describes a route that exists only because the biosphere does** — and that is precisely the route S2 proposes, a replicator assembled from biological debris that could not assemble without it. The multiplicative form therefore cannot represent the paper's own central claim, and version 2.6 records this as a defect in the model rather than patching it. What the form does support is a bound on the product, which is still the quantity the dispute turns on.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "Writing the biosphere-assisted rate as *p₀(1 + S)(1 − C)* makes it a multiple of the biosphere-free rate. So **if *p₀* is zero, the assisted rate is zero whatever *S* is** — and the paper then cannot express the possibility it exists to examine: that the remnants of an existing biosphere make origins possible which bare chemistry cannot reach. The formula forbids S2 wherever S3 fails, by its algebra and not by any evidence. A repair means an additive term that does not vanish with *p₀*, which is a reformulation and so a decision; D-0020 records the defect and declines to make the repair in the same version that found it.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "The factorisation matters more than the arithmetic: it separates three quantities that the literature conflates and that have entirely different evidential standing.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "**It forbids reading a null result as a bound on *p* without the suitable fraction.** A negative search in a setting bounds *p* only for that setting, and only above the detection floor.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "**It forbids the claim that an empty niche is a favourable niche.** *C* near zero is worthless if *S* is also near zero, which is exactly the situation in the sterile brines of Section 20.6.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "Dilution changes the chemical matrix as well as microbial abundance. This measures a gradient in marker loss. The contribution of consumption and the supply of functional material on this gradient remain unresolved.",
+   "source_file": "recurrent-abiogenesis:manuscript/25-a-model-of-the-rate.md"
+  },
+  {
+   "quote": "**The two factors are not separable from their product**: every supply value has a loss value consistent with the same measurement. And if the rate in a lifeless setting is identically zero, no finite supply term describes a route that exists only because the biosphere does — which is the paper's own central claim. The multiplicative form cannot represent it.",
+   "source_file": "recurrent-abiogenesis:questions/Q-009.md"
+  },
+  {
+   "quote": "The comparison of whole water against filtrate specified so that it separates being eaten from a changed chemistry: taking the cells out also takes out what they supply, so the two differ in more than who eats. At the least a third arm with the cells returned inactivated, and the supply side measured in every arm",
+   "source_file": "recurrent-abiogenesis:questions/Q-009.md"
+  },
+  {
+   "quote": "**lifetime**: how long an object stays at a rung. **Stock = flux × lifetime**: a search at stated sensitivity that finds far fewer objects than this product predicts counts against the models with flows.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "quote": "**turnover**: replacement of the material of a structure. It is read from the shape of a bomb-pulse profile only if a reservoir offset is fixed independently.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "quote": "**threshold**: a value of a driving variable past which a flow switches on. It is claimed only when a model with a breakpoint beats a smooth model across at least two decades of the variable.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "quote": "**flow** (or **flux**): the rate at which matter moves between rungs, in either direction. It is measured with a label (¹³C, ¹⁵N, ⁵⁷Fe) or a clock (bomb ¹⁴C, ²¹⁰Pb, ¹⁴C), and it is stated against a null: a structure formed fresh under the same conditions, or passive transfer.",
+   "source_file": "recurrent-abiogenesis:docs/VOCABULARY.md"
+  },
+  {
+   "quote": "The rule of three gives the bound. If N sites are watched for T years and no event is seen, the rate λ per site per year is below 3/(N·T) at about 95 percent confidence. This is a calculation of this paper, not a published value.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "quote": "An event that takes longer than the window of observation to become detectable cannot be seen by watching, however many sites are watched.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "quote": "Space for time assumes that sites at different stages stand for one site over time. That is an ergodic assumption, and it must be stated and tested.",
+   "source_file": "recurrent-abiogenesis:questions/Q-051.md"
+  },
+  {
+   "quote": "If r varies in time, zero events bound a **weighted integral** of r, not r at any particular moment, so no finite search can bound \"the rate today\" as such. And if q is zero for some class of possible systems, the search yields **no finite bound for that class at all**, however large V and T are.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "quote": "No search in this literature, including every one this paper proposes, has ever reported its effective exposure. Without E the expression yields nothing, so the paper has **no upper bound on the rate of origination in any setting whatever** — not a weak one, none.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "quote": "Writing E as volume times time times a single sensitivity assumes that an event is as likely to be caught whenever it happens. It is not: an event near the end of the observation has less chance of reaching a confirmed endpoint than one near the start.",
+   "source_file": "recurrent-abiogenesis:manuscript/09-line-6-we-would-not-see-it.md"
+  },
+  {
+   "quote": "λ observed = λ origination + λ influx, and no sequencing depth or number of dates separates them",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "quote": "Arrivals land everywhere but **persist longer** where host composition suits them. With zero local births, signature density then predicts replicon presence exactly as the hypothesis says it should. The same confusion runs the other way: a longer-lasting precursor has more time to make a first transmission, so persistence imitates frequent births on both sides of the event.",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "quote": "What would move that claim is unchanged and unmet: one dated history, in one setting, linking a recognised precursor, a first distinct copy, and a further copy descended from it, with the prior presence or arrival of a competent lineage estimated.",
+   "source_file": "recurrent-abiogenesis:manuscript/27-the-track-measuring-acquisition-of-competence.md"
+  },
+  {
+   "quote": "A closed vessel does not remove the confound. It converts an **unidentifiable** confound into a **measurable background**, which is a real gain of a smaller kind.",
+   "source_file": "recurrent-abiogenesis:decisions/D-0018.md"
+  },
+  {
+   "quote": "zero against a known background bounds a rate, while zero against an unknown background bounds nothing.",
+   "source_file": "recurrent-abiogenesis:decisions/D-0018.md"
+  },
+  {
+   "quote": "An appearance in a sample series is an origination or an arrival, and no depth of sequencing separates the two, so the row can yield an upper bound on origination and never a measurement of it.",
+   "source_file": "recurrent-abiogenesis:manuscript/04-measured-rates-of-birth.md"
+  },
+  {
+   "quote": "**The total historical number of origins is formally non-identifiable in this observation scheme, even with perfect sequence data**, because origins that left no descendants in the sample can be added without limit and the distribution of the observed descendants is unchanged.",
+   "source_file": "recurrent-abiogenesis:manuscript/14-line-11-most-beginnings-cannot-evolve-without-li.md"
+  },
+  {
+   "quote": "And *k* and *t* enter the formula only as a product, so no identity measurement constrains either without the other.",
+   "source_file": "recurrent-abiogenesis:manuscript/14-line-11-most-beginnings-cannot-evolve-without-li.md"
+  },
+  {
+   "quote": "the only way to establish the ancestry of a capacity rather than of a sequence is to have the precursor and the product in one series of observations.",
+   "source_file": "recurrent-abiogenesis:manuscript/02-the-null-model.md"
+  },
+  {
+   "quote": "**One experiment, not two.** A conclusion needing two facts needs them from the same experiment.",
+   "source_file": "recurrent-abiogenesis:CLAUDE.md"
+  },
+  {
+   "quote": "Not an ensemble average, and not a composition measured before and after: a single object, tracked.",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md"
+  },
+  {
+   "quote": "**new active material enters the object, and its later activity still depends on the object's earlier history even after the conditions have been equalised.**",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md"
+  },
+  {
+   "quote": "**The time for which an object keeps its organisation under turnover, as a distribution that includes the objects that did not keep it,** is the one quantity that serves for both",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md"
+  },
+  {
+   "quote": "Adsorption, slow release, a sustained gradient and an ordinary bistable system all produce the same appearance, which is what the second rung of the table above has to exclude.",
+   "source_file": "recurrent-abiogenesis:questions/Q-032.md"
+  },
+  {
+   "quote": "For a natural object, the missing measurement is a property tracked in the same identified object through measured turnover. To test heredity as well, the experiment must follow its descendants and distinguish a difference rebuilt in new material from material carried over. None of the cases shows both in the same object.",
+   "source_file": "recurrent-abiogenesis:manuscript/companion/00a-abstract.md"
+  },
+  {
+   "quote": "A final measurement that destroys the sample can be useful: the object's function can be observed first, and its composition measured afterwards. The condition is that an identifier linking the two readings is kept. A measurement on other, similarly prepared specimens alone needs a separate assumption of their comparability.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "quote": "In a conditional calculation, dividing activity retention by label retention gives about **3.82**. If the whole effect still came from the old remainder, the mean function per unit of that remainder would have to be 3.82 times the mean per unit of the initial pool.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "quote": "The share of 57Fe in the signal does not mean that exactly that percentage of the whole catalyst or of its active centres was replaced.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "quote": "We separate two achievements. The first is **exchange of material in the same working object**. The second is the stronger finding that **the function can no longer be explained by the old remainder and the action of the surroundings**.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-007.md"
+  },
+  {
+   "quote": "Source XLSX has no chronoamperometry time-series or sample-ID crosswalk connecting four activity measurements to three isotope measurements.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm007/chung2020-reanalysis.json"
+  },
+  {
+   "quote": "An ideal positive-time curve with positive rates identifies lambda*k and k+d, not lambda,k,d separately; with unknown constant q it identifies q*lambda*k and k+d.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "quote": "We reproduced the nonidentifiability in the incoming audit. Two parameter sets give identical unseeded curves and different success probabilities for a single added seed.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-004.md"
+  },
+  {
+   "quote": "For stochastic exposure X, P(0)=E[exp(-R X)] (expectation over gate histories), not exp(-R E[X]). By convexity the first is at least the second. More units within one environment do not necessarily supply more independent opportunity histories.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/analysis/fm004/README.md"
+  },
+  {
+   "quote": "A late sample alone cannot distinguish origination, maintenance and rare replication.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-004.md"
+  },
+  {
+   "quote": "A passive control matches the same endpoint probability if the loss rate is reduced to 0.00340776/day. Every active constituent then comes from the starting material. Persistence alone leaves renewal unidentified. Track the material responsible for the function.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-005.md"
+  },
+  {
+   "quote": "It shows why greater persistence can increase the observed number of crossings without changing the intrinsic transition hazard.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "quote": "If the high state merely lasts longer, report the residence-time contribution separately from changes in the transition hazard per unit at risk. Neither is known yet.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "quote": "An instantaneous snapshot cannot in general identify the history that produced x.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "quote": "A model can constrain a mechanism conditional on its parameters; only an appropriate sampling denominator and measured detection/survival can constrain the original rate per suitable litre-year.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/THEORY.md"
+  },
+  {
+   "quote": "Residence time can increase the total number of opportunities; changes in rate per unit exposure and changes in survival should also be reported separately.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "quote": "It identifies a local obstruction: graph reachability and positive stoichiometric flux alone do not guarantee dilute invasion.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/FM-002.md"
+  },
+  {
+   "quote": "Zero opportunity or unknown detection makes a null result noninformative.",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/measurement-and-falsifiers.md"
+  },
+  {
+   "quote": "Dilution or washing alone; one old catalyst can persist despite turnover of bulk water",
+   "source_file": "recurrent-abiogenesis:research/functional-memory/measurement-and-falsifiers.md"
+  },
+  {
+   "quote": "With function only and no gap sampled, P and R look alike; the classifier must say so.",
+   "source_file": "recurrent-abiogenesis:simulations/persistence-through-exchange/SPEC.md"
+  },
+  {
+   "quote": "With one time point S and F cannot be separated by construction",
+   "source_file": "recurrent-abiogenesis:simulations/fragment-inheritance/SPEC.md"
+  },
+  {
+   "quote": "The expected stock is flux × lifetime. A search at stated sensitivity that finds far fewer intermediates than this expected stock (Poisson, p < 0.01) contradicts the models with flows. So does an upward flux no larger than the fresh-structure null across at least two decades of drive in at least three life-free settings. The freezing analogy excuses only intermediates whose measured lifetime is short.",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "quote": "A continuous process can leave few intermediate states when they are short-lived, as in freezing water. So an empty middle refutes nothing *by itself*.",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "quote": "**The empty-middle test is kept only with its two flows.** Until flux and lifetime are measured, a count of the middle informs nothing, as the count below shows.",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "quote": "It guards against the commonest error, \"we see no intermediates, so there are none\", and against its mirror image, \"intermediates must be there, only unseen\". That second error is guarded by the stock = flux × lifetime rule.",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "quote": "Non-detections are recorded as an exposure (the number of searched settings × the sensitivity of each search) and an upper bound on the rate: after no detection, 4.6 / exposure at 99%.",
+   "source_file": "half-life-3:docs/FRAME.md"
+  },
+  {
+   "quote": "flat profiles cannot be told from one another, whatever their level: one-pool replacement at any turnover, two pools and a passive pool;",
+   "source_file": "half-life-3:claims/C-0029.md"
+  },
+  {
+   "quote": "A flat profile's level reads turnover only if the offset is fixed independently, for example by a modern reference at the same site.",
+   "source_file": "half-life-3:claims/C-0029.md"
+  },
+  {
+   "quote": "Flat profiles (replacement, two-pool, passive) differ only by level, so with a\nfree offset they are indistinguishable from each other by shape; the pair rows\nshow chi2 = 0 for them.",
+   "source_file": "half-life-3:analysis/bomb_profiles.py"
+  },
+  {
+   "quote": "Rung 1 is met only against a **fresh structure null**: a structure formed from fresh material under the same final conditions, without the old structure. The form kept must exceed both B_old and what the fresh null gives. B_old alone is an accounting, recorded but not sufficient.",
+   "source_file": "half-life-3:decisions/D-0008.md"
+  },
+  {
+   "quote": "Any phase that recrystallizes in a steady state passes that test: new iron(III) may come down as ferrihydrite with no old solid present.",
+   "source_file": "half-life-3:decisions/D-0008.md"
+  },
+  {
+   "quote": "Passive carry-over predicts that the label fraction falls with the dilution at each transfer and the property falls with it. Rebuilding predicts that the label falls while the property stays.",
+   "source_file": "half-life-3:questions/Q-0004.md"
+  },
+  {
+   "quote": "Both hold if the state includes the hidden arrangement (item 7). This reconciles the two by definition, by widening \"state\"; it gains content only if Q-0006 measures the arrangement.",
+   "source_file": "half-life-3:docs/SYNTHESIS.md"
+  },
+  {
+   "quote": "If offsets cannot be read for most rows because the source pool is unknown, the offset column is reported as coverage only, and the verdicts stay absolute with that limit stated.",
+   "source_file": "half-life-3:decisions/D-0010.md"
+  }
+ ],
+ "counts": {
+  "total_distinct_parameters": 191,
+  "by_repo": {
+   "recurrent-abiogenesis": {
+    "none": 27,
+    "measured": 22,
+    "literature": 17,
+    "fitted": 8,
+    "assumed": 62,
+    "total": 136
+   },
+   "half-life-3": {
+    "assumed": 31,
+    "none": 9,
+    "literature": 8,
+    "measured": 7,
+    "total": 55
+   }
+  },
+  "by_provenance": {
+   "measured": 29,
+   "fitted": 8,
+   "literature": 25,
+   "assumed": 93,
+   "none": 36
+  },
+  "by_primary_term_x_provenance": {
+   "x": {
+    "measured": 1,
+    "fitted": 0,
+    "literature": 3,
+    "assumed": 14,
+    "none": 1,
+    "total": 19
+   },
+   "a": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 1,
+    "assumed": 4,
+    "none": 1,
+    "total": 8
+   },
+   "E": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 2,
+    "assumed": 4,
+    "none": 5,
+    "total": 13
+   },
+   "lambda": {
+    "measured": 5,
+    "fitted": 5,
+    "literature": 2,
+    "assumed": 12,
+    "none": 5,
+    "total": 29
+   },
+   "J": {
+    "measured": 9,
+    "fitted": 0,
+    "literature": 5,
+    "assumed": 8,
+    "none": 13,
+    "total": 35
+   },
+   "beta": {
+    "measured": 4,
+    "fitted": 2,
+    "literature": 4,
+    "assumed": 14,
+    "none": 1,
+    "total": 25
+   },
+   "O": {
+    "measured": 4,
+    "fitted": 1,
+    "literature": 8,
+    "assumed": 27,
+    "none": 6,
+    "total": 46
+   },
+   "other": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 10,
+    "none": 4,
+    "total": 16
+   }
+  },
+  "by_any_term_x_provenance": {
+   "x": {
+    "measured": 3,
+    "fitted": 0,
+    "literature": 4,
+    "assumed": 15,
+    "none": 4,
+    "total": 26
+   },
+   "a": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 1,
+    "assumed": 4,
+    "none": 2,
+    "total": 9
+   },
+   "E": {
+    "measured": 2,
+    "fitted": 1,
+    "literature": 3,
+    "assumed": 6,
+    "none": 7,
+    "total": 19
+   },
+   "lambda": {
+    "measured": 5,
+    "fitted": 7,
+    "literature": 3,
+    "assumed": 17,
+    "none": 8,
+    "total": 40
+   },
+   "J": {
+    "measured": 13,
+    "fitted": 1,
+    "literature": 6,
+    "assumed": 13,
+    "none": 18,
+    "total": 51
+   },
+   "beta": {
+    "measured": 5,
+    "fitted": 2,
+    "literature": 7,
+    "assumed": 19,
+    "none": 11,
+    "total": 44
+   },
+   "O": {
+    "measured": 5,
+    "fitted": 1,
+    "literature": 9,
+    "assumed": 35,
+    "none": 9,
+    "total": 59
+   },
+   "other": {
+    "measured": 2,
+    "fitted": 0,
+    "literature": 0,
+    "assumed": 11,
+    "none": 6,
+    "total": 19
+   }
+  },
+  "measured_numbers_total": 92,
+  "measured_numbers_by_repo": {
+   "recurrent-abiogenesis": 49,
+   "half-life-3": 43
+  },
+  "measured_numbers_by_term_mention": {
+   "x": 22,
+   "a": 4,
+   "E": 7,
+   "lambda": 45,
+   "J": 50,
+   "beta": 33,
+   "O": 15,
+   "other": 1
+  },
+  "identifiability_statements_total": 67,
+  "quotes_verified_verbatim": 67,
+  "notes": {
+   "provenance_legend": "measured = read from data or a source table (including reanalysis of source data and audit arithmetic on measured pools); fitted = output of a model fitted to data, by the source or by the repository; literature = a value or constant quoted from a publication without a measurement read here (abstract/secondary level, computed barriers, stipulated published model energies, standard statistical constants); assumed = house, synthetic or stipulated value, including results derived only from assumed inputs; none = a symbol defined in the repositories with no value stated (written null).",
+   "term_legend": "Tokens before '|' in each term field. x composition/organization state; a age; E external conditions; lambda loss hazard (decay, washout, dilution, consumption, escape); J supply into n(x,0,t); beta new material made by existing material incl. history-preserving exchange; O observation layer (detection, sampling, blanks, exposure, reading levels); other = output observables, decision-layer house numbers, numerics. Primary term = first token.",
+   "rate_factor_mapping": "n·v -> E (measure of the suitable E-domain, not the stock n(x,a,t)); p -> boundary flux into the origin state: J(x*,E) + ∬β(x*|x′,a′,E)n dx′da′, times survival to propagation; p0 -> J with biosphere-derived inputs and β-from-biosphere set to zero; S -> raises J (debris precursors) and β (biosphere polymerases/templates/compartments); C -> raises λ: 1−C = exp(−∫λ da) over pre-propagation ages; T -> integration/observation window in t (O when it is the watching window). The multiplicative p0(1+S)(1−C) is a special case; the additive boundary J + ∬βn is the repair that D-0020 named and declined.",
+   "name_collisions": "λ in Q-051 and Section 27 is an event (appearance/boundary-flux) rate, not the loss λ; 'beta' in FM-004 is a gate off-rate and in the granule simulation an aggregation preference, neither is the target β; 'lambda' in FM-004 is seed arrival (J) and in bomb_profiles.py a spatial decay constant; census n_min/n_max count component kinds (x), not the stock n.",
+   "exclusions": "Classifier thresholds and blind-test sizes of the simulations (icc_threshold, fall_threshold, n_blind, accept criteria, k_neighbours) are not counted; isotope-exchange F01–F18 rows are counted as measured numbers, not as parameters."
+  }
+ }
+}

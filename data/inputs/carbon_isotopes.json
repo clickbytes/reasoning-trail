@@ -1,0 +1,16 @@
+{
+ "ra_counts": {
+  "stable": 0,
+  "radiocarbon": 2,
+  "isotope": 23
+ },
+ "ra_named_isotope_tests": [
+  "claims/clue-01.01.md",
+  "conjectures/W-12.md",
+  "threads/T-01.md"
+ ],
+ "hl_pathway_rows": 15,
+ "hl_pathway_counted": 9,
+ "hl_ds17_c14": "not-applicable",
+ "hl_ds17_next": "none"
+}

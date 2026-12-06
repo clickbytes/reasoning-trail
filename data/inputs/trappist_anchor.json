@@ -1,0 +1,22 @@
+{
+ "scale": 5.6,
+ "fill_share": 0.8669214207675671,
+ "planets": {
+  "TRAPPIST-1 d": {
+   "model_fill": 3.044177016357569,
+   "swift_scaled": 15.183863431165483
+  },
+  "TRAPPIST-1 e": {
+   "model_fill": 1.782626180749927,
+   "swift_scaled": 8.891451558790594
+  },
+  "TRAPPIST-1 f": {
+   "model_fill": 1.0147256721191895,
+   "swift_scaled": 5.061287810388492
+  },
+  "TRAPPIST-1 g": {
+   "model_fill": 0.6856254541345874,
+   "swift_scaled": 3.419789061073306
+  }
+ }
+}

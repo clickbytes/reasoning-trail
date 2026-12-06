@@ -1,0 +1,114 @@
+[
+ {
+  "name": "TW Hya",
+  "status": "ok",
+  "parallax_mas": 16.628881208611332,
+  "parallax_err": 0.015042874,
+  "dist_ly": 196.1,
+  "g_mag": 10.450887,
+  "gaia_dr3": "5401795662560500352"
+ },
+ {
+  "name": "2MASS J16053215-1933159",
+  "status": "ok",
+  "parallax_mas": 6.564749468520067,
+  "parallax_err": 0.05455912,
+  "dist_ly": 496.8,
+  "g_mag": 16.245173,
+  "gaia_dr3": "6247250010459625984"
+ },
+ {
+  "name": "ISO-ChaI 147",
+  "status": "ok",
+  "parallax_mas": 5.107913188007378,
+  "parallax_err": 0.12065752,
+  "dist_ly": 638.5,
+  "g_mag": 18.22875,
+  "gaia_dr3": "5201164266850986240"
+ },
+ {
+  "name": "Sz 28",
+  "status": "ok",
+  "parallax_mas": 5.201748232755889,
+  "parallax_err": 0.041612484,
+  "dist_ly": 627.0,
+  "g_mag": 16.120678,
+  "gaia_dr3": "5201356337787287552"
+ },
+ {
+  "name": "PDS 70",
+  "status": "ok",
+  "parallax_mas": 8.897475007397833,
+  "parallax_err": 0.019064352,
+  "dist_ly": 366.6,
+  "g_mag": 11.606008,
+  "gaia_dr3": "6110141563309613056"
+ },
+ {
+  "name": "AU Mic",
+  "status": "ok",
+  "parallax_mas": 102.9431913175485,
+  "parallax_err": 0.023112189,
+  "dist_ly": 31.7,
+  "g_mag": 7.8434396,
+  "gaia_dr3": "6794047652729201024"
+ },
+ {
+  "name": "beta Pic",
+  "status": "ok",
+  "parallax_mas": 50.930690628822894,
+  "parallax_err": 0.14821085,
+  "dist_ly": 64.0,
+  "g_mag": 3.8232422,
+  "gaia_dr3": "4792774797545800832"
+ },
+ {
+  "name": "HL Tau",
+  "status": "no-gaia"
+ },
+ {
+  "name": "IM Lup",
+  "status": "ok",
+  "parallax_mas": 6.4174937230476985,
+  "parallax_err": 0.02202938,
+  "dist_ly": 508.2,
+  "g_mag": 11.186081,
+  "gaia_dr3": "6010135758090335232"
+ },
+ {
+  "name": "HD 163296",
+  "status": "ok",
+  "parallax_mas": 9.90426503087695,
+  "parallax_err": 0.040762495,
+  "dist_ly": 329.3,
+  "g_mag": 6.844196,
+  "gaia_dr3": "4070355800839765248"
+ },
+ {
+  "name": "DM Tau",
+  "status": "ok",
+  "parallax_mas": 6.942133016150431,
+  "parallax_err": 0.021746002,
+  "dist_ly": 469.8,
+  "g_mag": 13.095755,
+  "gaia_dr3": "3314282402395528192"
+ },
+ {
+  "name": "GM Aur",
+  "status": "ok",
+  "parallax_mas": 6.324801957162403,
+  "parallax_err": 0.049042434,
+  "dist_ly": 515.7,
+  "g_mag": 11.727107,
+  "gaia_dr3": "156907907082740480"
+ },
+ {
+  "name": "V883 Ori",
+  "status": "ok",
+  "parallax_mas": 1.5259423933809075,
+  "parallax_err": 0.29226956,
+  "dist_ly": 2137.4,
+  "g_mag": 16.824081,
+  "gaia_dr3": "3016106909210376704"
+ }
+]

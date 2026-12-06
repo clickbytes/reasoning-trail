@@ -1,0 +1,92 @@
+{
+ "axes": {
+  "rungs": [
+   "atom",
+   "one-carbon",
+   "small-compounds",
+   "chains",
+   "bodies",
+   "keeping",
+   "copied",
+   "variation",
+   "lineage"
+  ],
+  "grades": {
+   "atom": "calculation",
+   "one-carbon": "found where nothing lives",
+   "small-compounds": "found where nothing lives",
+   "chains": "found beyond the Earth (one report, not confirmed)",
+   "bodies": "laboratory without life",
+   "keeping": "laboratory without life",
+   "copied": "laboratory without life",
+   "variation": "only with life",
+   "lineage": "only with life"
+  },
+  "age_bins": [
+   "hours-days (labels)",
+   "decades (bomb 14C, 137Cs)",
+   "~150 y (210Pb)",
+   "~50 ky (14C)",
+   "10^5 y (U-Th)",
+   "longer (10Be, 36Cl)"
+  ],
+  "drives": [
+   "light",
+   "chemical disequilibrium",
+   "radiolysis",
+   "wet-dry",
+   "freeze-thaw"
+  ],
+  "lenses": [
+   "radiocarbon",
+   "other clocks",
+   "pathway isotopes",
+   "chirality",
+   "distribution",
+   "labels"
+  ]
+ },
+ "K": 9,
+ "A": 6,
+ "M": 5,
+ "level1": {
+  "lambda": 324,
+  "J": 54,
+  "beta": 2916,
+  "influx": 324,
+  "observation": 18,
+  "total": 3636
+ },
+ "level2": {
+  "lambda": 54,
+  "J": 54,
+  "beta": 108,
+  "influx": 9,
+  "observation": 18,
+  "total": 243
+ },
+ "level3": {
+  "lower_rungs": 95,
+  "upper_rungs": 104,
+  "observation": 18,
+  "total": 217,
+  "decisive": 6
+ },
+ "identifiable_per_rung": [
+  "J*tau (stock)",
+  "tau (clock or label)",
+  "influx (closure sets it to zero)",
+  "R = r*q*tau_eff (response to reducing the drive)",
+  "q (repeated readings of the same unit)"
+ ],
+ "copy_gap_orders": {
+  "nucleotides 0.48 uM": [
+   3.3,
+   3.9
+  ],
+  "ATP 138 pM": [
+   6.9,
+   7.5
+  ]
+ }
+}

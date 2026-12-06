@@ -1,0 +1,468 @@
+{
+ "repo": "reasoning-trail",
+ "constants": [
+  {
+   "name": "THRESHOLD",
+   "meaning": "Rimmer eq.38 flare criterion, fixed distance",
+   "unit": "erg/s",
+   "value": 8e+27,
+   "provenance": "literature (full text)",
+   "term": "J"
+  },
+  {
+   "name": "TAU_S",
+   "meaning": "reagent lifetime implied by eqs.35-36",
+   "unit": "s",
+   "value": 4300000.0,
+   "provenance": "derived from literature",
+   "term": "lambda"
+  },
+  {
+   "name": "THRESHOLD_PER_LSUN",
+   "meaning": "Guenther eq.10 flare threshold per solar luminosity",
+   "unit": "erg/s/Lsun",
+   "value": 2.951388888888889e+30,
+   "provenance": "literature (eq. read)",
+   "term": "J"
+  },
+  {
+   "name": "quiescent threshold eq.33",
+   "meaning": "SO3 photon flux needed 200-280 nm",
+   "unit": "photons/cm2/s/A",
+   "value": 6800000000.0,
+   "provenance": "literature (full text)",
+   "term": "J"
+  },
+  {
+   "name": "quiescent threshold error",
+   "meaning": "uncertainty of eq.33",
+   "unit": "photons/cm2/s/A",
+   "value": 3600000000.0,
+   "provenance": "literature",
+   "term": "J"
+  },
+  {
+   "name": "Kiman t0",
+   "meaning": "H-alpha plateau age",
+   "unit": "Gyr",
+   "value": 0.776,
+   "provenance": "literature (full text)",
+   "term": "a"
+  },
+  {
+   "name": "Kiman alpha2",
+   "meaning": "H-alpha decline index",
+   "unit": "-",
+   "value": -0.88,
+   "provenance": "literature",
+   "term": "a"
+  },
+  {
+   "name": "Kiman alpha2 hi",
+   "meaning": "upper error",
+   "unit": "-",
+   "value": -0.68,
+   "provenance": "literature",
+   "term": "a"
+  },
+  {
+   "name": "Kiman alpha2 lo",
+   "meaning": "lower error",
+   "unit": "-",
+   "value": -1.13,
+   "provenance": "literature",
+   "term": "a"
+  },
+  {
+   "name": "Davenport a1",
+   "meaning": "FFD slope vs log age",
+   "unit": "-",
+   "value": -0.07,
+   "provenance": "literature (full text)",
+   "term": "a"
+  },
+  {
+   "name": "Davenport a2",
+   "meaning": "FFD slope vs mass",
+   "unit": "-",
+   "value": 0.79,
+   "provenance": "literature",
+   "term": "x"
+  },
+  {
+   "name": "Davenport a3",
+   "meaning": "FFD slope constant",
+   "unit": "-",
+   "value": -1.06,
+   "provenance": "literature",
+   "term": "E"
+  },
+  {
+   "name": "Davenport b1",
+   "meaning": "FFD intercept vs log age",
+   "unit": "-",
+   "value": 2.01,
+   "provenance": "literature",
+   "term": "a"
+  },
+  {
+   "name": "Davenport b2",
+   "meaning": "FFD intercept vs mass",
+   "unit": "-",
+   "value": -25.15,
+   "provenance": "literature",
+   "term": "x"
+  },
+  {
+   "name": "Davenport b3",
+   "meaning": "FFD intercept constant",
+   "unit": "-",
+   "value": 33.99,
+   "provenance": "literature",
+   "term": "E"
+  },
+  {
+   "name": "Medina ln R31.5",
+   "meaning": "saturated flare rate (natural log)",
+   "unit": "ln(1/day)",
+   "value": -1.32,
+   "provenance": "literature (full text)",
+   "term": "E"
+  },
+  {
+   "name": "Medina scatter",
+   "meaning": "star-to-star scatter (natural log)",
+   "unit": "-",
+   "value": 0.79,
+   "provenance": "literature",
+   "term": "E"
+  },
+  {
+   "name": "Medina alpha",
+   "meaning": "FFD exponent",
+   "unit": "-",
+   "value": 1.984,
+   "provenance": "literature",
+   "term": "E"
+  },
+  {
+   "name": "Medina t_sat",
+   "meaning": "age leaving saturation",
+   "unit": "Gyr",
+   "value": 2.4,
+   "provenance": "literature",
+   "term": "a"
+  },
+  {
+   "name": "FLARE_T",
+   "meaning": "flare blackbody temperature for band conversion",
+   "unit": "K",
+   "value": 9000,
+   "provenance": "assumed",
+   "term": "O"
+  },
+  {
+   "name": "SAT_EMIN",
+   "meaning": "lower energy of saturated power sum",
+   "unit": "erg",
+   "value": 1e+30,
+   "provenance": "assumed",
+   "term": "O"
+  },
+  {
+   "name": "SAT_EMAX",
+   "meaning": "upper energy of saturated power sum",
+   "unit": "erg",
+   "value": 1e+34,
+   "provenance": "assumed",
+   "term": "O"
+  },
+  {
+   "name": "GALEX ZP",
+   "meaning": "NUV zero point",
+   "unit": "AB mag",
+   "value": 20.08,
+   "provenance": "literature (verified)",
+   "term": "O"
+  },
+  {
+   "name": "GALEX depth",
+   "meaning": "5 sigma AIS 100 s",
+   "unit": "AB mag",
+   "value": 20.8,
+   "provenance": "literature (verified)",
+   "term": "O"
+  },
+  {
+   "name": "aperture",
+   "meaning": "photometry aperture radius",
+   "unit": "arcsec",
+   "value": 12.8,
+   "provenance": "assumed (pipeline default)",
+   "term": "O"
+  },
+  {
+   "name": "detector threshold",
+   "meaning": "flare detection 3/4 sigma, 3 points",
+   "unit": "sigma",
+   "value": 4,
+   "provenance": "assumed",
+   "term": "O"
+  },
+  {
+   "name": "injection t_half",
+   "meaning": "flare shapes tested",
+   "unit": "min",
+   "value": "2,5,15",
+   "provenance": "assumed",
+   "term": "O"
+  },
+  {
+   "name": "selection R",
+   "meaning": "rocky cut",
+   "unit": "Rearth",
+   "value": 1.8,
+   "provenance": "assumed",
+   "term": "x"
+  },
+  {
+   "name": "selection M",
+   "meaning": "rocky cut when no radius",
+   "unit": "Mearth",
+   "value": 6,
+   "provenance": "assumed",
+   "term": "x"
+  },
+  {
+   "name": "selection S",
+   "meaning": "insolation band",
+   "unit": "Searth",
+   "value": "0.25-1.6",
+   "provenance": "assumed",
+   "term": "E"
+  },
+  {
+   "name": "radius 500 ly",
+   "meaning": "volume of survey",
+   "unit": "pc",
+   "value": 153.3,
+   "provenance": "definition",
+   "term": "O"
+  },
+  {
+   "name": "shoreline metric",
+   "meaning": "insolation / v_esc^4 relative to Earth",
+   "unit": "-",
+   "value": null,
+   "provenance": "derived; calibration constants recalled",
+   "term": "lambda"
+  }
+ ],
+ "planet_fields": [
+  {
+   "field": "age_gyr",
+   "term": "a"
+  },
+  {
+   "field": "atm_kind",
+   "term": "lambda"
+  },
+  {
+   "field": "atm_source",
+   "term": "O"
+  },
+  {
+   "field": "atm_text",
+   "term": "lambda"
+  },
+  {
+   "field": "best_hi",
+   "term": "J"
+  },
+  {
+   "field": "best_kind",
+   "term": "O"
+  },
+  {
+   "field": "best_lo",
+   "term": "J"
+  },
+  {
+   "field": "best_ratio",
+   "term": "J"
+  },
+  {
+   "field": "boost",
+   "term": "E"
+  },
+  {
+   "field": "controversial",
+   "term": "O"
+  },
+  {
+   "field": "density",
+   "term": "x"
+  },
+  {
+   "field": "dist_ly",
+   "term": "O"
+  },
+  {
+   "field": "e50_log",
+   "term": "O"
+  },
+  {
+   "field": "flare_ratio",
+   "term": "E"
+  },
+  {
+   "field": "flares",
+   "term": "E"
+  },
+  {
+   "field": "galex_s",
+   "term": "O"
+  },
+  {
+   "field": "host",
+   "term": "id"
+  },
+  {
+   "field": "jwst",
+   "term": "O"
+  },
+  {
+   "field": "lum_sun",
+   "term": "E"
+  },
+  {
+   "field": "m_earth",
+   "term": "x"
+  },
+  {
+   "field": "mass_kind",
+   "term": "O"
+  },
+  {
+   "field": "musc_observed",
+   "term": "O"
+  },
+  {
+   "field": "musc_ratio",
+   "term": "J"
+  },
+  {
+   "field": "musc_ratio_hi",
+   "term": "J"
+  },
+  {
+   "field": "musc_ratio_lo",
+   "term": "J"
+  },
+  {
+   "field": "name",
+   "term": "id"
+  },
+  {
+   "field": "nuv_limit",
+   "term": "O"
+  },
+  {
+   "field": "nuv_ratio",
+   "term": "J"
+  },
+  {
+   "field": "nuv_ratio_hi",
+   "term": "J"
+  },
+  {
+   "field": "nuv_ratio_lo",
+   "term": "J"
+  },
+  {
+   "field": "nuv_status",
+   "term": "O"
+  },
+  {
+   "field": "power_ratio",
+   "term": "E"
+  },
+  {
+   "field": "power_ratio_fixed",
+   "term": "E"
+  },
+  {
+   "field": "power_u",
+   "term": "E"
+  },
+  {
+   "field": "prot_d",
+   "term": "a"
+  },
+  {
+   "field": "r_earth",
+   "term": "x"
+  },
+  {
+   "field": "radius_kind",
+   "term": "O"
+  },
+  {
+   "field": "s_earth",
+   "term": "E"
+  },
+  {
+   "field": "sat_ratio_cross",
+   "term": "E"
+  },
+  {
+   "field": "sat_ratio_total",
+   "term": "E"
+  },
+  {
+   "field": "shore_metric",
+   "term": "lambda"
+  },
+  {
+   "field": "teff",
+   "term": "E"
+  },
+  {
+   "field": "tess_days",
+   "term": "O"
+  },
+  {
+   "field": "transit",
+   "term": "O"
+  }
+ ],
+ "counts": {
+  "constants": 32,
+  "by_term": {
+   "J": 4,
+   "lambda": 2,
+   "a": 7,
+   "x": 4,
+   "E": 6,
+   "O": 9
+  },
+  "by_provenance": {
+   "literature": 20,
+   "derived": 1,
+   "assumed": 9,
+   "definition": 1,
+   "derived;": 1
+  },
+  "planet_fields": 44,
+  "planet_fields_by_term": {
+   "a": 2,
+   "lambda": 3,
+   "O": 14,
+   "J": 9,
+   "E": 11,
+   "x": 3,
+   "id": 2
+  },
+  "planets": 31
+ }
+}

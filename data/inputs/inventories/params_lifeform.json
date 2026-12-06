@@ -1,0 +1,2024 @@
+{
+  "repo": {
+    "name": "lifeform-wannabies (Project LIFE)",
+    "path": "lifeform-wannabies:",
+    "inventory_date": "2026-12-06",
+    "scope": "All 13 directories under simulations/ (plus the Go gel-network model that lives inside simulations/microgel-chamber/native/network), the simulation register simulations/questions.json, STATUS.md, RESULTS.md, SIBLING-MODELS.md, the three overlooked-observation cards, decision D-0003, RESEARCH_PROGRAM.md and the heredity-related sections of life.md.",
+    "conventions": {
+      "term_codes": "x = composition/organization state (incl. trait values that are read-outs of x); a = age / generation / time-since-event coordinate; E = external conditions; lambda = loss of material or of old material (erosion, dissolution, washout, exchange-out, bond rupture); J = supply from outside (bath uptake, nucleation from dissolved pool, arrival, secretion, innovation not derived from donor); beta = new/continuing material whose state depends on existing material (templating feedback, division/partition, passive carry-over of donor state); O = observation layer; other = explained per entry.",
+      "provenance_codes": "measured = taken from a named measured dataset; fitted = estimated from data by the repo; literature = a nominal or physical value taken from a publication or handbook; assumed = chosen by the author (illustrative, design input, hypothesis, or tuned to an internal design target, not to data); derived = an input port computed by an upstream model in the same scenario (listed for completeness, excluded from the distinct-parameter counts).",
+      "values": "Values are those of the committed example scenario (example.json / arrival-example.json) or the code default; ranges explored in sweeps are given in the note. null means the repo states no value."
+    },
+    "summary_status": "simulations/COVERAGE.md: only well-carryover is checked on data (simulations/well-carryover/fr2.csv); every other model 'has only been run on assumed or illustrative parameters'. The lineage step has no model."
+  },
+  "models": [
+    {
+      "model": "path-transit",
+      "question": "How long a particle moving at constant speed along a fully visible straight path stays in view (feeds frame-capture).",
+      "equation": "duration = L / v",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "path_length",
+          "meaning": "visible projected path length of an arriving particle",
+          "unit": "um",
+          "value": 1800,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/arrival-example.json",
+          "note": "Kinematics of an arriving object; enters only the detectability of arrival (route of J), so mapped to O."
+        },
+        {
+          "name": "speed",
+          "meaning": "constant projected settling speed",
+          "unit": "um/s",
+          "value": 1,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/arrival-example.json",
+          "note": "Property of arriving (J-route) particles, used only to set visibility time."
+        }
+      ]
+    },
+    {
+      "model": "frame-capture",
+      "question": "Probability a periodic camera records >=1 or >=2 frames of an incoming path.",
+      "equation": "P(>=k frames) = clamp(T/Delta - (k-1), 0, 1)",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "duration",
+          "meaning": "visible transit time T",
+          "unit": "s",
+          "value": 1800,
+          "provenance": "derived",
+          "term": "O",
+          "source_file": "simulations/arrival-example.json",
+          "note": "Connected port from path-transit.duration."
+        },
+        {
+          "name": "interval",
+          "meaning": "camera frame interval Delta",
+          "unit": "s",
+          "value": 1200,
+          "provenance": "literature",
+          "term": "O",
+          "source_file": "simulations/arrival-example.json",
+          "note": "GelCam nominal 20-minute cadence, https://doi.org/10.1002/lom3.10724 (basis 'nominal'); README notes 600 s would give 100% two-frame capture. No real timestamps used."
+        }
+      ]
+    },
+    {
+      "model": "tracking-recovery",
+      "question": "Fraction of independently known events followed under the correct identity (recovered = q v c; mistaken = q v (1-c); unscorable = 1 - q v).",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "opportunity",
+          "meaning": "probability of two frame opportunities q",
+          "unit": "1",
+          "value": 0.5,
+          "provenance": "derived",
+          "term": "O",
+          "source_file": "simulations/tracking-recovery/example.json",
+          "note": "Connected port from frame-capture.two_frames."
+        },
+        {
+          "name": "visible",
+          "meaning": "conditional visibility probability v given frame opportunities",
+          "unit": "1",
+          "value": 0.8,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/tracking-recovery/example.json"
+        },
+        {
+          "name": "correct",
+          "meaning": "conditional probability of correct identity c given visible positions (tracking censoring / identity swaps)",
+          "unit": "1",
+          "value": 0.9,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/tracking-recovery/example.json",
+          "note": "No reader calls have been scored on the inventoried Song et al. film (questions.json models.tracking-recovery.note)."
+        }
+      ]
+    },
+    {
+      "model": "effective-exposure",
+      "question": "Poisson power of a search: E = V T e q; P(>=1) = 1 - exp(-lambda E); one-sided 95% limit -ln(0.05)/E on zero events.",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "volume",
+          "meaning": "distinct observed volume V",
+          "unit": "L",
+          "value": 2,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/effective-exposure/example.json"
+        },
+        {
+          "name": "duration",
+          "meaning": "observation duration T",
+          "unit": "h",
+          "value": 12,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/effective-exposure/example.json"
+        },
+        {
+          "name": "eligible",
+          "meaning": "conditional eligibility probability e (losses preceding the camera stage)",
+          "unit": "1",
+          "value": 0.75,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/effective-exposure/example.json",
+          "note": "README: 'The eligibility term describes losses preceding the camera stage'; can absorb survival (lambda) before detection."
+        },
+        {
+          "name": "recovery",
+          "meaning": "track recovery probability q",
+          "unit": "1",
+          "value": 0.36,
+          "provenance": "derived",
+          "term": "O",
+          "source_file": "simulations/effective-exposure/example.json",
+          "note": "Connected port from tracking-recovery.recovered (0.5 x 0.8 x 0.9)."
+        },
+        {
+          "name": "rate",
+          "meaning": "candidate event-class arrival/origination rate per litre-hour",
+          "unit": "1/(L*h)",
+          "value": 0.5,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/effective-exposure/example.json",
+          "note": "Rate of appearance of new qualifying objects per volume-time; for an origin event this is the birth flux into n(x,0,t) from outside."
+        }
+      ]
+    },
+    {
+      "model": "source-attribution",
+      "question": "Posterior weights of three mutually exclusive source routes (local assembly, inflow of a ready-made particle, direct secretion) for one first appearance.",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "local_prior",
+          "meaning": "prior probability of local assembly",
+          "unit": "1",
+          "value": 0.3,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/source-attribution/example.json",
+          "note": "Share of J attributed to in-place assembly from dissolved material."
+        },
+        {
+          "name": "inflow_prior",
+          "meaning": "prior probability of arrival of an already assembled particle",
+          "unit": "1",
+          "value": 0.4,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/source-attribution/example.json",
+          "note": "Immigration of objects that already have age a > 0. Secretion prior is the remainder, 1 - 0.3 - 0.4 = 0.3 (not a separate input)."
+        },
+        {
+          "name": "local_match",
+          "meaning": "likelihood of the observed signature under local assembly",
+          "unit": "1",
+          "value": 0.7,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/source-attribution/example.json"
+        },
+        {
+          "name": "inflow_match",
+          "meaning": "likelihood of the observed signature under inflow",
+          "unit": "1",
+          "value": 0.2,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/source-attribution/example.json"
+        },
+        {
+          "name": "secretion_match",
+          "meaning": "likelihood of the observed signature under direct secretion by a cell",
+          "unit": "1",
+          "value": 0.3,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/source-attribution/example.json"
+        }
+      ]
+    },
+    {
+      "model": "onset-history",
+      "question": "After a negative then a positive read, weights of recent local transition L(1-p), earlier local competence missed by the negative read Lp(1-s), and nonlocal source 1-L.",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "local",
+          "meaning": "local-assembly support L from source-attribution (excluding the negative read)",
+          "unit": "1",
+          "value": 0.5526,
+          "provenance": "derived",
+          "term": "J",
+          "source_file": "simulations/onset-history/example.json",
+          "note": "Connected port from source-attribution.local (RESULTS.md: 55.26%)."
+        },
+        {
+          "name": "prior_existing",
+          "meaning": "prior probability p that local competence already existed before the negative read (activation or threshold crossing)",
+          "unit": "1",
+          "value": 0.4,
+          "provenance": "assumed",
+          "term": "a",
+          "source_file": "simulations/onset-history/example.json",
+          "note": "Prior on the age of the hereditary competence exceeding the negative-to-positive interval, i.e. on when beta became non-zero."
+        },
+        {
+          "name": "sensitivity",
+          "meaning": "pre-event detection probability s for previously competent local objects",
+          "unit": "1",
+          "value": 0.75,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/onset-history/example.json"
+        },
+        {
+          "name": "interval",
+          "meaning": "width of the negative-to-positive interval",
+          "unit": "s",
+          "value": 1200,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/onset-history/example.json",
+          "note": "Sampling cadence; brackets an onset only under the recent-local route."
+        }
+      ]
+    },
+    {
+      "model": "preservation-null",
+      "question": "False-positive (mineral) and true-positive (biological) rates for paired parallel sections through spherical reference inclusions.",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "spacing",
+          "meaning": "distance d between parallel sections",
+          "unit": "um",
+          "value": 1,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json"
+        },
+        {
+          "name": "mineral_radius",
+          "meaning": "radius of reference mineral inclusion",
+          "unit": "um",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json",
+          "note": "Object geometry entering only the second-intercept probability."
+        },
+        {
+          "name": "bio_radius",
+          "meaning": "radius of reference biological structure",
+          "unit": "um",
+          "value": 2,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json"
+        },
+        {
+          "name": "registered",
+          "meaning": "probability both sections are registered",
+          "unit": "1",
+          "value": 0.8,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json"
+        },
+        {
+          "name": "mineral_call",
+          "meaning": "paired positive call probability given mineral",
+          "unit": "1",
+          "value": 0.1,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json"
+        },
+        {
+          "name": "bio_call",
+          "meaning": "paired positive call probability given biological",
+          "unit": "1",
+          "value": 0.9,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/preservation-null/example.json"
+        }
+      ]
+    },
+    {
+      "model": "residual-core",
+      "question": "Does the post-exchange force exceed what a bounded residue of old active material (saturating envelope F(r) = F0 r(1+k)/(r+k)) plus background could supply?",
+      "stage": "maintenance",
+      "parameters": [
+        {
+          "name": "remaining",
+          "meaning": "upper bound r on the fraction of old active material remaining after exchange",
+          "unit": "1",
+          "value": 0.2,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/residual-core/example.json",
+          "note": "Survival of old material through turnover, i.e. exp(-integral of lambda) for the old cohort."
+        },
+        {
+          "name": "shape",
+          "meaning": "saturation constant k of the old-core force envelope; small k lets a small residue supply much of the force",
+          "unit": "1",
+          "value": 0.25,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/residual-core/example.json",
+          "note": "other = trait map from material state to measured function (adhesion); not a rate term."
+        },
+        {
+          "name": "initial",
+          "meaning": "upper bound F0 on force from the full old core",
+          "unit": "nN",
+          "value": 9,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/residual-core/example.json",
+          "note": "Trait value of the pre-exchange state."
+        },
+        {
+          "name": "background",
+          "meaning": "upper bound on environmentally supplied (ambient) force",
+          "unit": "nN",
+          "value": 1,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/residual-core/example.json"
+        },
+        {
+          "name": "post_lower",
+          "meaning": "lower bound on measured post-exchange force",
+          "unit": "nN",
+          "value": 8,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/residual-core/example.json",
+          "note": "Trait read-out after exchange; would be a measurement lower bound (O) if measured. STATUS.md: no natural gel has force, exchange and identity on one particle."
+        }
+      ]
+    },
+    {
+      "model": "site-memory",
+      "question": "Does a force difference follow the transferred residue or the receiving site? Crossed 2x2 residue-by-site design; residue contrast, site contrast, interaction, site upper bound max(|AA-AB|,|BA-BB|)+2 eps.",
+      "stage": "heredity",
+      "parameters": [
+        {
+          "name": "aa",
+          "meaning": "adhesion, residue A on site A (cell mean)",
+          "unit": "nN",
+          "value": 6,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/site-memory/example.json",
+          "note": "Trait read-out. The residue contrast built from the four cells bounds memory carried with material (beta/carry-over); the site contrast bounds E."
+        },
+        {
+          "name": "ab",
+          "meaning": "adhesion, residue A on site B",
+          "unit": "nN",
+          "value": 5,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/site-memory/example.json"
+        },
+        {
+          "name": "ba",
+          "meaning": "adhesion, residue B on site A",
+          "unit": "nN",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/site-memory/example.json"
+        },
+        {
+          "name": "bb",
+          "meaning": "adhesion, residue B on site B",
+          "unit": "nN",
+          "value": 3.5,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/site-memory/example.json"
+        },
+        {
+          "name": "error",
+          "meaning": "per-cell force error upper bound eps",
+          "unit": "nN",
+          "value": 0.25,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/site-memory/example.json",
+          "note": "questions.json: 'The historical crust images do not supply the four force cell means the model needs.'"
+        }
+      ]
+    },
+    {
+      "model": "descendant-trait",
+      "question": "Does a parent-oriented family force contrast persist in two separate descendant steps beyond the passive envelope? Margins D1 - C - S and D2 - fC - S; joint margin = min.",
+      "stage": "heredity",
+      "parameters": [
+        {
+          "name": "core",
+          "meaning": "C, upper bound on residual-core force contribution of either family in generation 1",
+          "unit": "nN",
+          "value": 5.0,
+          "provenance": "derived",
+          "term": "beta",
+          "source_file": "simulations/descendant-trait/example.json",
+          "note": "Connected port from residual-core.core_upper (9 x 0.2/0.45 x 1.25 = 5.0). Passive carry-over part of beta."
+        },
+        {
+          "name": "site",
+          "meaning": "S, upper bound on between-site force difference",
+          "unit": "nN",
+          "value": 1.5,
+          "provenance": "derived",
+          "term": "E",
+          "source_file": "simulations/descendant-trait/example.json",
+          "note": "Connected port from site-memory.site_upper."
+        },
+        {
+          "name": "contraction",
+          "meaning": "f, upper bound on retention of the old core's force contribution into the second generation",
+          "unit": "1",
+          "value": 0.5,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/descendant-trait/example.json",
+          "note": "Passive carry-over through a division step; README: 'Mass dilution need not dilute force in proportion' and 'A calibrated force contraction requires its own control.'"
+        },
+        {
+          "name": "daughter",
+          "meaning": "D1, lower bound on signed parent-oriented family force contrast in the daughter step",
+          "unit": "nN",
+          "value": 9,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/descendant-trait/example.json",
+          "note": "Observable whose excess over the passive envelope would constrain active (non-carry-over) beta."
+        },
+        {
+          "name": "granddaughter",
+          "meaning": "D2, lower bound on the same contrast in the granddaughter step",
+          "unit": "nN",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/descendant-trait/example.json",
+          "note": "RESULTS.md: joint margin 0 nN against a >= 1 nN threshold (not met)."
+        }
+      ]
+    },
+    {
+      "model": "well-carryover",
+      "question": "Passive-transfer null on the fixed FR2 donor-to-recipient maps: does the earlier donor add held-out prediction after the recipient's pre-feed (PM) reading is included? Null: latent_g = retention * latent_parent + N(0, innovation_sd); PM_g = retention * latent_parent + N(0, error_sd); endpoint_g = latent_g + N(0, error_sd); founders latent ~ N(0, founder_sd).",
+      "stage": "heredity",
+      "checked_on": "simulations/well-carryover/fr2.csv",
+      "parameters": [
+        {
+          "name": "retention",
+          "meaning": "passive signal retention: fraction of the donor's latent optical deviation carried into each recipient",
+          "unit": "1",
+          "value": 0.5,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "This is the carry-over-that-preserves-history kernel. Sensitivity grid 0.25/0.5/0.75 (sensitivity.tsv). Calibration attempt from fr2.csv (cards/OC-0003.md, analyses/fr2_calibration.json): drift 1.0 truncated from 1.20 [0.63, 1.0]; selection 0.0 truncated (donor latent variance negative) -> not identifiable."
+        },
+        {
+          "name": "founder_sd",
+          "meaning": "SD of founder (G0) latent optical deviation",
+          "unit": "A400",
+          "value": 0.07,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Initial spread of state n(x, ., 0). Calibration attempt: 0 from a negative variance in every bootstrap resample, both arms -> not identifiable."
+        },
+        {
+          "name": "innovation_sd",
+          "meaning": "SD of fresh independent post-transfer innovation of the recipient's final state",
+          "unit": "A400",
+          "value": 0.04,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Variation contributed after transfer independent of the donor (feeding / new formation). Calibration attempt (not trusted): drift 0.056 [0.039, 0.089], selection 0.107 [0.089, 0.119]."
+        },
+        {
+          "name": "error_sd",
+          "meaning": "optical measurement-error SD of pre-feed and endpoint readings",
+          "unit": "A400",
+          "value": 0.02,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Sensitivity grid 0.01/0.02/0.04. Calibration attempt: drift 0.099 [0.084, 0.112], selection 0.082 [0.072, 0.091], 4-5x the assumed value, but contradicted by G0 endpoint variance (0.0007 / 0.0005)."
+        },
+        {
+          "name": "arm",
+          "meaning": "FR2 arm selector (0 drift, 1 selection)",
+          "unit": "index",
+          "value": 1,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Selection regime (48 of 96 donors by turbidity vs random) is an external condition; the model conditions on the recorded maps and 'does not simulate how donors were selected'."
+        },
+        {
+          "name": "first",
+          "meaning": "first generation of the three-generation window (G5-G7 here)",
+          "unit": "index",
+          "value": 5,
+          "provenance": "assumed",
+          "term": "a",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Generation coordinate; benchmark covers windows G0-G2 .. G8-G10."
+        },
+        {
+          "name": "replicates",
+          "meaning": "number of complete simulated null histories",
+          "unit": "count",
+          "value": 100,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Monte Carlo setting; OC-0003 reran with 2000 (seed 20261203)."
+        },
+        {
+          "name": "seed",
+          "meaning": "PCG64 seed",
+          "unit": "index",
+          "value": 20261202,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/well-carryover/example.json",
+          "note": "Numerical setting."
+        },
+        {
+          "name": "parents (transfer map)",
+          "meaning": "recorded donor-to-recipient genealogy: each donor of a generation founds two recipients; 48 donors x 2 = 96 wells per generation, G1-G10, both arms",
+          "unit": "well IDs",
+          "value": "fixed maps in fr2.csv (2112 rows)",
+          "provenance": "measured",
+          "term": "beta",
+          "source_file": "simulations/well-carryover/fr2.csv",
+          "note": "Measured support of the transmission kernel (which x' feeds which recipient). From Sokolskyi and Baum FR2 log, Dryad 10.5061/dryad.fbg79cp99 v422652, workbook SHA-256 fddf328c...666b (prepare.py)."
+        },
+        {
+          "name": "PM covariate (mean final-recipient pre-feed A400)",
+          "meaning": "reading taken just after transfer, before feeding; optical stand-in for transferred material, added to both regression models",
+          "unit": "A400",
+          "value": "per-well readings G1-G9 in fr2.csv",
+          "provenance": "measured",
+          "term": "beta",
+          "source_file": "simulations/well-carryover/model.py",
+          "note": "Observed proxy (through O) of the carried-over material; OC-0003: 'The pre-feed reading is an optical stand-in for transferred material.' G10 has none, so G8-G10 windows are excluded."
+        },
+        {
+          "name": "plate position covariates (row, column)",
+          "meaning": "row and column of the intermediate well in both regression models",
+          "unit": "index",
+          "value": "rows 1-8, columns 1-12",
+          "provenance": "measured",
+          "term": "E",
+          "source_file": "simulations/well-carryover/model.py",
+          "note": "Spatial plate effects; whole-earlier-family holdout via analyses/family_prediction.py."
+        }
+      ]
+    },
+    {
+      "model": "microgel-chamber (scalar chamber, model.py + observation.py)",
+      "question": "Can material joining a gel acquire the packing of the mesh it joins, so that fragments resemble their founder beyond passive replacement? Incoming packing = (1-f) b + f q^n/(q^n + (1-q)^n), b = 0.30 + 0.30 ions; passive twin uses f = 0 on identical mass histories.",
+      "stage": "heredity",
+      "checked_on": "none (only the size reference chen-size.tsv is measured)",
+      "parameters": [
+        {
+          "name": "ions",
+          "meaning": "relative bridging-ion availability (Ca/Mg/Fe proxy, no molar conversion)",
+          "unit": "1",
+          "value": 0.75,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "Drives nucleation, uptake, erosion and bath packing."
+        },
+        {
+          "name": "shear",
+          "meaning": "relative mechanical forcing (sets breakup probability and advection)",
+          "unit": "1",
+          "value": 0.65,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "'informed qualitatively by marine aggregate breakup' (Song et al.)."
+        },
+        {
+          "name": "exchange",
+          "meaning": "relative polymer exchange: replaced = retained x 0.10 x exchange per step, equal-mass swap with unlabelled bath",
+          "unit": "1",
+          "value": 0.65,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "Removes old material and tracer (lambda on the old cohort); the same flux is matched by J of fresh polymer."
+        },
+        {
+          "name": "feedback",
+          "meaning": "mesh feedback strength f: weight of existing packing on the packing of incoming material (hypothesis under test)",
+          "unit": "1",
+          "value": 0.85,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "Templating term. Sweep 0 vs 0.85 (sweep.tsv); accuracy audit 0.35/0.65/0.85. README: 'No source study measures this response for a natural microgel.'"
+        },
+        {
+          "name": "cooperativity",
+          "meaning": "recruitment exponent n of the response q^n/(q^n+(1-q)^n)",
+          "unit": "1",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Allowed 1, 2, 4, 8. ACCURACY.md: n = 1 gave 0/24 target hits, n = 2, 4, 8 each 8/24 (common-bath founders, f = 0.85). Slope at q = 0.5 is f x n in the symmetric case."
+        },
+        {
+          "name": "founders",
+          "meaning": "founder preparation: 0 = imposed A 0.80, B 0.20; 1 = each founder's packing drawn from 8 sites at bath probability",
+          "unit": "index",
+          "value": 0,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "Initial state of the two families."
+        },
+        {
+          "name": "profile",
+          "meaning": "forcing profile: constant, ion withdrawal, shear pulse, fixed patches, reversed patches",
+          "unit": "index",
+          "value": 0,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/example.json"
+        },
+        {
+          "name": "seed",
+          "meaning": "chamber random seed",
+          "unit": "index",
+          "value": 7,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/example.json",
+          "note": "Sweep seeds 1-12; accuracy audit seeds 1-32."
+        },
+        {
+          "name": "STEPS",
+          "meaning": "run length",
+          "unit": "steps (dimensionless)",
+          "value": 160,
+          "provenance": "assumed",
+          "term": "a",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Simulated steps are not natural-time units."
+        },
+        {
+          "name": "TOTAL",
+          "meaning": "closed polymer budget (gels + pool)",
+          "unit": "model mass units",
+          "value": 100,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Total supply; ACCURACY.md lists the closed budget as a simplification to test."
+        },
+        {
+          "name": "bath packing map b(ions)",
+          "meaning": "packing favoured by the bath for passively recruited material, b = 0.30 + 0.30 x ions (0.525 at default)",
+          "unit": "1",
+          "value": "intercept 0.30, slope 0.30",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Composition (x) of incoming supply as a function of E."
+        },
+        {
+          "name": "nucleation probability",
+          "meaning": "per-step probability that a family slot nucleates, 0.22 x ions (requires free >= 8)",
+          "unit": "1/step",
+          "value": "0.22 x ions",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Birth of new objects from dissolved supply."
+        },
+        {
+          "name": "nucleus mass",
+          "meaning": "mass of a new nucleus (also 8 packing sites)",
+          "unit": "model mass units",
+          "value": 8,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/model.py"
+        },
+        {
+          "name": "uptake law",
+          "meaning": "per-particle gain from common pool, min((0.3 + 0.9 ions) ions free/TOTAL, free/N)",
+          "unit": "mass/step",
+          "value": "coefficients 0.3, 0.9",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Growth by uptake of dissolved polymer: the gel-network result identifies this as one of two assumptions the 12/12 result rests on."
+        },
+        {
+          "name": "erosion law",
+          "meaning": "loss = mass x (0.003 + 0.14 (1 - ions)^3) per step",
+          "unit": "mass/step",
+          "value": "coefficients 0.003, 0.14, exponent 3",
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "E-dependent loss rate; eroded tracer washes out."
+        },
+        {
+          "name": "maximum exchange fraction",
+          "meaning": "fraction of retained mass replaced per step at exchange = 1",
+          "unit": "1/step",
+          "value": 0.1,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/model.py"
+        },
+        {
+          "name": "dissolution threshold",
+          "meaning": "particle with mass < 0.7 dissolves (track terminates)",
+          "unit": "model mass units",
+          "value": 0.7,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/model.py"
+        },
+        {
+          "name": "split rule",
+          "meaning": "split if mass >= 6 and age >= 8 steps, with probability 0.10 x shear x min(2, mass/9)",
+          "unit": "1/step",
+          "value": "mass >= 6; age >= 8; 0.10 x shear x min(2, mass/9)",
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Division creates two objects at a = 0 from one parent (birth by fragmentation, age-dependent with a minimum age of 8 steps)."
+        },
+        {
+          "name": "split fraction",
+          "meaning": "mass, tracer and core divided between children as fraction ~ U(0.40, 0.60) and 1 - fraction",
+          "unit": "1",
+          "value": "U(0.40, 0.60)",
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Partition kernel, proportional to mass. iterations/gel-network/result.md: founder material was partitioned about 8x more unevenly than chance (ratio 7.81-8.78) in the network model, contradicting this assumption."
+        },
+        {
+          "name": "packing inheritance at split",
+          "meaning": "each child inherits the parent's current packing exactly",
+          "unit": "1",
+          "value": "exact copy (fidelity 1)",
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/README.md",
+          "note": "ACCURACY.md priority 4 lists 'the current exact-copy assumption at a split' as untested."
+        },
+        {
+          "name": "protected core fraction",
+          "meaning": "share of founder mass assigned to a slowly turning-over protected pool (core_mass 0.4 of 8)",
+          "unit": "1",
+          "value": 0.05,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Alternative passive world used in the accuracy audit."
+        },
+        {
+          "name": "protected core turnover factor",
+          "meaning": "fractional loss of the protected pool per step relative to ordinary polymer removal (0.04 = 1/25)",
+          "unit": "1",
+          "value": 0.04,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Slow lambda for old material = passive memory."
+        },
+        {
+          "name": "patch amplitude",
+          "meaning": "spatial modulation of preferred packing, +/-0.25 sin(2 pi x); sign reversed at step 80 in profile 4",
+          "unit": "1",
+          "value": 0.25,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/model.py"
+        },
+        {
+          "name": "forcing window",
+          "meaning": "steps 45-84 set ions to 0 (profile 1) or shear to 1 (profile 2)",
+          "unit": "steps",
+          "value": "45-84",
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/model.py"
+        },
+        {
+          "name": "motion",
+          "meaning": "periodic 2D shear advection 0.010 x shear x sin(2 pi y) plus uniform jitter +/-0.006 (x), +/-0.008 (y); split offset 0.025",
+          "unit": "field fraction/step",
+          "value": "0.010; 0.006; 0.008; 0.025",
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/model.py",
+          "note": "Spatial transport; matters only through the patch profiles. 'Packing does not affect mechanics in this comparison.'"
+        },
+        {
+          "name": "temperature (observer)",
+          "meaning": "temperature used to look up reference gel size",
+          "unit": "degC",
+          "value": 30.0,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py",
+          "note": "Allowed 22-40; tested 22, 30, 40. 'They do not change chemical kinetics in the chamber.'"
+        },
+        {
+          "name": "ph (observer)",
+          "meaning": "pH used to look up reference gel size",
+          "unit": "pH",
+          "value": 8.0,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py",
+          "note": "Allowed 7.3-8.0; tested 8.0, 7.7, 7.3."
+        },
+        {
+          "name": "reference size table",
+          "meaning": "equilibrium mean gel size vs temperature and pH, bilinear interpolation; a particle of 8 mass units takes the reference diameter",
+          "unit": "um",
+          "value": "32 means, 0.8-6.8 um",
+          "provenance": "measured",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/chen-size.tsv",
+          "note": "Digitised from Chen et al., PLoS ONE 10.1371/journal.pone.0118300, Fig. 2 (read to 0.1 um). Sets image scale only."
+        },
+        {
+          "name": "diameter scaling",
+          "meaning": "diameter proportional to mass^(1/3) (equal-density sphere)",
+          "unit": "1",
+          "value": "exponent 1/3",
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py"
+        },
+        {
+          "name": "diameter_floor",
+          "meaning": "smallest resolvable diameter (detection limit)",
+          "unit": "um",
+          "value": 1.0,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py",
+          "note": "Allowed 0.1-10."
+        },
+        {
+          "name": "cadence",
+          "meaning": "camera exposure every N steps",
+          "unit": "steps",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py",
+          "note": "Allowed 1-40; tested 1, 4, 10 (3/22, 1/22, 2/22 splits bracketed for seed 2 at 30 degC pH 7.7)."
+        },
+        {
+          "name": "core_weight",
+          "meaning": "signal per unit mass of the protected old core relative to other material in the whole-particle read-out",
+          "unit": "1",
+          "value": 100.0,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/observation.py",
+          "note": "other = trait/read-out map; tested 1, 10, 100. ACCURACY.md: 'These factors stress-test an unknown response. They are not measured limits on adhesion.'"
+        },
+        {
+          "name": "FIELD_UM",
+          "meaning": "camera field of view; disks must fit inside and not overlap",
+          "unit": "um",
+          "value": "80 x 50",
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/observation.py"
+        }
+      ]
+    },
+    {
+      "model": "microgel-chamber / gel network (Go Brownian-dynamics model)",
+      "question": "When a gel is a bonded network of polymer blobs, does structure-dependent recruitment carry founder packing to later gels? (Result: 0 of 28 seeds reached the 0.20 target under feedback; passive 1 of 22.)",
+      "stage": "heredity",
+      "checked_on": "physics tests only (Stokes-Einstein diffusion, thermal bond spread, shear advection, Bell lifetimes, time-step halving); no data",
+      "parameters": [
+        {
+          "name": "Width, Height",
+          "meaning": "2D field, periodic in x, reflecting in y",
+          "unit": "um",
+          "value": "80 x 50",
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Simulation domain."
+        },
+        {
+          "name": "Blobs",
+          "meaning": "total polymer blobs, founders included",
+          "unit": "count",
+          "value": 1200,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Closed supply. Tuned on mechanics (iterations/plan-gel-network.md), not to data."
+        },
+        {
+          "name": "FounderBlobs",
+          "meaning": "blobs in each founder gel",
+          "unit": "count",
+          "value": 60,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Tuned on mechanics."
+        },
+        {
+          "name": "RadiusTight",
+          "meaning": "radius of a tight blob",
+          "unit": "um",
+          "value": 0.2,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Unchanged by tuning."
+        },
+        {
+          "name": "RadiusLoose",
+          "meaning": "radius of a loose or unbound blob",
+          "unit": "um",
+          "value": 0.3,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Unchanged by tuning."
+        },
+        {
+          "name": "Valence",
+          "meaning": "maximum bonds per blob",
+          "unit": "count",
+          "value": 5,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Network mechanics; 4 broke gels too easily."
+        },
+        {
+          "name": "Temperature",
+          "meaning": "water temperature (sets kT, Brownian motion)",
+          "unit": "K",
+          "value": 298.15,
+          "provenance": "literature",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "README: 'Water temperature and viscosity are measured values'."
+        },
+        {
+          "name": "Viscosity",
+          "meaning": "water viscosity (Stokes drag)",
+          "unit": "pN*s/um^2",
+          "value": 0.00089,
+          "provenance": "literature",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/native/network/world.go"
+        },
+        {
+          "name": "Ions",
+          "meaning": "relative bridging-ion availability",
+          "unit": "1",
+          "value": 0.75,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/native/network/world.go"
+        },
+        {
+          "name": "ShearRate",
+          "meaning": "du_x/dy",
+          "unit": "1/s",
+          "value": 3.7,
+          "provenance": "assumed",
+          "term": "E",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Tuned to keep median gel size 30-150 blobs."
+        },
+        {
+          "name": "BondStiffness",
+          "meaning": "harmonic bond stiffness",
+          "unit": "pN/um",
+          "value": 0.15,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Mechanics; tuned."
+        },
+        {
+          "name": "RepulsionStiffness",
+          "meaning": "harmonic repulsion on overlap",
+          "unit": "pN/um",
+          "value": 0.15,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Mechanics; tuned."
+        },
+        {
+          "name": "CaptureGap",
+          "meaning": "surface gap within which a bond can form",
+          "unit": "um",
+          "value": 0.092,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Recruitment/uptake range; tuned."
+        },
+        {
+          "name": "OnRate",
+          "meaning": "bond formation rate per eligible pair at Ions = 1",
+          "unit": "1/s",
+          "value": 8.6,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Uptake (and merger) rate; tuned."
+        },
+        {
+          "name": "OffRate",
+          "meaning": "bond rupture rate at zero tension, Ions = 1",
+          "unit": "1/s",
+          "value": 0.013,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Release/erosion; tuned. OffRate >= 1/s melted the founders."
+        },
+        {
+          "name": "OffRateNoIons",
+          "meaning": "extra rupture rate at Ions = 0, scaled by (1 - Ions)^3",
+          "unit": "1/s",
+          "value": 5,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Unchanged by tuning."
+        },
+        {
+          "name": "RuptureForce",
+          "meaning": "Bell force scale: rate x exp(tension/RuptureForce)",
+          "unit": "pN",
+          "value": 0.12,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Tension-driven rupture also produces fragmentation (splits, which feed beta in number terms); tuned."
+        },
+        {
+          "name": "TightStrength",
+          "meaning": "multiplier on RuptureForce for tight-tight bonds (state-dependent persistence)",
+          "unit": "1",
+          "value": 1,
+          "provenance": "assumed",
+          "term": "lambda",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "x-dependence of lambda; sensitivity case 2 gave 0 of 19 seeds under feedback."
+        },
+        {
+          "name": "Feedback",
+          "meaning": "weight of local tight fraction on the tight probability of a recruited blob",
+          "unit": "1",
+          "value": 0.85,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Condition of the comparison (0 vs 0.85), not tuned."
+        },
+        {
+          "name": "Cooperativity",
+          "meaning": "exponent n of the response H(q)",
+          "unit": "1",
+          "value": 4,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/native/network/world.go"
+        },
+        {
+          "name": "SenseRange",
+          "meaning": "centre distance within which bonded blobs are sensed by a recruit",
+          "unit": "um",
+          "value": 1.2,
+          "provenance": "assumed",
+          "term": "beta",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Spatial range of templating."
+        },
+        {
+          "name": "BathPreference(ions)",
+          "meaning": "tight probability of passively recruited blobs, 0.30 + 0.30 ions",
+          "unit": "1",
+          "value": "intercept 0.30, slope 0.30",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/microgel-chamber/native/network/types.go",
+          "note": "Same expression as the scalar chamber."
+        },
+        {
+          "name": "Founders",
+          "meaning": "0: A 80% tight, B 20% tight; 1: both drawn from bath preference",
+          "unit": "index",
+          "value": 0,
+          "provenance": "assumed",
+          "term": "x",
+          "source_file": "simulations/microgel-chamber/native/network/types.go"
+        },
+        {
+          "name": "minimum gel size",
+          "meaning": "a gel is a connected group of at least eight blobs",
+          "unit": "blobs",
+          "value": 8,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/microgel-chamber/README.md",
+          "note": "Definition of the observed object."
+        },
+        {
+          "name": "Seed",
+          "meaning": "PCG seed",
+          "unit": "index",
+          "value": 7,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Comparison used seeds 1-32 (now 'seen'; TODO.md forbids reruns as new results)."
+        },
+        {
+          "name": "Dt",
+          "meaning": "integration time step",
+          "unit": "s",
+          "value": 0.001,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/microgel-chamber/native/network/world.go",
+          "note": "Numerics; checked by halving tests."
+        }
+      ]
+    },
+    {
+      "model": "ice-grain (model.py, depth_response.py, blind_batches.py, calibrate_depth.py)",
+      "question": "Can the radial depth profile of acetaldehyde in an Enceladus plume grain identify how it was acquired (solute frozen from a droplet vs vapor coating, exposed or buried by overgrowth)?",
+      "stage": "formation",
+      "parameters": [
+        {
+          "name": "bins",
+          "meaning": "number of ideal radial measurement channels",
+          "unit": "1",
+          "value": 10,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/example.json",
+          "note": "Sweep 1, 4, 10, 50 (sweep.py). With one bin all histories give the same total."
+        },
+        {
+          "name": "burial",
+          "meaning": "overgrowth thickness divided by final radius, h/R",
+          "unit": "1",
+          "value": 0.1,
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/ice-grain/example.json",
+          "note": "Signature parameter of the vapor-deposition-then-overgrowth supply route (depth also acts as an age-of-acquisition proxy). Sweep 0.02, 0.10, 0.25; depth_response.py uses 0.02/0.10/0.25 R."
+        },
+        {
+          "name": "mixed",
+          "meaning": "uniformly redistributed fraction of the deposited coating",
+          "unit": "1",
+          "value": 0,
+          "provenance": "assumed",
+          "term": "other",
+          "source_file": "simulations/ice-grain/example.json",
+          "note": "other = intra-object redistribution (diffusion/segregation in x) that erases the record of the J route; no direct counterpart term. Sweep 0, 0.9."
+        },
+        {
+          "name": "width (w/R)",
+          "meaning": "thickness of the deposited layer",
+          "unit": "fraction of R",
+          "value": "0 or 0.02",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/ice-grain/depth_response.py",
+          "note": "between_grid.py searches 0-0.02; blind_batches.py fixes 0.02."
+        },
+        {
+          "name": "uniform / segregation fraction",
+          "meaning": "fraction of solute uniformly distributed (liquid route 1, 0.5, 0 when segregation allowed; coated routes 0, 0.9)",
+          "unit": "1",
+          "value": "1, 0.5, 0 (liquid); 0, 0.9 (surface/buried)",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/ice-grain/depth_response.py",
+          "note": "TODO.md: 'Segregation allows exact overlap with exposed coating.'"
+        },
+        {
+          "name": "blur (b/R)",
+          "meaning": "instrument depth-response blur (three-point kernel 0.25/0.5/0.25)",
+          "unit": "fraction of R",
+          "value": "0, 0.02, 0.05",
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/depth_response.py",
+          "note": "calibrate_depth.py fits blur 0.02-0.05 R on synthetic standards only (standard-calibration.json); no measured depth standard exists."
+        },
+        {
+          "name": "offset",
+          "meaning": "surface registration offset",
+          "unit": "fraction of R",
+          "value": "-0.01, 0, +0.01",
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/depth_response.py"
+        },
+        {
+          "name": "recovery",
+          "meaning": "relative recovery of the outer half of channels",
+          "unit": "1",
+          "value": "0.9, 1, 1.1",
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/depth_response.py"
+        },
+        {
+          "name": "blind-batch route limits",
+          "meaning": "uniform-fraction ranges per route: frozen 0.35-1.0, exposed 0-0.6, buried 0-0.9; buried depth 0.21-0.29 R; per-grain jitter +/-0.04 and +/-0.01 R",
+          "unit": "1",
+          "value": "see meaning",
+          "provenance": "assumed",
+          "term": "J",
+          "source_file": "simulations/ice-grain/blind_batches.py",
+          "note": "Synthetic batch design; 37/40 buried grains indeterminate (TODO.md)."
+        },
+        {
+          "name": "counts per grain",
+          "meaning": "multinomial counts drawn per synthetic grain profile",
+          "unit": "count",
+          "value": 10000,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/blind_batches.py"
+        },
+        {
+          "name": "compatibility tolerance",
+          "meaning": "max per-channel absolute difference for a profile to be compatible with a route library",
+          "unit": "1",
+          "value": 0.02,
+          "provenance": "assumed",
+          "term": "O",
+          "source_file": "simulations/ice-grain/blind_batches.py",
+          "note": "Example target assumes 0.05 absolute error per channel (RESULTS.md)."
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "name": "FR2 vesicle-well genealogy, PM-adjusted two-transfer comparison (Sokolskyi and Baum 2026, Langmuir; Dryad 10.5061/dryad.fbg79cp99 v422652)",
+      "numbers": {
+        "extract": "2112 rows: arms D (drift) and S (selection) x generations 0-10 x 96 wells; endpoint A400 for G0-G10, pre-feed (PM) A400 for G1-G9; each of 48 donors per generation founds two recipients",
+        "selection_G5_G7": "earlier-donor gain fell from 0.009918338 (RMSE 0.120440566 -> 0.110522228) to 0.000272638 A400 (adjusted RMSE 0.085002553 -> 0.084729915) after adding mean final-recipient pre-feed reading to both models; null p05/median/p95 = -0.001400245 / -0.000602935 / 0.001339221; above_p95 = -0.001066582",
+        "positive_adjusted_gains": "6 of 16 eligible windows (drift 2/8: G0-G2 +0.000846798, G5-G7 +0.001926852; selection 4/8: G2-G4 +0.001372218, G4-G6 +0.000098516, G5-G7 +0.000272638, G7-G9 +0.003281360)",
+        "above_null_p95_100_replicates": "3 of 16: drift G5-G7 +0.001389663, selection G2-G4 +0.000594401, selection G7-G9 +0.001779738",
+        "above_null_p95_2000_replicates": "same 3: drift G5-G7 +0.00100 (0.00082-0.00112), selection G2-G4 +0.00048 (0.00027-0.00059), selection G7-G9 +0.00231 (0.00212-0.00245)",
+        "excluded": "2 windows (G8-G10, both arms): no G10 pre-feed reading",
+        "sensitivity_selection_G5_G7": "retention {0.25, 0.5, 0.75} x error_sd {0.01, 0.02, 0.04}: above_p95 from -0.002393397 to -0.000125058, all 9 below the 95th percentile",
+        "original_unadjusted": "all 18 original model pairs reproduce v0.6.7"
+      },
+      "constrains_term": "beta (carry-over vs history beyond carried material), with O (optical error) confounded",
+      "source_file": "simulations/well-carryover/benchmark.tsv; simulations/well-carryover/sensitivity.tsv; simulations/well-carryover/README.md; cards/OC-0003.md"
+    },
+    {
+      "name": "FR2 null calibration attempt from fr2.csv (card OC-0003, analyses/fr2_calibration.py)",
+      "numbers": {
+        "G0_endpoint_variance": "0.0007 (drift), 0.0005 (selection); SD about 0.026; later generations about 0.018",
+        "error_sd_estimate": "drift 0.099 [0.084, 0.112], selection 0.082 [0.072, 0.091] vs 0.02 assumed",
+        "innovation_sd_estimate": "drift 0.056 [0.039, 0.089], selection 0.107 [0.089, 0.119] vs 0.04 assumed",
+        "retention_estimate": "drift 1.0 truncated from 1.20 [0.63, 1.0]; selection 0.0 truncated (donor latent variance negative) vs 0.5 assumed",
+        "founder_sd_estimate": "0 from a negative variance in every resample, both arms, vs 0.07 assumed",
+        "moments_misfit": "6 of 7 data moments (drift) and 4 of 7 (selection) outside bootstrap interval at estimated parameters",
+        "bootstrap": "selection G7-G9 above p95 in 185 of 200 bootstrap parameter vectors; other two windows in none",
+        "outcome": "no_record (parameters not identifiable from fr2.csv)"
+      },
+      "constrains_term": "O (measurement error) and beta (retention); shows they are not separately identifiable from these readings",
+      "source_file": "cards/OC-0003.md; analyses/fr2_calibration.json"
+    },
+    {
+      "name": "FR2 drift one-transfer donor-recipient correlation (companion analysis vesicle_memory.py, reproduced in LIFE)",
+      "numbers": {
+        "mean_donor_recipient_correlation_drift_9_transfers": "0.288 -> 0.032 after accounting for the recipient's pre-feed absorbance"
+      },
+      "constrains_term": "beta (most parent-offspring resemblance is carried by transferred material)",
+      "source_file": "TODO.md"
+    },
+    {
+      "name": "FR1/FR2/FR3 two-transfer windows (v0.6.7, v0.6.8)",
+      "numbers": {
+        "early_windows": "54 windows: earlier donor increased held-out error by median 0.00136 A400; improved 12, worsened 42; best FR2 selection G5-G7 0.12044 -> 0.11052; worst FR1 selection G1-G3 0.11373 -> 0.12389",
+        "per_series_median_reduction": "FR1 drift -0.00047 (3/9), FR1 selection -0.00117 (0/9), FR2 drift -0.00072 (2/9), FR2 selection -0.00222 (3/9), FR3 drift -0.00128 (3/9), FR3 selection -0.00210 (1/9)",
+        "late_FR1": "1 of 18 improved (drift G18-G20, 0.11156 -> 0.10642); transition windows G9-G11 drift -0.00291, selection -0.00102",
+        "paths_checked": "5,184 final-well paths; 48 intermediate donors from 30-39 earlier families per window"
+      },
+      "constrains_term": "beta (dependence on history beyond the immediate parent)",
+      "source_file": "life.md (sections 'Does well history improve prediction across two transfers?' and '#late-fr1-transfer-history'); iterations/v0.6.7/two-transfers.tsv; iterations/v0.6.8/two-transfers.tsv"
+    },
+    {
+      "name": "Other FR/FU/UR/UU transfer conditions (v0.6.9, 16 logs)",
+      "numbers": {
+        "improved": "36 of 191 evaluable new arm-windows; medians negative in both arms of every condition",
+        "largest": "+0.00712 A400 in UR drift",
+        "labelled_only_check": "23 improvements in 116 (23 in 114 excluding repaired maps)",
+        "table": "FR 30 min 0/4, 1/4; FR 90 min 0/4, 0/4; FR 5 h 1/4, 0/4; FU 24 h 5/27, 6/27; UR 24 h 9/27, 6/24; UU 24 h 5/27, 3/27; UU 30 min 0/4, 0/4 (drift, selection improved/evaluated)"
+      },
+      "constrains_term": "beta (and E: feeding/resuspension conditions)",
+      "source_file": "life.md (#transfer-conditions); iterations/v0.6.9/two-transfers.tsv"
+    },
+    {
+      "name": "FR one-transfer donor vs round mean and spatial shuffles",
+      "numbers": {
+        "vs_round_mean": "actual donor reduced error in 40 of 60 comparisons (drift 24/30, selection 16/30)",
+        "vs_999_plate_shuffles": "49 of 60; 27 comparisons had fewer than 50 of 999 shuffles equal or better",
+        "block_shuffles": "all 49 retained advantage with surrogates from the same 2-row x 3-column block; 45-48 of 48 donors shared a block"
+      },
+      "constrains_term": "beta (parent-offspring resemblance, including carry-over) vs E (plate position)",
+      "source_file": "life.md; iterations/v0.6.7/spatial-shuffles.tsv"
+    },
+    {
+      "name": "FR series plate turbidity (A400) before donor selection",
+      "numbers": {
+        "FR1": "selection - drift at G0 +0.0170; G10 means 0.5881 / 0.5037; difference +0.0844; G9->G10 correlation selected -0.355, random +0.727",
+        "FR2": "G0 -0.0091; G10 0.5184 / 0.5180; difference +0.0004; correlations +0.008, +0.338",
+        "FR3": "G0 +0.0192; G10 0.6013 / 0.5256; difference +0.0756; correlations +0.220, +0.345"
+      },
+      "constrains_term": "beta (response to selection / parent-offspring correlation of whole-well populations)",
+      "source_file": "life.md (section 'Does a chemical population retain a trait after transfer?'); analyses/vesicles.py"
+    },
+    {
+      "name": "Chen et al. 2015 equilibrium microgel size (PLoS ONE 10.1371/journal.pone.0118300, Fig. 2), digitised",
+      "numbers": {
+        "grid": "32 means: temperatures 22, 24, 26, 28, 30, 32, 35, 40 degC x pH 7.3, 7.5, 7.7, 8.0",
+        "range": "0.8 um (40 degC, pH 7.3) to 6.8 um (24 degC, pH 7.3)",
+        "interpolation_check": "leave-one-temperature-out MAE 0.810 um over 24 held-out means vs 1.175 um pooled across pH; max error 2.85 um at 24 degC pH 7.3 (6.8 measured, 3.95 predicted)"
+      },
+      "constrains_term": "O (image size scale in the chamber); physically x as a function of E, but not used for kinetics",
+      "source_file": "simulations/microgel-chamber/chen-size.tsv; simulations/microgel-chamber/ACCURACY.md; simulations/microgel-chamber/accuracy.json"
+    },
+    {
+      "name": "Song, Burd and Rau 2023 shear-breakup supplementary film (Front. Mar. Sci. 10.3389/fmars.2023.1224518, Video 1)",
+      "numbers": {
+        "frames": "1,632 decoded frames; title 0-162, diatom panels 163-703 (5 panels a-e), polystyrene 704-1631; 6 display units; SHA-256 61187555...c56033",
+        "study_breakups": "205 (study-wide count, not the film's denominator)",
+        "timing": "'1/15 x real speed'; container 600 fps is a file artefact; plays 53.92 s",
+        "OC-0002_area_ratio_at_transition": "a 0.891 (null 0.982-1.096), b 0.977 (1.001-1.161), c 0.973 (0.989-1.002), e 1.000 (1.002-1.043)",
+        "OC-0002_total_brightness": "0.912 vs null 0.964-1.100 (panel a); mean grey 63.0 -> 58.3",
+        "waist_criterion": "waist below one third in 24 of 63 event-free frames"
+      },
+      "constrains_term": "O (tracking / fragmentation identity); would bear on beta (division) only if identity were resolvable",
+      "source_file": "simulations/tracking-recovery/README.md; cards/OC-0002.md; TODO.md"
+    },
+    {
+      "name": "Li et al. biological soil crust, Fig. 4P-Q dry vs wet (crustwet, 10.1016/j.xinn.2025.100947)",
+      "numbers": {
+        "corresponding_structures": "4 labelled by authors",
+        "interior_bright_patches_wet": "6 resolved by LIFE: 3 with unique dry counterpart, 3 with none",
+        "distance_example": "212 -> 259 um (+22.2%)",
+        "imaging": "maximum-intensity projection over 10 slices (X-ray microtomography); 750 x 894 px JPEG; panel O has >= 50 radii per category",
+        "outcome": "OC-0001 no_record (per-slice stacks not public)"
+      },
+      "constrains_term": "O (registration/projection); intended to separate beta-like residue memory from E (site), but supplies no force cells",
+      "source_file": "cards/OC-0001.md; life.md (#between-rainfall-events); analyses/soil_crust_points.json"
+    },
+    {
+      "name": "GelCam sediment-trap camera (Estapa et al., L&O Methods 10.1002/lom3.10724)",
+      "numbers": {
+        "nominal_interval": "about 20 min (1200 s)"
+      },
+      "constrains_term": "O (sampling cadence)",
+      "source_file": "simulations/arrival-example.json; TODO.md"
+    },
+    {
+      "name": "Yamada et al. AFM adhesiveness of retained marine particles (10.1029/2026GL122474, Sec. 3.2, Fig. 2)",
+      "numbers": {
+        "adhesion_range": "331-2,802 pN (weakest retained about 330 pN; washing selects)"
+      },
+      "constrains_term": "x (trait scale); not used numerically in any model",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md; life.md (#adhesion-after-exchange)"
+    },
+    {
+      "name": "Inman, Humphries and Azam relative microviscosity of mucus aggregates (Dryad 10.5061/dryad.x0k6djj26, rcd.mat)",
+      "numbers": {
+        "records": "13 coastal aggregates (rc.p); 32 culture aggregates observed once (rc.d); 7 culture aggregates each observed 3 times over about 7 hours (rc.t)",
+        "values": null,
+        "values_note": "No microviscosity values are quoted in the repo."
+      },
+      "constrains_term": "x and lambda (change of a particular aggregate's interior over hours); not used numerically",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "name": "Pletikapic et al. force-extension of natural and reconstituted marine gel (10.1016/j.bpj.2014.04.065)",
+      "numbers": null,
+      "numbers_note": "No values quoted in the repo.",
+      "constrains_term": "other (fibre mechanics / trait map); not used numerically",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "name": "Cassini CDA E5 fresh plume grain spectrum (Khawaja et al., 10.1038/s41550-025-02655-y, Fig. 2a-b) and Darvas et al. acetaldehyde adsorption on ice (10.1021/la204472k)",
+      "numbers": null,
+      "numbers_note": "README: 'The current calculation uses no event-level data.' No isotherm values are extracted.",
+      "constrains_term": "J (acquisition route of organic material)",
+      "source_file": "simulations/ice-grain/README.md"
+    },
+    {
+      "name": "Water physical constants used in the gel network",
+      "numbers": {
+        "temperature": "298.15 K (kT about 0.004116 pN*um)",
+        "viscosity": "0.00089 pN*s/um^2"
+      },
+      "constrains_term": "E",
+      "source_file": "simulations/microgel-chamber/native/network/types.go; simulations/microgel-chamber/native/network/world.go"
+    },
+    {
+      "name": "Yellowstone spring DOC (Milshteyn et al., Table 1) vs 10 mmol/L lauric acid dose",
+      "numbers": {
+        "Bison Pool outflow pH 7.9": "DOC 49.4 umol C/L; C12 acid upper bound 4.12 umol/L; about 2,430-fold concentration needed",
+        "Midway Geyser Basin pH 3.3": "DOC 43.8 umol C/L; bound 3.65 umol/L; about 2,740-fold"
+      },
+      "constrains_term": "J (natural supply of amphiphile vs experimental dose)",
+      "source_file": "life.md (#between-rainfall-events)"
+    },
+    {
+      "name": "Other manuscript datasets not mapped here",
+      "numbers": null,
+      "numbers_note": "life.md also analyses obelisk/Tara Oceans fragments, BA3A Raman spectra (2,965 spectral records), nanobes and fossil specimens; none enters a simulation or bears on n(x,a,t) for organized compartments, so they were not inventoried.",
+      "constrains_term": "other",
+      "source_file": "life.md"
+    }
+  ],
+  "identifiability_statements": [
+    {
+      "topic": "identifiability",
+      "quote": "Estimated from fr2.csv alone, retention and founder SD cannot be identified without truncation in either arm: the point estimate of retention is truncated in both, and the founder variance comes out negative in both, because the generation-0 endpoint variance (0.0007 and 0.0005) is far below the measurement-error variance estimated from the pre-feed and endpoint readings of later generations (error SD 0.099 in drift and 0.082 in selection, against 0.02 assumed).",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The two quantities the null treats as one are not one. The pre-feed reading carries variation of its own that is not a noise of the same size at every generation, so the null's structure does not fit these readings, and a parameter set estimated through that structure is not a measurement.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Absorbance at 400 nm (A400) only. No size, count, composition, label or lineage marker, so the two histories cannot be told apart by what was measured, only by how the readings relate.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Under passive carryover the recipient's pre-feed reading is a noisy copy of what the donor passed, so the grandparent adds only through the noise of the parent's measurement. Under the other history the grandparent contributes by a route the pre-feed reading does not carry. The two differ in the size of the grandparent's residual contribution against the measurement error, which is exactly the quantity the null assumes instead of measures.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "An earlier donor then adds nothing beyond what the donor's own reading and the pre-feed reading already carry, except by the donor's measurement error. A window above the 95th percentile is an artefact of a null whose parameters were chosen, not measured.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "These are reported, and they are not evidence for either history: they are the verdict of a null whose parameters are exactly what the readings could not give.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "An independent estimate of the error of the pre-feed reading, from repeated optical readings of the same well, without a transfer between them. With that, the null can take its error from a measurement, and the founder and retention parameters can be estimated with the error held fixed.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "That anything is inherited. The unit is a well of many vesicles, the readings are of absorbance, and a gain above a calibrated null would show that an earlier donor predicts a recipient beyond what passive carryover with measured parameters produces, on this plate, and nothing about what carries it.",
+      "source_file": "cards/OC-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The observed windows are real FR2 readings; the null's retention and noise parameters are assumed. A calibration from fr2.csv alone (card OC-0003) could not identify them, because the pre-feed reading carries variation the endpoint does not share.",
+      "source_file": "simulations/questions.json"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "The searches found no treatment of physically transferred material as a confound of that regression slope. The public FR2 extract cannot calibrate the null (card OC-0003), so the deciding material needs a request to the authors.",
+      "source_file": "simulations/questions.json"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "The model tests passive carryover conditional on those maps. It does not simulate how donors were selected.",
+      "source_file": "simulations/well-carryover/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "These overlapping comparisons are descriptive. The null parameters are assumed and 100 replicates provide limited tail precision.",
+      "source_file": "simulations/well-carryover/README.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Mechanistic interpretation needs calibration of measurement error and transfer variability, and replication on another eligible series. A well contains a population of vesicles.",
+      "source_file": "simulations/well-carryover/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Treat shared genealogies and overlapping windows as dependent. Map conditioning does not recreate selection, and the null is uncalibrated. A remaining G5–G7 improvement warrants independent replication.",
+      "source_file": "iterations/plan-simulation-suite.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "A benefit in an individual window could arise if two noisy absorbance readings together provide a better estimate of the material carried forward. The transferred amount was unmeasured in this analysis. These windows share ancestors and generations, so the 12 improvements cannot be treated as independent evidence of heredity.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "The results extend the lack of a consistent benefit beyond FR1 under this specific model. They do not measure carried-over material or distinguish any mechanism of transmission.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Proximity at this block size did not explain away the recorded pair's predictive advantage. Finer spatial effects, differences in transferred material and shared ancestry remain plausible.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Differences in the range of donor absorbances and transfer layout could contribute. Individual vesicle parentage and the quantity of material carried forward remain unresolved.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Selection narrows the turbidity range in that group; cross-arm correlation comparisons include this range restriction. Recipients share donors and successive rounds are linked. Ninety-six wells are not 96 independent replicates of the whole experiment.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Shared cargo or persistent old polymers can produce initial similarity. The inheritance question concerns differences that persist after these are replaced. Bulk turbidity alone measures neither a vesicle's fertility nor the start of an independent lineage.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "The [two-transfer analysis](life.md#transfer-conditions) does not close the descendant-step question. It measures predictive association for well populations, not the fate or material history of a natural object. Measuring the amount and composition transferred remains an open way to distinguish predictive carryover from other explanations.",
+      "source_file": "RESEARCH_PROGRAM.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "2. **Heredity:** descendants retain a specific parental difference across at least one further generation, beyond a shape imposed by the environment.",
+      "source_file": "RESEARCH_PROGRAM.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "A result at one level does not establish a later level. Record both positive and negative evidence, and distinguish an unmeasured property from a measured absence.",
+      "source_file": "RESEARCH_PROGRAM.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "| II. Inheritance | Do differences among parents predict differences among their offspring in a common environment? | Fragmentation, shared substrate, or identical crystallization conditions. |",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "Follow two families through two generations in shared water. On each identified fragment measure the old carrier, newly incorporated material and the property itself (for example adhesion force). Test how much of the signal a small surviving core could supply, and whether two families differ only because different organisms released their polymers.",
+      "source_file": "simulations/STATUS.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "Suppose A sticks more strongly than another gel, B. Test whether fragments of A still stick more strongly than fragments of B in the same water after material exchange. Repeat the measurement after a further division.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "At stationarity, mean objects per liter depend on both arrival rate and mean lifetime. One population snapshot cannot separate them.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A difference between two gel families that survives division may reflect only the organisms that released their polymers, and no test here separates that from inheritance by the gel.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "So biological material does not exclude an object by definition. It does something else: it gives every difference between two gels a ready explanation that needs no inheritance by the gel.",
+      "source_file": "decisions/D-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A model that separates inheritance by the gel from the identity of the organism that produced its polymers does not exist here. Until one does, a difference between two gel families that persists across division is not evidence for the first.",
+      "source_file": "decisions/D-0003.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "A positive result there, a fragment that rebuilds its parent's packing or adhesion with new material, would be a result about heredity in a biological product. It would motivate the same test on a system with non-biological material and would not replace it.",
+      "source_file": "decisions/D-0003.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "If every producer appears in only one family, their effects cannot be separated from that design.",
+      "source_file": "TODO.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Ordinary retention of an old, tightly bound core could also preserve a difference. A discriminating observation would link an old-material tracer to a measurement of newly incorporated material on each identified fragment and repeat it after a second breakup.",
+      "source_file": "simulations/microgel-chamber/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The chamber's result rests on two assumptions the network model does not share: gels grow by taking up dissolved polymer, and a split divides old material in proportion to mass. The 12 of 12 is therefore a property of the scalar chamber, not a finding about gels.",
+      "source_file": "simulations/microgel-chamber/README.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "In seed 26 the whole-particle contrast was **0.215** in the protected-core model and approximately zero in the ordinary passive model. Newly arriving material showed **zero** excess over the local water. This demonstrates how a false attribution could arise at a specified sensitivity. The probability of such a result in nature is unknown.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A map of the local solvent and a common-water follow-up are needed to separate place from ancestry.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Imagine that most of a gel has been replaced, but a small patch of its original sticky polymer remains exactly where the gel touches the measuring surface. The gel could still stick strongly even if every bit of fresh polymer behaved like ordinary material.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "**How to decide.** If the observed force falls within the matched controls' range, the residual patch remains a sufficient explanation at that precision. If the lower uncertainty bound on force exceeds the upper bound for the matched control, the specified residual-core explanation falls short.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "**What a split adds.** Following one gel through exchange tests persistence. To test inheritance, follow both fragments from each of several independent parent gels in a common environment. Record how much old active material each received, whether its measured trait still resembles its own parent's after further exchange, and which tracks were lost. A fragment that received very little old material is particularly informative.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "With strong feedback in uniform water, the linear rule reached the 0.20 excess target in **0/24** eligible runs. Exponents 2, 4 and 8 each reached it in **8/24**.",
+      "source_file": "simulations/microgel-chamber/ACCURACY.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "This result does not separate the explanations. At unit weight the core-poor sister stayed as close to its parent without feedback (mean distance 0.084, interval 0.079 to 0.089) as with it (0.089, 0.084 to 0.095). Feedback is therefore not what kept it close.",
+      "source_file": "iterations/gel-network/result.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "In this regime almost all free polymer bonds into small gels within the first minutes, and gels then grow by merging. A merger brings in material that took its packing elsewhere.",
+      "source_file": "iterations/gel-network/result.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Whether natural microgels grow by uptake of free polymer or by coalescence of smaller gels is therefore the measurement that would say which model applies. The second assumption is contradicted here in every condition, which matters for the protected-core explanation: one sister can keep most of the old core.",
+      "source_file": "iterations/gel-network/result.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "The simulation cannot establish whether a natural gel implements the rule or how an independently originating hereditary capacity arose.",
+      "source_file": "iterations/plan-microgel-chamber.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The two calculations use identical particle births, mass exchange and breakups. A difference between them identifies a consequence of the assumed rule.",
+      "source_file": "simulations/microgel-chamber/README.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "A calibrated force contraction requires its own control. Mass dilution need not dilute force in proportion. If a family reverses its contrast sign or either step fits the passive envelope, that step cannot exclude the specified explanation. Empirical interpretation also needs independent families, a shared environment, joint uncertainty and object identity.",
+      "source_file": "simulations/descendant-trait/README.md"
+    },
+    {
+      "topic": "carryover_vs_inheritance",
+      "quote": "Small k lets a small residue supply much of the original force.",
+      "source_file": "simulations/residual-core/README.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "A real exclusion needs matched geometry and an empirical old-core force envelope across the plausible r and k range.",
+      "source_file": "simulations/residual-core/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A small average site contrast can hide large opposing site effects.",
+      "source_file": "simulations/site-memory/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Images of fixed soil crust show some of the same structures before and after wetting. Their recurrence alone cannot locate memory.",
+      "source_file": "simulations/STATUS.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "In the maximum-intensity projection the two are identical: this repository has already constructed two ten-slice stacks, one connected within a single slice and one split between the first and the tenth slice with eight empty slices between them, whose projections differ by zero pixels.",
+      "source_file": "cards/OC-0001.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A quantity that falls systematically at the event it is meant to conserve is not a conservation test, so projected area cannot separate the two histories in this record.",
+      "source_file": "cards/OC-0002.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The first speck could have broken in two. It could also have drifted out of focus while two others came into view. Both histories fit the pictures.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "The words \"parent\" and \"descendant\" mean only which part arose from which. Whether they inherit anything remains an open question.",
+      "source_file": "simulations/HOW-TO-READ.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Its width alone cannot identify a birth time or separate activation from weak earlier signal.",
+      "source_file": "simulations/onset-history/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Reusing the same negative read in source attribution would count it twice.",
+      "source_file": "simulations/onset-history/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Local assembly can use biologically supplied material. Deciding where a particle assembled leaves the origin of a hereditary mechanism open.",
+      "source_file": "simulations/source-attribution/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "If efficiency can be zero, a null count gives no finite upper limit.",
+      "source_file": "simulations/effective-exposure/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "The upstream recovery term already includes frame opportunity. Counting it twice would shrink the exposure incorrectly.",
+      "source_file": "simulations/effective-exposure/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Counting only successfully tracked particles would inflate recovery.",
+      "source_file": "simulations/tracking-recovery/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A start that takes longer than the window of observation to become detectable cannot be seen by watching, however many sites are watched; only substitutes for time (space for time, archives dated by geology, acceleration, accumulated traces) can reach it.",
+      "source_file": "simulations/questions.json"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "With one bin, all histories give the same total.",
+      "source_file": "simulations/ice-grain/README.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Segregation allows exact overlap with exposed coating.",
+      "source_file": "TODO.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "Far-apart sections can drive both false positives and sensitivity to zero. A low false-call rate alone can therefore be useless.",
+      "source_file": "simulations/preservation-null/README.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "Even a repeatable parent–offspring difference leaves two questions about origin. When did the capacity to reproduce that difference arise? Could a living organism have supplied an already functioning means of transmission?",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "identifiability",
+      "quote": "A TEP entering a film already formed cannot date its origin.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "Until transmission itself is shown, independent origin of its mechanism cannot be established.",
+      "source_file": "life.md"
+    },
+    {
+      "topic": "heredity_criterion",
+      "quote": "If the latter control accounts for A's force within uncertainty, a surviving patch can explain the observation. Force above the control's upper bound would call for an additional explanation.",
+      "source_file": "life.md"
+    }
+  ],
+  "counts": {
+    "total_distinct_parameters": 117,
+    "derived_ports_excluded": 6,
+    "by_provenance": {
+      "measured": 4,
+      "fitted": 0,
+      "literature": 3,
+      "assumed": 110
+    },
+    "by_term": {
+      "x": {
+        "total": 13,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 13
+      },
+      "a": {
+        "total": 3,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 3
+      },
+      "E": {
+        "total": 12,
+        "measured": 1,
+        "fitted": 0,
+        "literature": 2,
+        "assumed": 9
+      },
+      "lambda": {
+        "total": 10,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 10
+      },
+      "J": {
+        "total": 17,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 17
+      },
+      "beta": {
+        "total": 14,
+        "measured": 2,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 12
+      },
+      "O": {
+        "total": 35,
+        "measured": 1,
+        "fitted": 0,
+        "literature": 1,
+        "assumed": 33
+      },
+      "other": {
+        "total": 13,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 13
+      }
+    },
+    "by_model": {
+      "path-transit": {
+        "total": 2,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 2
+      },
+      "frame-capture": {
+        "total": 1,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 1,
+        "assumed": 0
+      },
+      "tracking-recovery": {
+        "total": 2,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 2
+      },
+      "effective-exposure": {
+        "total": 4,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 4
+      },
+      "source-attribution": {
+        "total": 5,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 5
+      },
+      "onset-history": {
+        "total": 3,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 3
+      },
+      "preservation-null": {
+        "total": 6,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 6
+      },
+      "residual-core": {
+        "total": 5,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 5
+      },
+      "site-memory": {
+        "total": 5,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 5
+      },
+      "descendant-trait": {
+        "total": 3,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 3
+      },
+      "well-carryover": {
+        "total": 11,
+        "measured": 3,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 8
+      },
+      "microgel-chamber (scalar chamber, model.py + observation.py)": {
+        "total": 33,
+        "measured": 1,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 32
+      },
+      "microgel-chamber / gel network (Go Brownian-dynamics model)": {
+        "total": 26,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 2,
+        "assumed": 24
+      },
+      "ice-grain (model.py, depth_response.py, blind_batches.py, calibrate_depth.py)": {
+        "total": 11,
+        "measured": 0,
+        "fitted": 0,
+        "literature": 0,
+        "assumed": 11
+      }
+    },
+    "identifiability_statements": 68,
+    "statements_by_topic": {
+      "identifiability": 37,
+      "carryover_vs_inheritance": 15,
+      "heredity_criterion": 16
+    },
+    "datasets": 18,
+    "notes": [
+      "Distinct parameter = one entry per model; derived ports (inputs computed by an upstream model) are excluded. Parameters that recur in several scenarios (e.g. path_length, residual-core and site-memory inputs reused by descendant-trait) are counted once, in the model that defines them. Feedback, cooperativity, ions and bath preference are counted separately in the scalar chamber and in the gel network because they are inputs of two different models.",
+      "fitted = 0: the only data fit attempted on a model parameter (FR2 null calibration, cards/OC-0003.md) was rejected as not identifiable (outcome no_record), so retention, founder_sd, innovation_sd and error_sd keep provenance 'assumed'; the attempted estimates are given in their notes. calibrate_depth.py fits ice-grain blur/offset/recovery only to synthetic standards.",
+      "measured = transfer map, PM covariate and plate-position covariates from FR2 (Dryad), and the Chen et al. size table; literature = GelCam nominal interval and water temperature/viscosity.",
+      "Gel-network rates marked 'tuned' were adjusted to internal mechanics targets (median gel size 30-150 blobs, eligible descendants), not to measurements, so they are counted as assumed.",
+      "Decision thresholds (e.g. 0.20 packing excess, 1 nN margin, 0.8 support) and eligibility rules are not counted as parameters."
+    ]
+  }
+}

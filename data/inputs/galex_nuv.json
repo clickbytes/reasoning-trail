@@ -1,0 +1,792 @@
+{
+ "threshold": 6800000000.0,
+ "threshold_err": 3600000000.0,
+ "lambda_eff_A": 2315.7,
+ "hosts": [
+  {
+   "host": "GJ 1002",
+   "gaia_dr3": "2441630500517079808",
+   "pm_arcsec_yr": 2.06,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 31,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 244.1,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.28
+  },
+  {
+   "host": "GJ 1061",
+   "gaia_dr3": "4848140361962951552",
+   "pm_arcsec_yr": 0.834,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 0,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 0,
+   "matches": [],
+   "status": "not-covered"
+  },
+  {
+   "host": "GJ 251",
+   "gaia_dr3": "939072613334579328",
+   "pm_arcsec_yr": 0.829,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 0,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 0,
+   "matches": [],
+   "status": "not-covered"
+  },
+  {
+   "host": "GJ 273",
+   "dist_pc": 3.786014462575247,
+   "gaia_dr3": "3139847906307949696",
+   "pm_arcsec_yr": 3.735,
+   "archive_sep_arcsec": 0.08,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 148,
+   "nuv_sources_within_30as": 9,
+   "max_exptime_s": 2873.0,
+   "matches": [
+    {
+     "nuv_mag": 20.079,
+     "err": 0.156,
+     "exptime_s": 124.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.98,
+     "epoch": 2007.5,
+     "artifact": 17
+    },
+    {
+     "nuv_mag": 20.161,
+     "err": 0.128,
+     "exptime_s": 282.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.69,
+     "epoch": 2006.8,
+     "artifact": 1
+    },
+    {
+     "nuv_mag": 20.017,
+     "err": 0.037,
+     "exptime_s": 2873.0,
+     "survey": "MIS",
+     "sep_arcsec": 0.15,
+     "epoch": 2009.9,
+     "artifact": 153
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 20.079,
+   "nuv_mag_bright": 20.017,
+   "nuv_mag_faint": 20.161
+  },
+  {
+   "host": "GJ 3378",
+   "gaia_dr3": "999747822484300800",
+   "pm_arcsec_yr": 0.935,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 45,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 350.0,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.48
+  },
+  {
+   "host": "GJ 667 C",
+   "gaia_dr3": "5975663354131618304",
+   "pm_arcsec_yr": 1.152,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 32,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 108.0,
+   "matches": [],
+   "status": "blended",
+   "nuv_mag_limit": 20.84,
+   "neighbour": {
+    "sep_arcsec": 35.8,
+    "nuv_mag": 13.87
+   }
+  },
+  {
+   "host": "Gl 725 B",
+   "dist_pc": 3.523111612175874,
+   "gaia_dr3": "2154880616774131712",
+   "pm_arcsec_yr": 2.33,
+   "archive_sep_arcsec": 0.7,
+   "n_gaia_cands": 2,
+   "n_catalog_rows": 130,
+   "nuv_sources_within_30as": 8,
+   "max_exptime_s": 1581.0,
+   "matches": [
+    {
+     "nuv_mag": 19.934,
+     "err": 0.104,
+     "exptime_s": 169.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.26,
+     "epoch": 2007.3,
+     "artifact": 0
+    },
+    {
+     "nuv_mag": 19.884,
+     "err": 0.037,
+     "exptime_s": 1581.0,
+     "survey": "MIS",
+     "sep_arcsec": 0.24,
+     "epoch": 2011.9,
+     "artifact": 0
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 19.909,
+   "nuv_mag_bright": 19.884,
+   "nuv_mag_faint": 19.934
+  },
+  {
+   "host": "K2-3",
+   "gaia_dr3": "3796690380302214272",
+   "pm_arcsec_yr": 0.122,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 97,
+   "nuv_sources_within_30as": 7,
+   "max_exptime_s": 1285.35,
+   "matches": [
+    {
+     "nuv_mag": 21.251,
+     "err": 0.12,
+     "exptime_s": 1285.35,
+     "survey": "MIS",
+     "sep_arcsec": 0.72,
+     "epoch": 2006.7,
+     "artifact": 41
+    },
+    {
+     "nuv_mag": 21.674,
+     "err": 0.367,
+     "exptime_s": 109.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.78,
+     "epoch": 2013.3,
+     "artifact": 17
+    },
+    {
+     "nuv_mag": 21.457,
+     "err": 0.219,
+     "exptime_s": 215.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.84,
+     "epoch": 2013.2,
+     "artifact": 17
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 21.457,
+   "nuv_mag_bright": 21.251,
+   "nuv_mag_faint": 21.674
+  },
+  {
+   "host": "K2-72",
+   "gaia_dr3": "2615653023342995584",
+   "pm_arcsec_yr": 0.209,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 210,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 2662.9,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 22.58
+  },
+  {
+   "host": "Kepler-1649",
+   "gaia_dr3": "2125699062780742016",
+   "pm_arcsec_yr": 0.168,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 126,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 6904.55,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 23.1
+  },
+  {
+   "host": "L 98-59",
+   "gaia_dr3": "5271055243163629056",
+   "pm_arcsec_yr": 0.353,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 0,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 0,
+   "matches": [],
+   "status": "not-covered"
+  },
+  {
+   "host": "LHS 1140",
+   "gaia_dr3": "2371032916186181760",
+   "pm_arcsec_yr": 0.676,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 48,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 135.0,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 20.96
+  },
+  {
+   "host": "LP 890-9",
+   "gaia_dr3": "4886243456388510720",
+   "pm_arcsec_yr": 0.333,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 34,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 190.0,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.15
+  },
+  {
+   "host": "Proxima Cen",
+   "gaia_dr3": "5853498713190525696",
+   "pm_arcsec_yr": 3.859,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 30,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 112.0,
+   "matches": [
+    {
+     "nuv_mag": 18.601,
+     "err": 0.086,
+     "exptime_s": 112.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.26,
+     "epoch": 2011.4,
+     "artifact": 1
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 18.601,
+   "nuv_mag_bright": 18.601,
+   "nuv_mag_faint": 18.601
+  },
+  {
+   "host": "Ross 128",
+   "gaia_dr3": "3796072592206250624",
+   "pm_arcsec_yr": 1.366,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 201,
+   "nuv_sources_within_30as": 9,
+   "max_exptime_s": 3283.05,
+   "matches": [
+    {
+     "nuv_mag": 21.561,
+     "err": 0.099,
+     "exptime_s": 1623.65,
+     "survey": "GII",
+     "sep_arcsec": 1.16,
+     "epoch": 2009.0,
+     "artifact": 0
+    },
+    {
+     "nuv_mag": 21.756,
+     "err": 0.095,
+     "exptime_s": 3283.05,
+     "survey": "MIS",
+     "sep_arcsec": 0.59,
+     "epoch": 2006.1,
+     "artifact": 0
+    },
+    {
+     "nuv_mag": 21.18,
+     "err": 0.189,
+     "exptime_s": 221.0,
+     "survey": "AIS",
+     "sep_arcsec": 0.85,
+     "epoch": 2004.9,
+     "artifact": 0
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 21.561,
+   "nuv_mag_bright": 21.18,
+   "nuv_mag_faint": 21.756
+  },
+  {
+   "host": "TOI-1266",
+   "gaia_dr3": "1678074272650459008",
+   "pm_arcsec_yr": 0.153,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 218,
+   "nuv_sources_within_30as": 8,
+   "max_exptime_s": 3014.95,
+   "matches": [
+    {
+     "nuv_mag": 23.302,
+     "err": 0.439,
+     "exptime_s": 483.15,
+     "survey": "AIS",
+     "sep_arcsec": 0.55,
+     "epoch": 2004.1,
+     "artifact": 17
+    },
+    {
+     "nuv_mag": 22.857,
+     "err": 0.219,
+     "exptime_s": 1696.0,
+     "survey": "MIS",
+     "sep_arcsec": 0.61,
+     "epoch": 2003.4,
+     "artifact": 0
+    },
+    {
+     "nuv_mag": 23.171,
+     "err": 0.404,
+     "exptime_s": 492.05,
+     "survey": "AIS",
+     "sep_arcsec": 1.38,
+     "epoch": 2003.4,
+     "artifact": 33
+    }
+   ],
+   "status": "detected",
+   "nuv_mag_median": 23.171,
+   "nuv_mag_bright": 22.857,
+   "nuv_mag_faint": 23.302
+  },
+  {
+   "host": "TOI-700",
+   "gaia_dr3": "5284517766615850752",
+   "pm_arcsec_yr": 0.192,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 64,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 372.05,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.51
+  },
+  {
+   "host": "TOI-715",
+   "gaia_dr3": "5262666416118954368",
+   "pm_arcsec_yr": 0.083,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 0,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 0,
+   "matches": [],
+   "status": "not-covered"
+  },
+  {
+   "host": "TRAPPIST-1",
+   "gaia_dr3": "2635476908753563008",
+   "pm_arcsec_yr": 1.047,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 36,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 157.05,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.05
+  },
+  {
+   "host": "Teegarden's Star",
+   "gaia_dr3": "35227046884571776",
+   "pm_arcsec_yr": 5.123,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 29,
+   "nuv_sources_within_30as": 0,
+   "max_exptime_s": 192.0,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.15
+  },
+  {
+   "host": "Wolf 1061",
+   "status": "not-covered",
+   "note": "Gaia matched on retry; no catalogue source within 3 arcmin"
+  },
+  {
+   "host": "Wolf 1069",
+   "gaia_dr3": "2188318517720321664",
+   "pm_arcsec_yr": 0.602,
+   "archive_sep_arcsec": 0.0,
+   "n_gaia_cands": 1,
+   "n_catalog_rows": 23,
+   "nuv_sources_within_30as": 1,
+   "max_exptime_s": 158.15,
+   "matches": [],
+   "status": "upper-limit",
+   "nuv_mag_limit": 21.05
+  }
+ ],
+ "planets": [
+  {
+   "planet": "Ross 128 b",
+   "host": "Ross 128",
+   "status": "detected",
+   "a_au": 0.0512,
+   "nuv_mag": 21.561,
+   "n_toa": 1038160069.7970612,
+   "ratio": 0.15267059849956782,
+   "ratio_lo": 0.0998230836343328,
+   "ratio_hi": 0.3244250218115816,
+   "limit": false,
+   "ratio_bright": 0.21684799357632292,
+   "ratio_faint": 0.12757201290141115
+  },
+  {
+   "planet": "GJ 1061 c",
+   "host": "GJ 1061",
+   "status": "not-covered"
+  },
+  {
+   "planet": "GJ 1061 d",
+   "host": "GJ 1061",
+   "status": "not-covered"
+  },
+  {
+   "planet": "Teegarden's Star b",
+   "host": "Teegarden's Star",
+   "status": "upper-limit",
+   "a_au": 0.0319,
+   "nuv_mag": 21.15,
+   "n_toa": 5032568610.627505,
+   "ratio": 0.7400836192099273,
+   "ratio_lo": 0.4839008279449524,
+   "ratio_hi": 1.5726776908210953,
+   "limit": true
+  },
+  {
+   "planet": "Teegarden's Star c",
+   "host": "Teegarden's Star",
+   "status": "upper-limit",
+   "a_au": 0.056,
+   "nuv_mag": 21.15,
+   "n_toa": 1630925012.7033584,
+   "ratio": 0.23984191363284682,
+   "ratio_lo": 0.1568197127599383,
+   "ratio_hi": 0.5096640664697994,
+   "limit": true
+  },
+  {
+   "planet": "Wolf 1061 c",
+   "host": "Wolf 1061",
+   "status": "not-covered"
+  },
+  {
+   "planet": "GJ 1002 b",
+   "host": "GJ 1002",
+   "status": "upper-limit",
+   "a_au": 0.0459,
+   "nuv_mag": 21.28,
+   "n_toa": 3449594918.347822,
+   "ratio": 0.507293370345268,
+   "ratio_lo": 0.331691819071906,
+   "ratio_hi": 1.0779984119836945,
+   "limit": true
+  },
+  {
+   "planet": "GJ 1002 c",
+   "host": "GJ 1002",
+   "status": "upper-limit",
+   "a_au": 0.0742,
+   "nuv_mag": 21.28,
+   "n_toa": 1323202826.888642,
+   "ratio": 0.1945886510130356,
+   "ratio_lo": 0.12723104104698482,
+   "ratio_hi": 0.41350088340270064,
+   "limit": true
+  },
+  {
+   "planet": "GJ 251 c",
+   "host": "GJ 251",
+   "status": "not-covered"
+  },
+  {
+   "planet": "GJ 273 b",
+   "host": "GJ 273",
+   "status": "detected",
+   "a_au": 0.0977,
+   "nuv_mag": 20.079,
+   "n_toa": 1405584867.6459093,
+   "ratio": 0.20670365700675136,
+   "ratio_lo": 0.13515239111979896,
+   "ratio_hi": 0.43924527113934664,
+   "limit": false,
+   "ratio_bright": 0.21885081095913192,
+   "ratio_faint": 0.19166735967557758
+  },
+  {
+   "planet": "Gl 725 B c",
+   "host": "Gl 725 B",
+   "status": "detected",
+   "a_au": 0.1393,
+   "nuv_mag": 19.909,
+   "n_toa": 699780518.3811044,
+   "ratio": 0.10290889976192712,
+   "ratio_lo": 0.06728658830587542,
+   "ratio_hi": 0.2186814119940951,
+   "limit": false,
+   "ratio_bright": 0.10530595596970123,
+   "ratio_faint": 0.10056640721496538
+  },
+  {
+   "planet": "GJ 667 C c",
+   "host": "GJ 667 C",
+   "status": "blended",
+   "ratio_formal_limit": 0.23,
+   "note": "formal limit from L = 0.0137 Lsun (Anglada-Escude et al. 2013); not used: GJ 667 AB lies 36 arcsec away at NUV 13.87, seven magnitudes brighter"
+  },
+  {
+   "planet": "GJ 667 C e",
+   "host": "GJ 667 C",
+   "status": "blended",
+   "ratio_formal_limit": 0.08,
+   "note": "formal limit from L = 0.0137 Lsun (Anglada-Escude et al. 2013); not used: GJ 667 AB lies 36 arcsec away at NUV 13.87, seven magnitudes brighter"
+  },
+  {
+   "planet": "GJ 667 C f",
+   "host": "GJ 667 C",
+   "status": "blended",
+   "ratio_formal_limit": 0.15,
+   "note": "formal limit from L = 0.0137 Lsun (Anglada-Escude et al. 2013); not used: GJ 667 AB lies 36 arcsec away at NUV 13.87, seven magnitudes brighter"
+  },
+  {
+   "planet": "GJ 3378 b",
+   "host": "GJ 3378",
+   "status": "upper-limit",
+   "a_au": 0.0965,
+   "nuv_mag": 21.48,
+   "n_toa": 1648729046.2835174,
+   "ratio": 0.24246015386522315,
+   "ratio_lo": 0.15853163906572282,
+   "ratio_hi": 0.5152278269635991,
+   "limit": true
+  },
+  {
+   "planet": "Wolf 1069 b",
+   "host": "Wolf 1069",
+   "status": "upper-limit",
+   "a_au": 0.0672,
+   "nuv_mag": 21.05,
+   "n_toa": 7781439520.021418,
+   "ratio": 1.1443293411796203,
+   "ratio_lo": 0.7482153384635979,
+   "ratio_hi": 2.431699850006693,
+   "limit": true
+  },
+  {
+   "planet": "L 98-59 f",
+   "host": "L 98-59",
+   "status": "not-covered"
+  },
+  {
+   "planet": "TRAPPIST-1 d",
+   "host": "TRAPPIST-1",
+   "status": "upper-limit",
+   "a_au": 0.0223,
+   "nuv_mag": 21.05,
+   "n_toa": 118808239363.25987,
+   "ratio": 17.471799906361746,
+   "ratio_lo": 11.423869169544218,
+   "ratio_hi": 37.12757480101871,
+   "limit": true
+  },
+  {
+   "planet": "TRAPPIST-1 e",
+   "host": "TRAPPIST-1",
+   "status": "upper-limit",
+   "a_au": 0.0293,
+   "nuv_mag": 21.05,
+   "n_toa": 68834190698.35507,
+   "ratio": 10.122675102699276,
+   "ratio_lo": 6.618672182534142,
+   "ratio_hi": 21.51068459323596,
+   "limit": true
+  },
+  {
+   "planet": "TRAPPIST-1 f",
+   "host": "TRAPPIST-1",
+   "status": "upper-limit",
+   "a_au": 0.0386,
+   "nuv_mag": 21.05,
+   "n_toa": 39744819087.440315,
+   "ratio": 5.844826336388282,
+   "ratio_lo": 3.821617219946184,
+   "ratio_hi": 12.420255964825099,
+   "limit": true
+  },
+  {
+   "planet": "TRAPPIST-1 g",
+   "host": "TRAPPIST-1",
+   "status": "upper-limit",
+   "a_au": 0.0469,
+   "nuv_mag": 21.05,
+   "n_toa": 26851727640.84439,
+   "ratio": 3.9487834765947634,
+   "ratio_lo": 2.58189688854273,
+   "ratio_hi": 8.391164887763873,
+   "limit": true
+  },
+  {
+   "planet": "LHS 1140 b",
+   "host": "LHS 1140",
+   "status": "upper-limit",
+   "a_au": 0.0947,
+   "nuv_mag": 20.96,
+   "n_toa": 10407656247.132359,
+   "ratio": 1.5305376834018174,
+   "ratio_lo": 1.0007361776088806,
+   "ratio_hi": 3.252392577228862,
+   "limit": true
+  },
+  {
+   "planet": "TOI-700 d",
+   "host": "TOI-700",
+   "status": "upper-limit",
+   "a_au": 0.1599,
+   "nuv_mag": 21.51,
+   "n_toa": 9499021628.477644,
+   "ratio": 1.3969149453643595,
+   "ratio_lo": 0.9133674642766966,
+   "ratio_hi": 2.9684442588992637,
+   "limit": true
+  },
+  {
+   "planet": "TOI-700 e",
+   "host": "TOI-700",
+   "status": "upper-limit",
+   "a_au": 0.1308,
+   "nuv_mag": 21.51,
+   "n_toa": 14192655844.901888,
+   "ratio": 2.087155271309101,
+   "ratio_lo": 1.3646784466251816,
+   "ratio_hi": 4.43520495153184,
+   "limit": true
+  },
+  {
+   "planet": "LP 890-9 c",
+   "host": "LP 890-9",
+   "status": "upper-limit",
+   "a_au": 0.0399,
+   "nuv_mag": 21.15,
+   "n_toa": 231118354684.24704,
+   "ratio": 33.98799333591868,
+   "ratio_lo": 22.22291871963914,
+   "ratio_hi": 72.2244858388272,
+   "limit": true
+  },
+  {
+   "planet": "TOI-1266 d",
+   "host": "TOI-1266",
+   "status": "detected",
+   "a_au": 0.1414,
+   "nuv_mag": 23.171,
+   "n_toa": 3517991032.296781,
+   "ratio": 0.5173516223965855,
+   "ratio_lo": 0.3382683684900751,
+   "ratio_hi": 1.0993721975927442,
+   "limit": false,
+   "ratio_bright": 0.6908532664834934,
+   "ratio_faint": 0.4585490682929375
+  },
+  {
+   "planet": "TOI-715 b",
+   "host": "TOI-715",
+   "status": "not-covered"
+  },
+  {
+   "planet": "K2-3 d",
+   "host": "K2-3",
+   "status": "detected",
+   "a_au": 0.2018,
+   "nuv_mag": 21.457,
+   "n_toa": 12548717121.962551,
+   "ratio": 1.8453995767591986,
+   "ratio_lo": 1.2066074155733222,
+   "ratio_hi": 3.921474100613297,
+   "limit": false,
+   "ratio_bright": 2.2309529777655,
+   "ratio_faint": 1.5110902962059605
+  },
+  {
+   "planet": "K2-72 e",
+   "host": "K2-72",
+   "status": "upper-limit",
+   "a_au": 0.1024,
+   "nuv_mag": 22.58,
+   "n_toa": 39348331399.66209,
+   "ratio": 5.786519323479719,
+   "ratio_lo": 3.783493403813662,
+   "ratio_hi": 12.296353562394403,
+   "limit": true
+  },
+  {
+   "planet": "Kepler-1649 c",
+   "host": "Kepler-1649",
+   "status": "upper-limit",
+   "a_au": 0.0843,
+   "nuv_mag": 23.1,
+   "n_toa": 69282788241.6186,
+   "ratio": 10.188645329649795,
+   "ratio_lo": 6.661806561694097,
+   "ratio_hi": 21.650871325505815,
+   "limit": true
+  },
+  {
+   "planet": "Proxima Cen b",
+   "host": "Proxima Cen",
+   "status": "detected",
+   "a_au": 0.0445,
+   "nuv_mag": 18.601,
+   "n_toa": 3128423724.284339,
+   "ratio": 0.4600623123947557,
+   "ratio_lo": 0.3008099734888787,
+   "ratio_hi": 0.9776324138388559,
+   "limit": false,
+   "ratio_bright": 0.4600623123947557,
+   "ratio_faint": 0.4600623123947557
+  }
+ ],
+ "notes": {
+  "limit_formula": "m_lim = 20.8 + 1.25 log10(t/100 s); 5-sigma AIS depth recalled from memory, not read from the GALEX documentation",
+  "toa": "flux at the top of the atmosphere; an upper bound on the surface flux the threshold refers to",
+  "distance_overrides": {
+   "GJ 273": {
+    "gaia_plx_mas": 264.13,
+    "archive_pc": 5.921535
+   },
+   "Gl 725 B": {
+    "gaia_plx_mas": 283.84,
+    "archive_pc": 6.842357
+   }
+  },
+  "artifact_flags": {
+   "1": "edge: detector bevel edge reflection",
+   "2": "window reflection (exclude)",
+   "4": "dichroic reflection (exclude)",
+   "16": "bright star near field edge",
+   "32": "detector rim proximity",
+   "other": "bits 8 and 128 not decoded"
+  },
+  "depth_check": "A secondary source quotes NUV 22.7 mag for 1500 s (MIS); the formula used here gives 22.27, so limits are conservative there. The 100 s value was not verified."
+ }
+}

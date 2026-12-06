@@ -1,0 +1,41 @@
+{
+ "note": "Hand classification of the beta parameters marked measured in the inventories: where the measured self-production happens. Written 2026-12-06 from the inventory entries and their source files.",
+ "items": [
+  {
+   "name": "FR2 transfer map (fr2.csv)",
+   "repo": "lifeform-wannabies",
+   "where": "laboratory vesicles",
+   "why": "an experimental design of serial transfers, not a natural system"
+  },
+  {
+   "name": "FR2 pre-feed covariate",
+   "repo": "lifeform-wannabies",
+   "where": "laboratory vesicles",
+   "why": "conditioning on it removes the earlier-donor gain (0.009918 to 0.000273 A400), below the passive null"
+  },
+  {
+   "name": "prion [PSI+] appearance rate",
+   "repo": "recurrent-abiogenesis",
+   "where": "inside an existing lineage",
+   "why": "a new heritable state in yeast, not new material from a non-living pool (D-0021)"
+  },
+  {
+   "name": "genetic mimic appearance rate",
+   "repo": "recurrent-abiogenesis",
+   "where": "inside an existing lineage",
+   "why": "mutations of existing cells"
+  },
+  {
+   "name": "Chung activity with iron supply",
+   "repo": "recurrent-abiogenesis",
+   "where": "laboratory catalyst",
+   "why": "without supply activity falls to 13.73 percent: the function is held up by supply, and old iron can still explain it"
+  },
+  {
+   "name": "ferrihydrite beyond old iron (excess points)",
+   "repo": "half-life-3",
+   "where": "laboratory mineral exchange",
+   "why": "form beyond old material in two coprecipitates, qualified by a second method and by the natural floc (fate-of-carbon C-0011, C-0012)"
+  }
+ ]
+}

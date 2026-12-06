@@ -1,0 +1,31 @@
+Ross 128 b
+GJ 1061 c
+GJ 1061 d
+Teegarden's Star b
+Teegarden's Star c
+Wolf 1061 c
+GJ 1002 b
+GJ 1002 c
+GJ 251 c
+GJ 273 b
+Gl 725 B c
+GJ 667 C c
+GJ 667 C e
+GJ 667 C f
+GJ 3378 b
+Wolf 1069 b
+L 98-59 f
+TRAPPIST-1 d
+TRAPPIST-1 e
+TRAPPIST-1 f
+TRAPPIST-1 g
+LHS 1140 b
+TOI-700 d
+TOI-700 e
+LP 890-9 c
+TOI-1266 d
+TOI-715 b
+K2-3 d
+K2-72 e
+Kepler-1649 c
+Proxima Cen b
