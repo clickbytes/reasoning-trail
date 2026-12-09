@@ -15,7 +15,7 @@ Open `src/index.html` in a browser. It works from a file; there is no server and
 | Ślad rozumowania | the reasoning graph: 50 nodes, 25 cross-links, filter by status, a detail panel per node; `#trail:C6` links straight to a node |
 | Pomiary 500 ly | flare power of each host star against the flare criterion of Rimmer et al. 2018, quiescent NUV at each planet against their quiescent threshold, and the 31 planets in a sortable table |
 | Czułość detektora | what the flare detector can and cannot see, from injected artificial flares |
-| Spis half-life-3 | the census of classes by relation to life and radiocarbon status (copy, CC-BY-4.0) |
+| Spis half-life-3 | the census of classes by relation to life and radiocarbon status (copy from half-life-3, public domain) |
 | Luki | per planet, where each value comes from (measured, partial, model or missing), and the claims that rest on the weakest knowledge, with what would settle them |
 | Księga zmian | the append-only ledger of what changed along the way, with reasons |
 

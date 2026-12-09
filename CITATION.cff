@@ -9,6 +9,6 @@ abstract: >-
   light-years. A map of reasoning, not evidence: the steps are nodes with
   their status, how each is known, and what would refute it.
 authors:
-  - name: "ppotepa"
+  - name: "Paweł Potępa"
 repository-code: "https://github.com/clickbytes/reasoning-trail"
 license: CC0-1.0
