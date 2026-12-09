@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Reasoning Trail"
+message: "This is an unpublished research programme that has not been peer reviewed. Cite the version you read, by tag."
+type: software
+abstract: >-
+  An interactive static page (HTML and JavaScript) that shows how the
+  reasoning about one question was done: whether more signatures of the
+  origin of life are known than thought, around the stars within about 500
+  light-years. A map of reasoning, not evidence: the steps are nodes with
+  their status, how each is known, and what would refute it.
+authors:
+  - name: "ppotepa"
+repository-code: "https://github.com/clickbytes/reasoning-trail"
+license: CC0-1.0

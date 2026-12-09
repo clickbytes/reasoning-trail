@@ -41,4 +41,8 @@ for f in src/js/*.js; do node --check "$f"; done
 
 Sibling projects in the lab: [Recurrent Abiogenesis](../recurrent-abiogenesis/), [Half-Life 3](../../earth-science/half-life-3/) and [Fate of Carbon](../../earth-science/fate-of-carbon/). The census on the page is a copy of Half-Life 3's `data/census.csv`.
 
-Texts and data CC-BY-4.0, code MIT (see [LICENSES/](LICENSES/)).
+## Licence
+
+Public domain. Everything written for this project (text, data and code) is dedicated to the public domain under [CC0 1.0](LICENSE): no rights are claimed, and anyone may copy, change and use it for any purpose without asking. Third-party material keeps its own licence; it is listed in [`CREDITS.md`](CREDITS.md) and marked file by file in [`REUSE.toml`](REUSE.toml).
+
+If you think I deserve a contribution, please put my name somewhere in credits list. That should warm my heart <3
